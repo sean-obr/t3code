@@ -6,6 +6,10 @@
 
 <p align="center">Track and steer coding agents while they build your Unity game.</p>
 
+<p align="center">
+  <img src="./.github/readme/git-panel.webp" width="100%" alt="MelonBrew with an agent thread in a Unity project, next to the Git panel showing the branch graph and uncommitted changes" />
+</p>
+
 MelonBrew runs coding agents on your machine and puts them next to your Unity Editor. You can watch Play Mode, read the console, look at the Game View, and check your Git history without leaving the thread. Your agents can use the same Unity data, so they can test their own changes.
 
 MelonBrew is an unofficial fork of [T3 Code](https://github.com/pingdotgg/t3code). It is not affiliated with or endorsed by T3 Tools, Inc.
@@ -20,6 +24,21 @@ MelonBrew is an unofficial fork of [T3 Code](https://github.com/pingdotgg/t3code
 - **Shader previews.** Shader code blocks in chat render as live WebGL previews.
 - **Every agent in one place.** Use Claude Code, Codex, OpenCode, Grok Build, Antigravity, Kiro, Pi, and any [ACP](./docs/user/providers-acp.md) agent with the subscriptions you already have. If a thread hits a usage limit, continue it on another provider.
 - **Desktop, web, and phone.** One server, and every client shows the same threads. The mobile apps include the Unity and Git views, so you can check a build from your phone.
+
+## Screens
+
+<table>
+  <tr>
+    <td width="50%"><img src="./.github/readme/unity-panel.webp" alt="Unity panel showing the project's Unity version with Overview, Play Mode, Console, Resources, and Packages tabs" /></td>
+    <td width="50%"><img src="./.github/readme/kanban.webp" alt="Sidebar expanded into a kanban board with Settled, In progress, and Finished columns of threads" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Unity panel</b>: editors, Play Mode, console, and assets.</td>
+    <td align="center"><b>Kanban sidebar</b>: every thread as a card, by status.</td>
+  </tr>
+</table>
+
+<p align="center">The top screenshot shows a thread next to the <b>Git panel</b>: the branch graph and uncommitted changes.</p>
 
 ## Get started
 
