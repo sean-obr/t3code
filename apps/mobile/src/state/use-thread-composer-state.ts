@@ -424,7 +424,11 @@ export function useThreadComposerState(input: {
   // is resumed; the queue sheet lists only the user's own messages.
   const queueHeld = queueWorkflow?.isHeld === true;
   const resumableRunId = selectedThreadProjection
-    ? deriveResumableRunId(selectedThreadProjection.projection, selectedThreadRuntime)
+    ? deriveResumableRunId(
+        selectedThreadProjection.projection,
+        selectedThreadRuntime,
+        modelSelection?.instanceId,
+      )
     : null;
   const canResume = selectedThreadProjection
     ? canResumeThread(selectedThreadProjection.projection, resumableRunId, queueHeld)
@@ -984,7 +988,7 @@ export function useThreadComposerState(input: {
     }
     if (serverConfig.environment.capabilities.sideChats !== true) {
       return resolve(
-        msg`Update this environment's ${{ product: "T3 Code" }} server to use side chats.`,
+        msg`Update this environment's ${{ product: "MelonBrew" }} server to use side chats.`,
       );
     }
     if (selectedThreadCreation !== null) {

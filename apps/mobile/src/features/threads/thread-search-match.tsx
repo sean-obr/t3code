@@ -46,7 +46,7 @@ export function ThreadSearchMatchExcerpt(props: {
       >
         {isUser
           ? gt({ context: "label before a search snippet the user wrote" })`You:`
-          : gt({ context: "label before a search snippet the agent wrote" })`Agent:`}{" "}
+          : gt({ context: "label before a search snippet the agent wrote" })`Servant:`}{" "}
       </Text>
       {textDirectionIsolate(props.match.snippet)}
       {parts.map((part) => (

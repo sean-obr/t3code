@@ -52,6 +52,7 @@ import {
 } from "./composerDrafts.ts";
 import { appAtomRegistry } from "./registry.ts";
 import {
+  composerSettingsAtom,
   environmentProjects,
   environmentThreadDetails,
   environmentThreadShells,
@@ -83,6 +84,10 @@ export function useThreadRunControls(ref: ThreadRef): ThreadRunControls {
   const thread = useAtomValue(environmentThreadDetails.quietThreadAtom(ref));
   const workflow = useAtomValue(environmentThreadDetails.queueWorkflowAtom(ref));
   const queuedCount = useAtomValue(environmentThreadDetails.queuedCountAtom(ref));
+  const resumeInstanceId = useAtomValue(
+    composerSettingsAtom(ref),
+    (settings) => settings.modelSelection?.instanceId,
+  );
   if (thread === null) return { ...IDLE, queuedCount };
   const { projection } = thread;
   const runtime = deriveThreadStructureRuntime(projection);
@@ -96,7 +101,7 @@ export function useThreadRunControls(ref: ThreadRef): ThreadRunControls {
     canSteer: canSteerRun(projection, workflow, activeRunId),
     canResume: canResumeThread(
       projection,
-      deriveResumableRunId(projection, runtime),
+      deriveResumableRunId(projection, runtime, resumeInstanceId),
       workflow?.isHeld === true,
     ),
     queuedCount,
@@ -164,7 +169,7 @@ export async function resumeThreadRun(ref: ThreadRef, modelSelection: ModelSelec
       runtimeMode: projection.thread.runtimeMode,
       interactionMode: projection.thread.interactionMode,
     },
-    resumableRunId: deriveResumableRunId(projection, runtime),
+    resumableRunId: deriveResumableRunId(projection, runtime, modelSelection?.instanceId),
     queueHeld: workflow?.isHeld === true,
     runtimeMode: projection.thread.runtimeMode,
     interactionMode: projection.thread.interactionMode,

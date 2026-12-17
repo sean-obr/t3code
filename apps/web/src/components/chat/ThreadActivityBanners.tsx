@@ -204,7 +204,7 @@ export function runStopNowItem(input: {
       <CircleStopIcon />
     ),
     title: unresponsive ? (
-      <T>Agent not responding to Stop</T>
+      <T>Servant not responding to Stop</T>
     ) : (
       <T context="run status">Stopping</T>
     ),

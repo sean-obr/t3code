@@ -39,7 +39,7 @@ export function useForceStopThread(environmentId: EnvironmentId) {
       const error = squashAtomCommandFailure(result);
       toastManager.add({
         type: "error",
-        title: m(msg("Could not force stop the agent")),
+        title: m(msg("Could not force stop the servant")),
         description: thrownErrorMessage(error, m) ?? undefined,
       });
       return;
@@ -48,13 +48,13 @@ export function useForceStopThread(environmentId: EnvironmentId) {
     if (result.value.outcome === "releasing") {
       toastManager.add({
         type: "info",
-        title: m(msg("Turn stopped; the agent is still shutting down")),
+        title: m(msg("Turn stopped; the servant is still shutting down")),
       });
     }
     if (result.value.outcome === "shared") {
       toastManager.add({
         type: "info",
-        title: m(msg("Turn stopped; the agent process kept running")),
+        title: m(msg("Turn stopped; the servant process kept running")),
         description: m(
           msg`${plural(
             { others },

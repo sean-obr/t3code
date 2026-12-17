@@ -1453,11 +1453,11 @@ function PullRequestCodeTab({
           kind="draft"
           rangeLabel={`${draft.path}:${getReviewPositionAnchor(draft.position).line}`}
           completionScope={canCommentOnLines ? completionScope : null}
-          submitLabel={canCommentOnLines ? gt`Add to review` : gt`Add to agent`}
+          submitLabel={canCommentOnLines ? gt`Add to review` : gt`Add to servant`}
           {...(canCommentOnLines && onAddToAgentSelection
             ? {
                 secondaryAction: {
-                  label: gt`Add to agent`,
+                  label: gt`Add to servant`,
                   onAction: (text: string) =>
                     finishSelection(draft, text, (comment) =>
                       onAddToAgentSelection({ comment, request: text }),

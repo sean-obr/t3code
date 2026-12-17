@@ -1,7 +1,9 @@
 import { useAtomValue } from "@effect/atom-react";
 import type { EnvironmentProject } from "@t3tools/client-runtime/state/models";
 import { createEnvironmentProjectAtoms } from "@t3tools/client-runtime/state/projects";
+import { createGitTreeEnvironmentAtoms } from "@t3tools/client-runtime/state/gitTree";
 import { createProjectEnvironmentAtoms } from "@t3tools/client-runtime/state/projects";
+import { createUnityEnvironmentAtoms } from "@t3tools/client-runtime/state/unity";
 import { createEnvironmentRpcQueryAtomFamily } from "@t3tools/client-runtime/state/runtime";
 import {
   buildProjectGroups,
@@ -71,6 +73,12 @@ export const projectContentSearch = createEnvironmentRpcQueryAtomFamily(connecti
   staleTimeMs: 5_000,
   idleTtlMs: 60_000,
 });
+
+const unityEnvironmentAtoms = createUnityEnvironmentAtoms(connectionAtomRuntime);
+export const unityStatusQuery = unityEnvironmentAtoms.status;
+export const unityInstallBridge = unityEnvironmentAtoms.installBridge;
+
+export const gitTreeQuery = createGitTreeEnvironmentAtoms(connectionAtomRuntime).status;
 
 export const defaultProjectFallbackReadyAtom = Atom.family((projectKey: string | null) =>
   Atom.make((get) => {

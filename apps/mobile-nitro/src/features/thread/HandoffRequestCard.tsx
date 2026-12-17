@@ -288,7 +288,7 @@ function PendingHandoffRequest(props: {
         <RequestError message={error} />
       ) : !canMove ? (
         <RequestNote>
-          {m(msg("Only someone who can run agents on this machine can move it or decline."))}
+          {m(msg("Only someone who can run servants on this machine can move it or decline."))}
         </RequestNote>
       ) : null}
       {options.length > 0 || linkable.length > 0 ? (
@@ -332,10 +332,10 @@ function PendingHandoffRequest(props: {
         <>
           <RequestNote>
             {m(
-              msg`This machine is not linked to ${{ machine: toLink.label }} yet. Moving the thread links them first, with a code this device creates there. Choose what agents here may do there.`,
+              msg`This machine is not linked to ${{ machine: toLink.label }} yet. Moving the thread links them first, with a code this device creates there. Choose what servants here may do there.`,
             )}
           </RequestNote>
-          <GroupedSection title={m(msg("What agents here may do there"))}>
+          <GroupedSection title={m(msg("What servants here may do there"))}>
             {LINK_ACCESS_CHOICES.filter((choice) => choice.access !== "read-only").map((choice) => (
               <ChoiceRow
                 key={choice.access}

@@ -88,8 +88,10 @@ import {
 import { matchesConditionalHeaders, matchesIfNoneMatch, weakFileEtag } from "./httpConditional.ts";
 import { allowLongUpload } from "./httpResponseErrorGuard.ts";
 import { requestUrl } from "./requestUrl.ts";
+import { ingestUnityPlayModePayload } from "./unity/UnityPlayModeStore.ts";
 
 const OTLP_TRACES_PROXY_PATH = "/api/observability/v1/traces";
+const UNITY_PLAYMODE_INGEST_PATH = "/api/unity/playmode";
 const LOOPBACK_HOSTNAMES = new Set(["127.0.0.1", "::1", "localhost"]);
 const SVG_CONTENT_SECURITY_POLICY = "default-src 'none'; style-src 'unsafe-inline'; sandbox";
 // Opaque origin blocks cookies, storage and API access while allowing scripts.
@@ -745,7 +747,28 @@ export const layerOtlpTracesProxyRoute = HttpRouter.add(
   ),
 );
 
-const UNTRACED_REQUEST_PATHS: ReadonlySet<string> = new Set([OTLP_TRACES_PROXY_PATH]);
+const UNTRACED_REQUEST_PATHS: ReadonlySet<string> = new Set([
+  OTLP_TRACES_PROXY_PATH,
+  UNITY_PLAYMODE_INGEST_PATH,
+]);
+
+export const layerUnityPlayModeIngestRoute = HttpRouter.add(
+  "POST",
+  UNITY_PLAYMODE_INGEST_PATH,
+  Effect.gen(function* () {
+    const request = yield* HttpServerRequest.HttpServerRequest;
+    const url = requestUrl(request);
+    if (Option.isNone(url) || !isLoopbackHostname(url.value.hostname)) {
+      return HttpServerResponse.text("Forbidden", { status: 403 });
+    }
+    const raw = yield* request.json.pipe(Effect.orElseSucceed(() => null));
+    if (!raw) {
+      return HttpServerResponse.text("Bad Request", { status: 400 });
+    }
+    ingestUnityPlayModePayload(raw);
+    return HttpServerResponse.empty({ status: 204 });
+  }).pipe(Effect.withTracerEnabled(false)),
+);
 
 // HttpRouter.serve builds routes privately; provide the server-wide TracerDisabledWhen to the served layer.
 const layerUntracedRequests = Layer.succeed(HttpMiddleware.TracerDisabledWhen)((request) => {

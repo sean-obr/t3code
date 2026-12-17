@@ -398,7 +398,7 @@ export function ThreadAgentsSheet(props: ThreadAgentsSheetProps) {
       data={listItems}
       ListEmptyComponent={
         <Text className="pt-6 text-center text-sm text-foreground-muted">
-          <T>No agents yet</T>
+          <T>No servants yet</T>
         </Text>
       }
       extraData={{ tree, selectedPhaseByWorkflow }}
@@ -470,7 +470,7 @@ export function ThreadAgentsSheet(props: ThreadAgentsSheetProps) {
   if (isInspector) {
     return (
       <SheetPane surface="screen">
-        <AppBar title={gt`Agents`} subtitle={subtitle} />
+        <AppBar title={gt`Servants`} subtitle={subtitle} />
         <ScreenContent insetHorizontal>{content}</ScreenContent>
       </SheetPane>
     );
@@ -478,7 +478,7 @@ export function ThreadAgentsSheet(props: ThreadAgentsSheetProps) {
 
   return (
     <View collapsable={false} className="flex-1 bg-sheet">
-      <SheetHeader title={gt`Agents`} subtitle={subtitle} onClose={() => navigation.goBack()} />
+      <SheetHeader title={gt`Servants`} subtitle={subtitle} onClose={() => navigation.goBack()} />
       <ScreenContent>{content}</ScreenContent>
     </View>
   );
@@ -680,8 +680,8 @@ function AgentRowBody(props: {
         target === null
           ? gt`Provider-managed agent. Its work appears in the transcript.`
           : target.linked === undefined
-            ? gt`Opens this agent's thread`
-            : gt`Opens a read-only view of this agent's thread on ${{ label: target.linked.label }}`
+            ? gt`Opens this servant's thread`
+            : gt`Opens a read-only view of this servant's thread on ${{ label: target.linked.label }}`
       }
       stop={props.stop}
     />

@@ -67,7 +67,7 @@ export function useSubagentStop(props: {
         : interruptTurn({ environmentId: props.environmentId, input: target.input })
     ).finally(() => setPhase("idle"));
     if (result._tag === "Failure") {
-      Dialog.alert(workflow ? gt`Could not stop workflow` : gt`Could not stop agent`);
+      Dialog.alert(workflow ? gt`Could not stop workflow` : gt`Could not stop servant`);
     }
   };
 
@@ -77,15 +77,17 @@ export function useSubagentStop(props: {
         ? gt`Stopping workflow ${{ label }}`
         : gt`Stop workflow ${{ label }}`
       : stopping
-        ? gt`Stopping agent ${{ label }}`
-        : gt`Stop agent ${{ label }}`,
+        ? gt`Stopping servant ${{ label }}`
+        : gt`Stop servant ${{ label }}`,
     disabled: busy,
     onPress: () => {
       if (busy) return;
       setPhase("confirming");
       Dialog.confirm({
-        title: workflow ? gt`Stop workflow?` : gt`Stop agent?`,
-        message: workflow ? gt`Every running agent in ${{ label }} stops.` : gt`Stop ${{ label }}?`,
+        title: workflow ? gt`Stop workflow?` : gt`Stop servant?`,
+        message: workflow
+          ? gt`Every running servant in ${{ label }} stops.`
+          : gt`Stop ${{ label }}?`,
         confirmText: gt({ context: "verb, confirm button" })`Stop`,
         destructive: true,
         onCancel: () => setPhase("idle"),

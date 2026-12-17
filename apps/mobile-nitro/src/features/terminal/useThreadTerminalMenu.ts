@@ -2,9 +2,12 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   AuthTerminalOperateScope,
   AuthTerminalReadScope,
+  parseTerminalSshTargetInput,
   type ProjectScript,
   type ScopedThreadRef,
+  type TerminalSshTarget,
 } from "@t3tools/contracts";
+import { AsyncResult } from "effect/reactivity";
 import {
   projectScriptCwd,
   projectScriptRuntimeEnv,
@@ -22,7 +25,8 @@ import {
   serverEnvironment,
   useEnvironmentScope,
 } from "../../state/server.ts";
-import { useKnownTerminalSessions } from "../../state/terminal.ts";
+import { terminalEnvironment, useKnownTerminalSessions } from "../../state/terminal.ts";
+import { alert, chooseOption, prompt } from "../../ui/uikit.ts";
 import {
   environmentThreadDetails,
   environmentThreadShells,
@@ -66,6 +70,10 @@ export function useThreadTerminalMenu(input: {
   );
   const settings = useAtomValue(serverEnvironment.configValueAtom(environmentId))?.settings;
   const { sessions } = useKnownTerminalSessions({ environmentId, threadId });
+  const sshHostsResult = useAtomValue(
+    terminalEnvironment.discoverSshHosts({ environmentId, input: undefined }),
+  );
+  const discoveredSshHosts = AsyncResult.getOrElse(sshHostsResult, () => []);
   const workspaceRoot = project?.workspaceRoot ?? null;
   if (workspaceRoot === null || project === null || (!canRead && !canOperate)) return [];
 
@@ -117,6 +125,62 @@ export function useThreadTerminalMenu(input: {
     open(terminalId);
   };
 
+  const openSshConsole = async () => {
+    if (!readEnvironmentScope(environmentId, AuthTerminalOperateScope)) return;
+    let sshTarget: TerminalSshTarget | null = null;
+    if (discoveredSshHosts.length > 0) {
+      const options = [
+        ...discoveredSshHosts.map((host) => ({
+          title: host.username ? `${host.username}@${host.alias}` : host.alias,
+          selected: false,
+        })),
+        { title: m(msg("Custom host...")), selected: false },
+      ];
+      const chosen = await chooseOption(m(msg("SSH Console")), options);
+      if (chosen < 0) return;
+      if (chosen < discoveredSshHosts.length) {
+        const picked = discoveredSshHosts[chosen]!;
+        sshTarget = {
+          host: picked.alias.trim() || picked.hostname,
+          ...(picked.username ? { username: picked.username } : {}),
+          ...(picked.port !== null ? { port: picked.port } : {}),
+        };
+      }
+    }
+    if (sshTarget === null) {
+      const raw = await prompt({
+        title: m(msg("SSH Console")),
+        message: m(msg("Enter [user@]host[:port]")),
+        placeholder: "user@example.com",
+        initialValue: "",
+        confirmText: m(msg("Connect")),
+      });
+      if (raw === undefined) return;
+      sshTarget = parseTerminalSshTargetInput(raw);
+      if (sshTarget === null) {
+        alert(
+          m(msg("Invalid SSH host")),
+          m(msg("Enter a host such as user@example.com or example.com:2222.")),
+        );
+        return;
+      }
+    }
+    const terminalId = nextOpenTerminalId({ listedTerminalIds: listedIds, ...uniqueSuffix() });
+    const worktreePath = resolvePreferredThreadWorktreePath({
+      threadShellWorktreePath: shell?.worktreePath ?? null,
+      threadDetailWorktreePath: detailWorktreePath ?? null,
+    });
+    stagePendingTerminalLaunch({
+      target: { environmentId, threadId, terminalId },
+      launch: {
+        cwd: projectScriptCwd({ project: { cwd: workspaceRoot }, worktreePath }),
+        worktreePath,
+        sshTarget,
+      },
+    });
+    open(terminalId);
+  };
+
   const scripts = settings === undefined ? [] : resolveProjectScripts(settings, project);
   return [
     ...menuSessions.map((session) => ({
@@ -152,6 +216,16 @@ export function useThreadTerminalMenu(input: {
             open(nextOpenTerminalId({ listedTerminalIds: listedIds, ...uniqueSuffix() }));
           },
         },
+    {
+      id: "terminal-ssh",
+      title: m(msg("Open SSH console")),
+      icon: "network",
+      subtitle: m(msg("Connect to a remote host via SSH")),
+      disabled: !canOperate,
+      onPress: () => {
+        void openSshConsole();
+      },
+    },
     ...scripts.map((script) => ({
       id: `terminal-script:${script.id}`,
       title: projectScriptMenuLabel(script, m),

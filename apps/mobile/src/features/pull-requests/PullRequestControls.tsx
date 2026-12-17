@@ -147,7 +147,7 @@ export function PullRequestActionToolbar(props: {
   const primaryLabel = pendingReview
     ? gt`Submit review · ${{ count: draft.comments.length }}`
     : threadLabel;
-  const agentActionsLabel = gt`${gtSelect({ term }, { mr: "MR", cr: "change request", other: "PR" })} agent actions`;
+  const agentActionsLabel = gt`${gtSelect({ term }, { mr: "MR", cr: "change request", other: "PR" })} servant actions`;
   const chooseThread = agent.chooseThread;
   const agentActions = agent.actions.filter((action) => action.task !== "ask");
   const open = (mode: "review" | "comment") =>

@@ -92,8 +92,8 @@ export function feedbackTraceLines(
             msg`${plural(
               { count: entry.length ?? 0 },
               {
-                one: gtPart`${{ speaker: resolve(entry.type === "user" ? msg("You") : msg("Agent")) }} · ${{ count: entry.length ?? 0 }} character`,
-                other: gtPart`${{ speaker: resolve(entry.type === "user" ? msg("You") : msg("Agent")) }} · ${{ count: entry.length ?? 0 }} characters`,
+                one: gtPart`${{ speaker: resolve(entry.type === "user" ? msg("You") : msg("Servant")) }} · ${{ count: entry.length ?? 0 }} character`,
+                other: gtPart`${{ speaker: resolve(entry.type === "user" ? msg("You") : msg("Servant")) }} · ${{ count: entry.length ?? 0 }} characters`,
               },
             )}`,
           );
@@ -144,7 +144,7 @@ export function feedbackTraceSummary(trace: Trace, resolve: M = mSource): string
 export function feedbackConversationHint(trace: Trace, resolve: M = mSource): string {
   const textTurns = textSpan(trace);
   return resolve(
-    msg`Adds the text of your messages and the agent's replies in the last ${plural(
+    msg`Adds the text of your messages and the servant's replies in the last ${plural(
       { textTurns },
       { one: "turn", other: gtPart`${{ textTurns }} turns` },
     )}.`,

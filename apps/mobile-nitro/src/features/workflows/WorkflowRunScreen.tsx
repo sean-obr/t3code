@@ -172,7 +172,11 @@ function QuestionCard(props: {
           </View>
         )}
         {props.onOpenThread === null ? null : (
-          <Button tone="text" label={m(msg("Ask the agent first"))} onPress={props.onOpenThread} />
+          <Button
+            tone="text"
+            label={m(msg("Ask the servant first"))}
+            onPress={props.onOpenThread}
+          />
         )}
       </View>
       {props.canAnswer ? null : (
@@ -229,7 +233,7 @@ function RunBody(props: { readonly environmentId: EnvironmentId; readonly node: 
     act(async () => {
       const choice = await showAlert(
         mNow(msg("Cancel this run?")),
-        mNow(msg("Its agents stop and the run cannot be resumed.")),
+        mNow(msg("Its servants stop and the run cannot be resumed.")),
         [
           { title: mNow(msg("Keep it")), style: "cancel" },
           { title: mNow(msg("Cancel run")), style: "destructive" },

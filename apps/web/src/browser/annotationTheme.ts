@@ -23,6 +23,10 @@ export function readPreviewAnnotationTheme(): DesktopPreviewAnnotationTheme {
     input: readVariable(styles, "--contrast-input", "rgb(0 0 0 / 10%)"),
     ring: readVariable(styles, "--ring", "oklch(0.488 0.217 264)"),
     fontSans: readVariable(styles, "--font-sans", styles.fontFamily || "system-ui, sans-serif"),
-    fontMono: readVariable(styles, "--font-mono", "ui-monospace, monospace"),
+    fontMono: readVariable(
+      styles,
+      "--font-mono",
+      '"SF Mono", "SFMono-Regular", ui-monospace, monospace',
+    ),
   };
 }

@@ -67,7 +67,7 @@ function AdoptMovedThread(props: {
       </Text>
       <Text fontSize={14} color={theme.secondary}>
         {m(
-          msg`Its agent can change only what ${{ origin: props.thread.linkOrigin?.label ?? "" }} started here and cannot use this machine's links, until you make it a normal thread.`,
+          msg`Its servant can change only what ${{ origin: props.thread.linkOrigin?.label ?? "" }} started here and cannot use this machine's links, until you make it a normal thread.`,
         )}
       </Text>
       {props.canAdopt ? (

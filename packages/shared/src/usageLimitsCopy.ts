@@ -64,7 +64,7 @@ export function limitsNotice(
   resolve: M = mSource,
 ): string | null {
   if (limits.needsUsageAccess) {
-    return resolve(msg("Allow usage access to show this agent's limits."));
+    return resolve(msg("Allow usage access to show this servant's limits."));
   }
   if (limits.unavailable?.reason === "unsupported") {
     return limits.unavailable.message ?? resolve(msg("This account has no subscription limits."));

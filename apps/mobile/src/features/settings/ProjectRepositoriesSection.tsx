@@ -105,7 +105,7 @@ export function ProjectRepositoriesSection(props: {
   const remove = (folder: ProjectTrackedFolder) =>
     Dialog.confirm({
       title: gt`Remove folder`,
-      message: gt`Agents in this project stop working in ${{ name: folder.name }}. Files on disk are not touched.`,
+      message: gt`Servants in this project stop working in ${{ name: folder.name }}. Files on disk are not touched.`,
       confirmText: gt({ context: "verb, removes a folder from the project" })`Remove`,
       destructive: true,
       onConfirm: () => void save({ untrack: folder.path }),

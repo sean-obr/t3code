@@ -541,7 +541,7 @@ export function ThreadAgentsScreen(props?: { readonly inspector?: ThreadAgentsIn
     <View layout={{ flex: 1 }} style={{ background: theme.screen }}>
       <NavigationBar
         title={{
-          text: m(msg("Agents")),
+          text: m(msg("Servants")),
           ...(running > 0
             ? {
                 subtitle: m(
@@ -560,7 +560,7 @@ export function ThreadAgentsScreen(props?: { readonly inspector?: ThreadAgentsIn
             textAlign="center"
             layout={{ paddingTop: 24 }}
           >
-            {m(msg("No agents yet"))}
+            {m(msg("No servants yet"))}
           </Text>
         ) : (
           sections.map((section) =>

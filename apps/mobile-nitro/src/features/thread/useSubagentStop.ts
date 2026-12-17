@@ -59,9 +59,9 @@ export function useSubagentStop(props: {
           ? resolveSubagentRowPresentation(props.subagent, false, m).title
           : props.childShell?.title?.trim() || m(msg("Subagent")));
       const confirmed = await confirmAction({
-        title: workflow ? m(msg("Stop workflow?")) : m(msg("Stop agent?")),
+        title: workflow ? m(msg("Stop workflow?")) : m(msg("Stop servant?")),
         message: workflow
-          ? m(msg`Every running agent in ${{ label }} stops.`)
+          ? m(msg`Every running servant in ${{ label }} stops.`)
           : m(msg`Stop ${{ label }}?`),
         actionTitle: m(msg({ context: "verb, confirm button" })`Stop`),
         destructive: true,
@@ -79,7 +79,7 @@ export function useSubagentStop(props: {
             });
       if (result._tag === "Failure") {
         void showAlert(
-          workflow ? mNow(msg("Could not stop workflow")) : mNow(msg("Could not stop agent")),
+          workflow ? mNow(msg("Could not stop workflow")) : mNow(msg("Could not stop servant")),
           "",
         );
       }

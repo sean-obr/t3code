@@ -200,7 +200,7 @@ export function SettingsNotificationsRouteScreen() {
           contentContainerClassName="px-5 pt-4"
         >
           <Text className="text-base text-foreground-muted">
-            {gt`Notifications require ${{ product: "T3 Connect" }} in this app build.`}
+            {gt`Notifications require ${{ product: "Melon Connect" }} in this app build.`}
           </Text>
         </ScrollView>
       </SettingsScreen>
@@ -287,7 +287,7 @@ function ConfiguredSettingsNotificationsRouteScreen() {
       if (!agentAwarenessNotificationsReady()) {
         Dialog.alert(
           gt`Couldn't finish enabling notifications`,
-          gt`Notification access was granted, but this device could not be registered with ${{ product: "T3 Connect" }}. Notifications will start once registration succeeds.`,
+          gt`Notification access was granted, but this device could not be registered with ${{ product: "Melon Connect" }}. Notifications will start once registration succeeds.`,
         );
       }
       return;
@@ -296,7 +296,7 @@ function ConfiguredSettingsNotificationsRouteScreen() {
       setNotificationStatus("unsupported");
       Dialog.alert(
         gt`Notifications unavailable`,
-        gt`Agent notifications are unavailable on this platform.`,
+        gt`Servant notifications are unavailable on this platform.`,
       );
       return;
     }
@@ -325,7 +325,7 @@ function ConfiguredSettingsNotificationsRouteScreen() {
       if (Exit.isFailure(registered) && !Cause.hasInterruptsOnly(registered.cause)) {
         Dialog.alert(
           gt`Couldn't update notifications`,
-          gt`Your choice is saved, but this device could not reach ${{ product: "T3 Connect" }}. It will apply the next time you open the app.`,
+          gt`Your choice is saved, but this device could not reach ${{ product: "Melon Connect" }}. It will apply the next time you open the app.`,
         );
       }
     }
@@ -334,8 +334,8 @@ function ConfiguredSettingsNotificationsRouteScreen() {
 
   const promptSignIn = () => {
     Dialog.alert(
-      gt`Sign in to ${{ product: "T3 Connect" }}`,
-      gt`Live Activity updates require ${{ product: "T3 Connect" }} so relay can deliver updates to this device.`,
+      gt`Sign in to ${{ product: "Melon Connect" }}`,
+      gt`Live Activity updates require ${{ product: "Melon Connect" }} so relay can deliver updates to this device.`,
       [
         { text: gt`Cancel`, style: "cancel" },
         {
@@ -364,7 +364,7 @@ function ConfiguredSettingsNotificationsRouteScreen() {
           gt`Ongoing activity unavailable`,
           error instanceof Error
             ? (errorDisplayMessage(error, m) ?? error.message)
-            : gt`Could not enable agent notifications.`,
+            : gt`Could not enable servant notifications.`,
         );
         return;
       }
@@ -372,7 +372,7 @@ function ConfiguredSettingsNotificationsRouteScreen() {
         setLiveActivityStatus("disabled");
         Dialog.alert(
           gt`Notification permission needed`,
-          gt`Enable notifications in system Settings to show ongoing agent activity.`,
+          gt`Enable notifications in system Settings to show ongoing servant activity.`,
           [
             { text: gt`Cancel`, style: "cancel" },
             { text: gt`Open Settings`, onPress: () => void Linking.openSettings() },
@@ -392,7 +392,7 @@ function ConfiguredSettingsNotificationsRouteScreen() {
           : gt`Live Activities unavailable`,
         error instanceof Error
           ? (errorDisplayMessage(error, m) ?? error.message)
-          : gt`Could not enable agent activity updates.`,
+          : gt`Could not enable servant activity updates.`,
       );
       return;
     }
@@ -430,7 +430,7 @@ function ConfiguredSettingsNotificationsRouteScreen() {
             : gt`Live Activities unavailable`,
           error instanceof Error
             ? (errorDisplayMessage(error, m) ?? error.message)
-            : gt`Could not enable agent activity updates.`,
+            : gt`Could not enable servant activity updates.`,
         );
       }
       return;
@@ -448,13 +448,13 @@ function ConfiguredSettingsNotificationsRouteScreen() {
       Dialog.alert(
         Platform.OS === "android" ? gt`Ongoing activity enabled` : gt`Live Activities enabled`,
         environmentCount > 0
-          ? gt`Agent activity updates are enabled for eligible environments.`
-          : gt`Agent activity updates are enabled. Add an environment to start receiving updates.`,
+          ? gt`Servant activity updates are enabled for eligible environments.`
+          : gt`Servant activity updates are enabled. Add an environment to start receiving updates.`,
       );
     } else {
       Dialog.alert(
         gt`Couldn't finish enabling activity updates`,
-        gt`This device could not be registered with ${{ product: "T3 Connect" }}, so activity updates won't appear yet. They'll start once registration succeeds.`,
+        gt`This device could not be registered with ${{ product: "Melon Connect" }}, so activity updates won't appear yet. They'll start once registration succeeds.`,
       );
     }
   };
@@ -471,7 +471,7 @@ function ConfiguredSettingsNotificationsRouteScreen() {
 
     Dialog.alert(
       gt`Disable notifications`,
-      gt`Open system Settings to disable notifications for ${{ product: "T3 Code" }}.`,
+      gt`Open system Settings to disable notifications for ${{ product: "MelonBrew" }}.`,
       [
         { text: gt`Cancel`, style: "cancel" },
         { text: gt`Open Settings`, onPress: () => void Linking.openSettings() },
@@ -522,7 +522,7 @@ function ConfiguredSettingsNotificationsRouteScreen() {
           : gt`Live Activities unavailable`,
         error instanceof Error
           ? (errorDisplayMessage(error, m) ?? error.message)
-          : gt`Could not turn off agent activity updates.`,
+          : gt`Could not turn off servant activity updates.`,
       );
       return;
     }
@@ -578,7 +578,7 @@ function ConfiguredSettingsNotificationsRouteScreen() {
           paddingBottom: Math.max(insets.bottom, 18) + 18,
         }}
       >
-        <SettingsSection title={gt`Agent activity`}>
+        <SettingsSection title={gt`Servant activity`}>
           <SettingsSwitchRow
             icon="bell.badge"
             label={gt`Device Notifications`}
@@ -619,8 +619,8 @@ function ConfiguredSettingsNotificationsRouteScreen() {
             label={
               Platform.OS === "android"
                 ? supportsAndroidLiveUpdateSettings()
-                  ? gt`Agent Live Updates`
-                  : gt`Ongoing Agent Activity`
+                  ? gt`Servant Live Updates`
+                  : gt`Ongoing Servant Activity`
                 : gt`Live Activity Updates`
             }
             subtitle={agentAwarenessSubtitle}
@@ -649,7 +649,7 @@ function ConfiguredSettingsNotificationsRouteScreen() {
                 void openAndroidLiveUpdateSettings().catch(() => {
                   Dialog.alert(
                     gt`Couldn't open Settings`,
-                    gt`Open Android Settings, select ${{ product: "T3 Code" }}, then enable Live Updates in Notifications.`,
+                    gt`Open Android Settings, select ${{ product: "MelonBrew" }}, then enable Live Updates in Notifications.`,
                   );
                 });
               }}

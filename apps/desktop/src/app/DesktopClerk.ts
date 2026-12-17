@@ -227,7 +227,7 @@ export const make = Effect.gen(function* () {
                 type: "question",
                 message: m(msg`Switch to ${{ requestedApp }}?`),
                 detail: m(
-                  msg`Switching will close ${{ runningApp }}. Commands in local terminals will stop, and running agents may be interrupted.`,
+                  msg`Switching will close ${{ runningApp }}. Commands in local terminals will stop, and running servants may be interrupted.`,
                 ),
                 buttons: [m(msg`Switch to ${{ requestedApp }}`), m(msg("Cancel"))],
                 defaultId: 1,

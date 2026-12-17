@@ -164,7 +164,7 @@ export function LinkedEnvironmentsSettings({
       ) : links.data.links.length === 0 ? (
         <SettingsRow
           title={gt`No linked environments`}
-          description={gt`Link another machine running T3 Code, such as a VPS, so agents here can launch and drive threads there.`}
+          description={gt`Link another machine running melonbrew, such as a VPS, so servants here can launch and drive threads there.`}
         />
       ) : (
         links.data.links.map((link) => (
@@ -582,7 +582,7 @@ export function LinkEnvironmentDialog({
           </DialogTitle>
           <DialogDescription>
             <T>
-              Agents here can then launch, message and wait on threads there. It appears under
+              Servants here can then launch, message and wait on threads there. It appears under
               Authorized clients in that environment's Sharing & access, where it can be revoked.
             </T>
           </DialogDescription>
@@ -706,7 +706,7 @@ export function LinkEnvironmentDialog({
                     {gt`Also link ${{ target: machine.label }} back to ${{ source: source.label }}`}
                   </span>
                   <span className="block text-xs text-muted-foreground">
-                    {gt`Agents on ${{ target: machine.label }} can then work on ${{ source: source.label }} too.`}
+                    {gt`Servants on ${{ target: machine.label }} can then work on ${{ source: source.label }} too.`}
                   </span>
                 </span>
               </label>
@@ -760,7 +760,7 @@ export function useForgetPeerLink(environmentId: EnvironmentId, link: PeerLinkSu
   const [busy, setBusy] = useState(false);
   const forget = async () => {
     const confirmed = await (requestConfirmDialog(
-      gt`Forget ${{ label: link.label }}? Agents here stop working there, and their session on ${{ label: link.label }} ends too if it answers.`,
+      gt`Forget ${{ label: link.label }}? Servants here stop working there, and their session on ${{ label: link.label }} ends too if it answers.`,
       { variant: "destructive" },
     ) ?? Promise.resolve(false));
     if (!confirmed) return;
@@ -772,7 +772,7 @@ export function useForgetPeerLink(environmentId: EnvironmentId, link: PeerLinkSu
         toastManager.add({
           type: "warning",
           title: gt`${{ label: link.label }} did not answer`,
-          description: gt`Revoke "T3 Code · …" in ${{ label: link.label }}'s Sharing & access to end the session there too.`,
+          description: gt`Revoke "melonbrew · …" in ${{ label: link.label }}'s Sharing & access to end the session there too.`,
         });
       }
     } else if (!isAtomCommandInterrupted(result)) {

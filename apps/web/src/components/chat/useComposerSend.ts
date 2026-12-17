@@ -654,10 +654,10 @@ export function useComposerSend(input: ComposerSendInput) {
           description:
             owner === null
               ? m(
-                  msg`This machine's agent can't read "${{ title: strandedThread.title }}". Remove it, or switch back to its machine to send.`,
+                  msg`This machine's servant can't read "${{ title: strandedThread.title }}". Remove it, or switch back to its machine to send.`,
                 )
               : m(
-                  msg`This machine's agent can't read "${{ title: strandedThread.title }}". Remove it, or switch back to ${{ owner }} to send.`,
+                  msg`This machine's servant can't read "${{ title: strandedThread.title }}". Remove it, or switch back to ${{ owner }} to send.`,
                 ),
         }),
       );

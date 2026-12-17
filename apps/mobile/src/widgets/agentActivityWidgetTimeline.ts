@@ -30,12 +30,12 @@ export function agentActivityText(
     outOfDate: resolve(msg("Out of date")),
     failed: resolve(msg({ context: "agent work status" })`Failed`),
     done: resolve(msg({ context: "agent work status" })`Done`),
-    workFailed: resolve(msg("Agent work failed")),
-    workCompleted: resolve(msg("Agent work completed")),
-    statusOutOfDate: resolve(msg("Agent status out of date")),
+    workFailed: resolve(msg("Servant work failed")),
+    workCompleted: resolve(msg("Servant work completed")),
+    statusOutOfDate: resolve(msg("Servant status out of date")),
     approval: resolve(msg({ context: "agent waits for an approval" })`Approval`),
     input: resolve(msg({ context: "agent waits for user input" })`Input`),
-    noActiveAgents: resolve(msg("No active agents")),
+    noActiveAgents: resolve(msg("No active servants")),
     activeAgents: countTable(maxCount, (count) =>
       resolve(
         msg`${plural(
@@ -92,15 +92,15 @@ export function agentActivityWidgetTimeline(
   if (source.kind !== "snapshot" || !source.aggregate) {
     const props: AgentActivityProps = {
       text: agentActivityText(0, resolve),
-      title: "T3 Code",
+      title: "MelonBrew",
       subtitle:
         source.kind === "signed-out"
-          ? resolve(msg`Sign in to ${{ product: "T3 Connect" }} to see agents`)
+          ? resolve(msg`Sign in to ${{ product: "Melon Connect" }} to see servants`)
           : source.kind === "unavailable"
-            ? resolve(msg`Couldn't reach ${{ product: "T3 Connect" }}`)
+            ? resolve(msg`Couldn't reach ${{ product: "Melon Connect" }}`)
             : source.kind === "loading"
-              ? resolve(msg("Loading agents…"))
-              : resolve(msg("No active agents")),
+              ? resolve(msg("Loading servants…"))
+              : resolve(msg("No active servants")),
       activeCount: 0,
       updatedAt,
       activities: [],

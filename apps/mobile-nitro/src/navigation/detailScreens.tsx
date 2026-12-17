@@ -40,11 +40,13 @@ import { GitBranchesScreen } from "../features/thread/git/GitBranchesScreen.tsx"
 import { GitCommitScreen } from "../features/thread/git/GitCommitScreen.tsx";
 import { GitConfirmScreen } from "../features/thread/git/GitConfirmScreen.tsx";
 import { GitOverviewScreen } from "../features/thread/git/GitOverviewScreen.tsx";
+import { ThreadGitTreeScreen } from "../features/thread/git/ThreadGitTreeScreen.tsx";
 import { HtmlRenderScreen } from "../features/thread/HtmlRender.tsx";
 import { LinkedThreadScreen } from "../features/thread/LinkedThreadScreen.tsx";
 import { McpAppScreen } from "../features/thread/McpApp.tsx";
 import { ThreadAgentsScreen } from "../features/thread/ThreadAgentsScreen.tsx";
 import { ThreadBackgroundWorkScreen } from "../features/thread/ThreadBackgroundWorkScreen.tsx";
+import { ThreadUnityScreen } from "../features/thread/ThreadUnityScreen.tsx";
 import { NativeChildWorkSheet } from "../features/thread/NativeChildWorkSheet.tsx";
 import { ThreadGuestShareScreen } from "../features/thread/ThreadGuestShareScreen.tsx";
 import { ThreadHandoffSheet } from "../features/thread/ThreadHandoffSheet.tsx";
@@ -250,6 +252,11 @@ export function detailScreens(m: MessageResolver) {
         options={{ title: m(msg({ context: "screen title" })`Git`) }}
       />
       <DetailStack.Screen
+        name="ThreadGitTree"
+        component={ThreadGitTreeScreen}
+        options={{ title: m(msg("Git tree")) }}
+      />
+      <DetailStack.Screen
         name="GitCommit"
         component={GitCommitScreen}
         options={{ title: m(msg("Commit changes")) }}
@@ -267,12 +274,17 @@ export function detailScreens(m: MessageResolver) {
       <DetailStack.Screen
         name="ThreadAgents"
         component={ThreadAgentsScreen}
-        options={{ title: m(msg("Agents")) }}
+        options={{ title: m(msg("Servants")) }}
       />
       <DetailStack.Screen
         name="ThreadBackgroundWork"
         component={ThreadBackgroundWorkScreen}
         options={{ title: m(msg("Background work")) }}
+      />
+      <DetailStack.Screen
+        name="ThreadUnity"
+        component={ThreadUnityScreen}
+        options={{ title: m(msg("Unity")) }}
       />
       <DetailStack.Screen
         name="Workflows"

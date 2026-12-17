@@ -183,7 +183,7 @@ function settingsSections(input: {
         {
           id: "account",
           icon: "person.crop.circle",
-          title: m(msg("T3 Account")),
+          title: m(msg("Melon Account")),
           detail: input.accountLabel,
           disabled: !input.accountLoaded,
           terms: [
@@ -218,7 +218,7 @@ function settingsSections(input: {
             msg({ context: "settings search keyword" })`push`,
             msg({ context: "settings search keyword" })`alerts`,
             msg({ context: "settings search keyword" })`live activity`,
-            msg({ context: "settings search keyword" })`agent activity`,
+            msg({ context: "settings search keyword" })`servant activity`,
           ],
           open: openPage("Notifications"),
         },
@@ -291,7 +291,7 @@ function settingsSections(input: {
             msg({ context: "settings search keyword" })`pull request`,
             msg({ context: "settings search keyword" })`issues`,
             msg({ context: "settings search keyword" })`provider`,
-            msg({ context: "settings search keyword" })`agents`,
+            msg({ context: "settings search keyword" })`servants`,
             msg({ context: "settings search keyword" })`subagents`,
             msg({ context: "settings search keyword" })`spacer`,
             msg({ context: "settings search keyword" })`hide`,
@@ -321,7 +321,7 @@ function settingsSections(input: {
             msg({ context: "settings search keyword" })`follow-ups`,
             msg({ context: "settings search keyword" })`queue`,
             msg({ context: "settings search keyword" })`steer`,
-            msg({ context: "settings search keyword" })`while the agent is running`,
+            msg({ context: "settings search keyword" })`while the servant is running`,
             msg({ context: "settings search keyword" })`attachments`,
             msg({ context: "settings search keyword" })`resize image attachments`,
             msg({ context: "settings search keyword" })`image resizing`,
@@ -365,7 +365,7 @@ function settingsSections(input: {
       ],
     },
     {
-      title: m(msg("Agents")),
+      title: m(msg("Servants")),
       rows: [
         {
           id: "providers",
@@ -445,7 +445,7 @@ function settingsSections(input: {
           terms: [
             "git",
             msg({ context: "settings search keyword" })`pull requests`,
-            msg({ context: "settings search keyword" })`agent credits`,
+            msg({ context: "settings search keyword" })`servant credits`,
             msg({ context: "settings search keyword" })`default branch`,
             msg({ context: "settings search keyword" })`automatically pull`,
           ],
@@ -495,7 +495,7 @@ function settingsSections(input: {
             msg({ context: "settings search keyword" })`linked environments`,
             msg({ context: "settings search keyword" })`fast worktree checkout`,
             msg({ context: "settings search keyword" })`background compaction`,
-            msg({ context: "settings search keyword" })`agent feedback`,
+            msg({ context: "settings search keyword" })`servant feedback`,
           ],
           open: openPage("Labs"),
         },
@@ -582,7 +582,9 @@ export function SettingsScreen() {
   const page = (
     <View layout={{ flex: 1 }}>
       <NavigationBar
-        title={showsBrandHeader ? { text: "T3 Code", brand: true } : { text: m(msg("Settings")) }}
+        title={
+          showsBrandHeader ? { text: "MelonBrew", brand: true } : { text: m(msg("Settings")) }
+        }
         railCompose
         search={{ placeholder: m(msg("Search settings")), onChange: setQuery }}
         {...(environmentMenu.filters === null ? {} : { filters: environmentMenu.filters })}

@@ -93,7 +93,7 @@ import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 const SOURCE_LABELS: Record<ThreadPullRequestLink["source"], string | Msg> = {
   manual: msg("Linked by you"),
   created: msg("Created from this thread"),
-  agent: msg("Linked by the agent"),
+  agent: msg("Linked by the servant"),
   stack: msg("Found in the stack"),
   "stack-dismissed": msg({ context: "pull request link source" })`Dismissed`,
 };
@@ -296,7 +296,7 @@ function LinkRowImpl({
                     label={
                       <>
                         <T>
-                          Watching: the agent wakes when checks finish, someone comments, or the
+                          Watching: the servant wakes when checks finish, someone comments, or the
                           branch conflicts
                         </T>
                       </>
@@ -698,7 +698,7 @@ function EnabledThreadPullRequestsPanel({ threadRef }: { threadRef: ScopedThread
         </p>
         <p className="max-w-60 text-xs text-muted-foreground">
           <T>
-            Pull requests the agent opens from this thread land here. Link one yourself from a URL
+            Pull requests the servant opens from this thread land here. Link one yourself from a URL
             or a number.
           </T>
         </p>

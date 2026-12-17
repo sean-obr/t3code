@@ -70,6 +70,26 @@ export const ProviderIcon = memo(function ProviderIcon(props: {
       />
     );
   }
+  const orbColor =
+    props.driver === "codex" || props.driver === "openai"
+      ? "#42ba90"
+      : props.driver === "claudeAgent" || props.driver === "claude" || props.driver === "anthropic"
+        ? "#e8886d"
+        : props.driver === "antigravity" || props.driver === "gemini"
+          ? "#50cae5"
+          : null;
+  if (orbColor !== null) {
+    return (
+      <View
+        layout={sizeLayout}
+        style={{
+          cornerRadius: props.size / 2,
+          background: orbColor,
+          ...opacityStyle,
+        }}
+      />
+    );
+  }
   const icon = providerIcons[props.driver];
   if (icon === undefined) {
     return <Icon name="cpu" size={props.size} color={theme.secondary} opacity={props.opacity} />;

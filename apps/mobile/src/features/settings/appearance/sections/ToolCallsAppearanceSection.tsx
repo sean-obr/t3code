@@ -47,7 +47,7 @@ export function ToolCallsAppearanceSection() {
       </SettingsSection>
       <Text className="px-2 text-sm text-foreground-muted">
         <T>
-          Hide the commands, edits, and searches agents run. Hide successful keeps failures. Zen
+          Hide the commands, edits, and searches servants run. Hide successful keeps failures. Zen
           shows only final answers. Approvals, questions, and errors always show.
         </T>
       </Text>

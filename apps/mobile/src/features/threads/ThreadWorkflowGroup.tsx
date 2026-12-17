@@ -160,7 +160,7 @@ export function ThreadWorkflowGroup(props: {
           className="border-border py-3 pr-4 text-foreground-muted"
           style={{ borderTopWidth: StyleSheet.hairlineWidth, paddingLeft: TREE_TEXT_INSET }}
         >
-          <T>No agents yet</T>
+          <T>No servants yet</T>
         </Text>
       ) : (
         open.members.map((member) => {
@@ -303,7 +303,7 @@ function WorkflowMemberRow(props: {
         ...(error === null ? [] : [error]),
       ].join(", ")}
       accessibilityHint={
-        shell !== null ? gt`Opens this agent's thread` : gt`Its thread is not available yet`
+        shell !== null ? gt`Opens this servant's thread` : gt`Its thread is not available yet`
       }
     />
   );

@@ -307,7 +307,13 @@ export function createDuoViewer(options: {
     event.preventDefault();
     options.onUnavailable();
   };
+  const restored = () => {
+    if (disposed) return;
+    for (const surface of surfaces) surface.texture.needsUpdate = true;
+    scheduler.invalidate();
+  };
   options.canvas.addEventListener("webglcontextlost", lost);
+  options.canvas.addEventListener("webglcontextrestored", restored);
   slot.set(options.model);
   return {
     setScreen(next) {
@@ -573,6 +579,7 @@ export function createDuoViewer(options: {
       scheduler.dispose();
       slot.dispose();
       options.canvas.removeEventListener("webglcontextlost", lost);
+      options.canvas.removeEventListener("webglcontextrestored", restored);
       for (const surface of surfaces) surface.texture.dispose();
       scene.environment = null;
       environment.dispose();

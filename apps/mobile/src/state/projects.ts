@@ -1,5 +1,7 @@
+import { createGitTreeEnvironmentAtoms } from "@t3tools/client-runtime/state/gitTree";
 import { createEnvironmentProjectAtoms } from "@t3tools/client-runtime/state/projects";
 import { createProjectEnvironmentAtoms } from "@t3tools/client-runtime/state/projects";
+import { createUnityEnvironmentAtoms } from "@t3tools/client-runtime/state/unity";
 
 import { environmentCatalog } from "../connection/catalog";
 import { connectionAtomRuntime } from "../connection/runtime";
@@ -14,3 +16,7 @@ export const environmentProjects = createEnvironmentProjectAtoms({
 export const projectEnvironment = createProjectEnvironmentAtoms(connectionAtomRuntime, {
   projectAtom: environmentProjects.projectAtom,
 });
+const unityEnvironmentAtoms = createUnityEnvironmentAtoms(connectionAtomRuntime);
+export const unityStatusQuery = unityEnvironmentAtoms.status;
+export const unityInstallBridge = unityEnvironmentAtoms.installBridge;
+export const gitTreeQuery = createGitTreeEnvironmentAtoms(connectionAtomRuntime).status;

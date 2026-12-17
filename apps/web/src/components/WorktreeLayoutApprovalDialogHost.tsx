@@ -54,7 +54,7 @@ export function WorktreeLayoutApprovalDialogHost() {
               <T>
                 <Var>{request?.projectTitle ?? ""}</Var> sets up worktree threads with its own
                 commands from <code>t3.json</code>. They run on this environment's machine with your
-                permissions, outside any agent sandbox. You are asked again whenever their text
+                permissions, outside any servant sandbox. You are asked again whenever their text
                 changes.
               </T>
             </AlertDialogDescription>

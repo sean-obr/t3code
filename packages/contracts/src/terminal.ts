@@ -245,6 +245,61 @@ const TerminalSessionInput = Schema.Struct({
 });
 export type TerminalSessionInput = typeof TerminalSessionInput.Encoded;
 
+const SshIdentifierSchema = TrimmedNonEmptyStringSchema.check(
+  Schema.makeFilter((value) => !value.startsWith("-") && !/[\s\x00-\x1f\x7f]/.test(value), {
+    message: "Must not start with '-' or contain whitespace",
+  }),
+);
+
+export const TerminalSshTargetSchema = Schema.Struct({
+  host: SshIdentifierSchema.check(Schema.isMaxLength(255)),
+  username: Schema.optional(SshIdentifierSchema.check(Schema.isMaxLength(128))),
+  port: Schema.optional(
+    Schema.Int.check(Schema.isGreaterThanOrEqualTo(1), Schema.isLessThanOrEqualTo(65_535)),
+  ),
+});
+export type TerminalSshTarget = typeof TerminalSshTargetSchema.Type;
+
+export function formatTerminalSshTarget(target: TerminalSshTarget): string {
+  const base = target.username ? `${target.username}@${target.host}` : target.host;
+  return target.port !== undefined ? `${base}:${target.port}` : base;
+}
+
+/** Parses `[user@]host[:port]` into a validated `TerminalSshTarget`, or null if invalid. */
+export function parseTerminalSshTargetInput(raw: string): TerminalSshTarget | null {
+  const trimmed = raw.trim();
+  if (trimmed.length === 0 || /[\s\x00-\x1f\x7f]/.test(trimmed)) return null;
+  const atIndex = trimmed.indexOf("@");
+  const username = atIndex >= 0 ? trimmed.slice(0, atIndex) : undefined;
+  const hostPort = atIndex >= 0 ? trimmed.slice(atIndex + 1) : trimmed;
+  if (username !== undefined && (username.length === 0 || username.startsWith("-"))) return null;
+  const lastColon = hostPort.lastIndexOf(":");
+  const hasPort = lastColon > 0 && !hostPort.includes("]", lastColon);
+  const host = hasPort ? hostPort.slice(0, lastColon) : hostPort;
+  const portRaw = hasPort ? hostPort.slice(lastColon + 1) : undefined;
+  if (host.length === 0 || host.startsWith("-")) return null;
+  let port: number | undefined;
+  if (portRaw !== undefined) {
+    if (!/^\d+$/.test(portRaw)) return null;
+    port = Number.parseInt(portRaw, 10);
+    if (!Number.isInteger(port) || port < 1 || port > 65_535) return null;
+  }
+  return {
+    host,
+    ...(username !== undefined ? { username } : {}),
+    ...(port !== undefined ? { port } : {}),
+  };
+}
+
+export const SshDiscoveredHostSchema = Schema.Struct({
+  alias: Schema.String,
+  hostname: Schema.String,
+  username: Schema.NullOr(Schema.String),
+  port: Schema.NullOr(Schema.Number),
+  source: Schema.Literals(["ssh-config", "known-hosts"]),
+});
+export type SshDiscoveredHost = typeof SshDiscoveredHostSchema.Type;
+
 export const TerminalOpenInput = Schema.Struct({
   ...TerminalSessionInput.fields,
   cwd: TrimmedNonEmptyStringSchema,
@@ -254,6 +309,7 @@ export const TerminalOpenInput = Schema.Struct({
   env: Schema.optional(TerminalEnvSchema),
   providerInstanceId: Schema.optional(ProviderInstanceId),
   stopOnSettle: Schema.optional(Schema.Boolean),
+  sshTarget: Schema.optional(TerminalSshTargetSchema),
 });
 export type TerminalOpenInput = typeof TerminalOpenInput.Type;
 
@@ -281,6 +337,7 @@ export const TerminalAttachInput = Schema.Struct({
   restartIfNotRunning: Schema.optional(Schema.Boolean),
   // Resubscriptions preserve stopped terminals; unknown IDs recover after a server restart.
   resume: Schema.optional(Schema.Boolean),
+  sshTarget: Schema.optional(TerminalSshTargetSchema),
 });
 export type TerminalAttachInput = typeof TerminalAttachInput.Type;
 

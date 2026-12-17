@@ -1805,7 +1805,7 @@ function AgentMessageFoldHeader(props: {
     selectShellTitle,
   );
   const gt = useGT();
-  const label = senderShellTitle || props.senderTitle?.trim() || gt`Agent`;
+  const label = senderShellTitle || props.senderTitle?.trim() || gt`Servant`;
   return (
     <Pressable
       accessibilityRole="button"
@@ -2436,7 +2436,7 @@ function renderFeedEntry(
         {agentsLabel ? (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={m(msg`Open agents, ${{ agents: agentsLabel }}`)}
+            accessibilityLabel={m(msg`Open servants, ${{ agents: agentsLabel }}`)}
             accessibilityHint={m(msg("Opens this turn's subagents"))}
             onPress={props.onOpenAgents}
             className="min-h-[44px] max-w-[52%] flex-row items-center gap-1 pl-2 active:opacity-70"
@@ -2805,7 +2805,7 @@ function renderFeedEntry(
         >
           {presentation.attribution === "t3code" ? (
             <Text className="mb-1 pr-1 font-t3-medium text-2xs text-foreground-muted opacity-60">
-              {m(msg("Sent by T3 Code"))}
+              {m(msg("Sent by MelonBrew"))}
             </Text>
           ) : null}
           {presentation.guestName !== undefined ? (
@@ -5512,7 +5512,7 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
           >
             <ThreadFeedPlaceholder
               title={gt`No conversation yet`}
-              detail={gt`Ask the agent to inspect the repo, run a command, or continue the active thread.`}
+              detail={gt`Ask the servant to inspect the repo, run a command, or continue the active thread.`}
               topInset={topContentInset}
               bottomInset={bottomContentInset}
               horizontalPadding={horizontalPadding}

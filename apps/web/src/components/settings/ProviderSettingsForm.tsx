@@ -116,7 +116,7 @@ const PACKAGE_FIELD_TEXT: ReadonlyMap<string, string | Msg> = new Map([
   ["GCP project", msg("GCP project")],
   ["GCP location", msg("GCP location")],
   ["ACP source", msg("ACP source")],
-  ["Registry agent ID", msg("Registry agent ID")],
+  ["Registry agent ID", msg("Registry servant ID")],
   ["Executable override", msg("Executable override")],
   ["Authentication method", msg("Authentication method")],
   ["Server URL", msg("Server URL")],
@@ -174,11 +174,11 @@ const PACKAGE_FIELD_TEXT: ReadonlyMap<string, string | Msg> = new Map([
   ],
   [
     "Required for Gemini Enterprise. Agent Platform uses it when no API key is set.",
-    msg("Required for Gemini Enterprise. Agent Platform uses it when no API key is set."),
+    msg("Required for Gemini Enterprise. Servant Platform uses it when no API key is set."),
   ],
   [
     "Region for Gemini Enterprise or Agent Platform.",
-    msg("Region for Gemini Enterprise or Agent Platform."),
+    msg("Region for Gemini Enterprise or Servant Platform."),
   ],
   [
     "Custom ACP executable. Leave empty to select automatically.",
@@ -186,7 +186,7 @@ const PACKAGE_FIELD_TEXT: ReadonlyMap<string, string | Msg> = new Map([
   ],
   [
     "Agent identifier from the official ACP Registry, for example 'devin'.",
-    msg("Agent identifier from the official ACP Registry, for example 'devin'."),
+    msg("Servant identifier from the official ACP Registry, for example 'devin'."),
   ],
   [
     "Executable on this environment. For registry agents, this overrides the distribution executable while keeping its arguments and environment.",
@@ -211,11 +211,11 @@ const PACKAGE_FIELD_TEXT: ReadonlyMap<string, string | Msg> = new Map([
   ],
   ["Path to the OpenCode binary.", msg("Path to the OpenCode binary.")],
   [
-    "Leave blank to let T3 Code spawn the server when needed.",
-    msg("Leave blank to let T3 Code spawn the server when needed."),
+    "Leave blank to let melonbrew spawn the server when needed.",
+    msg("Leave blank to let melonbrew spawn the server when needed."),
   ],
   ["Stored separately on the host.", msg("Stored separately on the host.")],
-  ["Path to the Pi coding agent binary.", msg("Path to the Pi coding agent binary.")],
+  ["Path to the Pi coding agent binary.", msg("Path to the Pi coding servant binary.")],
   [
     "Additional CLI arguments passed to pi --mode rpc on session start.",
     msg("Additional CLI arguments passed to pi --mode rpc on session start."),

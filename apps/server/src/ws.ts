@@ -5,6 +5,7 @@ import {
 } from "@t3tools/contracts";
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- A synchronous digest inside the pure provider mapping.
 import * as NodeCrypto from "node:crypto";
+import { discoverSshHosts } from "@t3tools/ssh/config";
 import * as FeatureFlags from "@t3tools/shared/FeatureFlags";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as HttpObservability from "@t3tools/shared/httpObservability";
@@ -164,6 +165,8 @@ import * as ThreadViewers from "./orchestration-v2/ThreadViewers.ts";
 import * as CommandOutputHub from "./orchestration-v2/CommandOutputHub.ts";
 import * as McpAppRequests from "./mcpApps/McpAppRequests.ts";
 import * as McpSignIn from "./mcpApps/McpSignIn.ts";
+import { inspectUnityStatus, installUnityBridge } from "./unity/UnityStatus.ts";
+import { inspectGitTree } from "./git/GitTree.ts";
 import * as ProviderSessionManager from "./orchestration-v2/ProviderSessionManager.ts";
 import * as ThreadLaunchService from "./orchestration-v2/ThreadLaunchService.ts";
 import * as ThreadMessageIntake from "./orchestration-v2/ThreadMessageIntake.ts";
@@ -1281,6 +1284,7 @@ const TERMINAL_WS_RPC_TAGS = [
   WS_METHODS.terminalResize,
   WS_METHODS.terminalClear,
   WS_METHODS.terminalClose,
+  WS_METHODS.sshDiscoverHosts,
   WS_METHODS.terminalObserve,
   WS_METHODS.subscribeTerminalMetadata,
 ] as const;
@@ -3300,6 +3304,12 @@ export const layerTerminalWsRpc = TerminalWsRpcGroup.toLayer(
         terminalManager.resize(input, terminalViewerId(metadata)),
       [WS_METHODS.terminalClear]: (input) => terminalManager.clear(input),
       [WS_METHODS.terminalClose]: (input) => terminalManager.close(input),
+      [WS_METHODS.sshDiscoverHosts]: () =>
+        discoverSshHosts({}).pipe(
+          Effect.catch((error) =>
+            Effect.logWarning("ssh host discovery failed", { error }).pipe(Effect.as([])),
+          ),
+        ),
       [WS_METHODS.terminalObserve]: (input) =>
         terminalOutputStream(
           (listener, registerCleanup) =>
@@ -4134,6 +4144,19 @@ const layerWsRpc = (
           [WS_METHODS.providerMcpSignInStart]: (input) => mcpSignIn.start(input),
           [WS_METHODS.providerMcpSignInComplete]: (input) => mcpSignIn.complete(input),
           [WS_METHODS.mcpGatewayServers]: (input) => mcpSignIn.gatewayServers(input),
+          [WS_METHODS.unityStatus]: Effect.fnUntraced(function* (input) {
+            const settings = yield* serverSettings.getSettings.pipe(
+              Effect.catch(() => Effect.succeed({ mcpServers: {}, projectSettingsOverrides: {} })),
+            );
+            return yield* inspectUnityStatus({ request: input, settings });
+          }),
+          [WS_METHODS.unityInstallBridge]: Effect.fnUntraced(function* (input) {
+            const config = yield* ServerConfig.ServerConfig;
+            return yield* installUnityBridge({ request: input, serverPort: config.port });
+          }),
+          [WS_METHODS.gitTree]: Effect.fnUntraced(function* (input) {
+            return yield* inspectGitTree({ request: input });
+          }),
           [WS_METHODS.mcpServerIcons]: () => mcpSignIn.serverIcons,
           [WS_METHODS.mcpGatewaySignInStart]: (input) => mcpSignIn.gatewaySignInStart(input),
           [WS_METHODS.mcpGatewaySignInComplete]: (input) => mcpSignIn.gatewaySignInComplete(input),

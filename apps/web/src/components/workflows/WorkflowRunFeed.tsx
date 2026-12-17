@@ -308,7 +308,7 @@ export function WorkflowRunFeed({
     // Busy while the dialog is up, so a second click does not open a second one.
     setBusy(true);
     const confirmed = await (requestConfirmDialog(
-      gt`Cancel ${{ title: run.title }}? Its agents stop and the run cannot be resumed.`,
+      gt`Cancel ${{ title: run.title }}? Its servants stop and the run cannot be resumed.`,
       { variant: "destructive" },
     ) ?? Promise.resolve(false));
     if (!confirmed) return setBusy(false);
@@ -2092,7 +2092,7 @@ function WorkflowQuestionCard({
               className="cursor-pointer hover:text-foreground"
               onClick={() => question.thread !== null && onOpenThread(question.thread)}
             >
-              <T>Ask the agent first</T>
+              <T>Ask the servant first</T>
             </button>
           )}
         </div>

@@ -11,6 +11,7 @@ import {
 import { useLocation, useMatches, useRouter, type AnyRouter } from "@tanstack/react-router";
 
 import { moveWorkspaceFocus, workspaceAreaProps } from "../lib/workspaceFocus";
+import { useSidebarKanbanStore } from "../sidebarKanbanStore";
 import { isCommandPaletteOpen } from "../commandPaletteBus";
 import { isElectron } from "../env";
 import {
@@ -468,8 +469,17 @@ export function AppSidebarLayout({
       ? { "--workspace-controls-left": MACOS_TRAFFIC_LIGHTS_LEFT_INSET }
       : {}
   ) as CSSProperties;
+  const { kanbanExpanded, archiveLeftOpen } = useSidebarKanbanStore();
+  const baseSidebarWidth = clampThreadSidebarWidth(
+    sidebarWidth,
+    sidebarMinimumWidth,
+    sidebarMaximumWidth,
+  );
+  const resolvedSidebarWidth = kanbanExpanded
+    ? "clamp(500px, 50vw, 720px)"
+    : `${archiveLeftOpen ? baseSidebarWidth + 176 : baseSidebarWidth}px`;
   const sidebarProviderStyle = {
-    "--sidebar-width": `${clampThreadSidebarWidth(sidebarWidth, sidebarMinimumWidth, sidebarMaximumWidth)}px`,
+    "--sidebar-width": resolvedSidebarWidth,
     "--panel-animation-duration": `${panelAnimationDurationMs}ms`,
     ...windowControlsInsetStyle,
   } as CSSProperties;

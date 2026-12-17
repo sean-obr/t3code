@@ -57,11 +57,13 @@
   "e80ac53c256085a3": "Fichiers",
   "034d9f50add4b39b": "Fichier",
   "c4bad2a58ef44075": "Git",
+  "f8e6bbfd4586de2b": "Git tree",
   "3166aac59e03e6b1": "Commiter les modifications",
   "7ff599ce2f4147af": "Branches et worktrees",
   "32fc3d65c651252d": "Confirmer l’action",
-  "ee4d104c54e60bd3": "Agents",
+  "05d4ab0963570da9": "Servants",
   "a3a757da09429992": "Travail en arrière-plan",
+  "f38dcc84beba59e7": "Unity",
   "ee013911cb499b1e": "Pull requests associées",
   "ee6c5844f9bfa854": "Partager avec un invité",
   "338147cdb95ab166": "Continuer sur une autre machine",
@@ -148,12 +150,12 @@
   "222febaf80bd2401": "Obsolète",
   "8f29268b15b0a3c9": "En échec",
   "23690dc2752c51ab": "Terminé",
-  "4489e5aa60e36321": "Échec du travail de l’agent",
-  "1e214b4c22f50149": "Travail de l’agent terminé",
-  "6b2f7deb47aa1b0f": "Statut de l’agent obsolète",
+  "81d35c858f1ceefb": "Échec du travail de l’servant",
+  "f206d28968352c10": "Travail de l’servant terminé",
+  "97d575eba2d52712": "Statut de l’servant obsolète",
   "12e4510bcfeef6b2": "Approbation",
   "7d9704d50fa99df2": "Réponse",
-  "9a26c77caf8469e4": "Aucun agent actif",
+  "f3d7d8665482671f": "Aucun servant actif",
   "63765670d612e2c0": [
     [
       "count",
@@ -194,9 +196,10 @@
       }
     ]
   ],
-  "f5d52ecc6e4e824d": ["Connectez-vous à ", ["product"], " pour voir les agents"],
+  "122d8eb62a97b0c6": ["Connectez-vous à ", ["product"], " pour voir les servants"],
   "48e19f09d546191b": ["Impossible de joindre ", ["product"]],
-  "46031a631d8ffd36": "Chargement des agents…",
+  "26574ee224b38102": "Chargement des servants…",
+  "930c2fc14cf651df": "Ask an servant in MelonBrew to make a widget",
   "715f10c75e69c6df": "Compte",
   "018f9e5edf0f7b0a": ["Ouvrez ", ["app"], " pour actualiser"],
   "b41df0905d0e909e": "Aucune limite de session signalée",
@@ -285,12 +288,12 @@
     ["reason"],
     " Tu peux toujours utiliser le navigateur diffusé pour cet onglet."
   ],
-  "dfeb121b3d5b58c6": ["Mettez à jour T3 Code sur ", ["environment"]],
+  "d145335842490016": ["Update MelonBrew on ", ["environment"]],
   "75468727bc97f171": ["Non connecté à ", ["environment"]],
   "ef0966762e0bc8a2": ["Impossible d’atteindre ", ["host"]],
-  "af5b12bdf2165f3d": [
+  "4159e842907bfa3b": [
     ["environment"],
-    " exécute une version de T3 Code qui ne peut pas ouvrir ses pages localhost sur cet appareil. Mettez-la à jour là-bas, puis réessayez."
+    " runs a version of MelonBrew that can't open its localhost pages on this device. Update it there, then try again."
   ],
   "e0024a2eaf9b5531": [
     "Les pages du localhost de ",
@@ -347,43 +350,43 @@
       }
     ]
   ],
-  "dc169b011b0738a6": [
+  "8c2ea126242149a1": [
     ["device"],
-    " s’est connecté via ",
+    " connected through ",
     ["product"],
-    ". Si ce n’était pas vous, supprimez-le dans Paramètres → Accès de T3 Code sur cet ordinateur."
+    ". If this was not you, remove it in Settings → Access in MelonBrew on that computer."
   ],
-  "c8b9648b261cadc6": [
+  "3d98fa042011160e": [
     [
       "count",
       "plural",
       {
-        "one": [["count"], " appareil s’est connecté"],
-        "other": [["count"], " appareils se sont connectés"]
+        "one": [["count"], " device"],
+        "other": [["count"], " devices"]
       }
     ],
-    " via ",
+    " connected through ",
     ["product"],
-    ". Si ce n’était pas vous, supprimez-les dans Paramètres → Accès de T3 Code sur cet ordinateur."
+    ". If this was not you, remove them in Settings → Access in MelonBrew on that computer."
   ],
-  "264a434905bff2fe": [
+  "22a9b3b0bb6fa7ad": [
     ["device"],
-    " s’est connecté via ",
+    " connected through ",
     ["product"],
-    ". Si ce n’était pas vous, supprimez-le dans Paramètres → Accès de T3 Code sur chaque ordinateur."
+    ". If this was not you, remove it in Settings → Access in MelonBrew on each computer."
   ],
-  "6d9f3fb9c7f97392": [
+  "be18aae0b49ff45c": [
     [
       "count",
       "plural",
       {
-        "one": [["count"], " appareil s’est connecté"],
-        "other": [["count"], " appareils se sont connectés"]
+        "one": [["count"], " device"],
+        "other": [["count"], " devices"]
       }
     ],
-    " via ",
+    " connected through ",
     ["product"],
-    ". Si ce n’était pas vous, supprimez-les dans Paramètres → Accès de T3 Code sur chaque ordinateur."
+    ". If this was not you, remove them in Settings → Access in MelonBrew on each computer."
   ],
   "1b724aa461039271": "Refuser",
   "24cb27df6ff1c9fc": "Approuver",
@@ -460,6 +463,7 @@
   "803b8be95bc84f86": ["Enregistré dans ", ["folder"]],
   "adf5b34fa8c2558e": "Impossible d’enregistrer la vidéo",
   "5d9ec13a4496fad2": "Impossible d’enregistrer l’image",
+  "afc8593a53d7333b": "Allow MelonBrew to add photos in Settings.",
   "02a856cd05be1a3a": "Partager",
   "a2abf7c762846f68": "Image",
   "0b303b3ba7026e1f": "Fichiers",
@@ -640,17 +644,16 @@
   "d931ea4a823c5243": "Machine surchargée",
   "20de429f218cecde": [["name"], " est surchargé"],
   "cc68f10e6c5a1150": "Les agents attendent sans cesse que le système libère de la mémoire, ils peuvent donc cesser de répondre. Arrêter le plus gros agent aide les autres.",
-  "86bfd4007360f1b2": "Les agents échouent une fois le disque plein. Supprimez les worktrees dont vous n’avez plus besoin.",
-  "54088d2b7b56b87b": [
-    "Il reste ",
+  "8240d33aed29d9ee": "Les servants échouent une fois le disque plein. Supprimez les worktrees dont vous n’avez plus besoin.",
+  "6a6f87731fc52870": [
     ["free"],
-    " là où T3 Code conserve ses données et ses worktrees. Les agents échouent une fois l’espace plein. Supprimez les worktrees dont vous n’avez plus besoin."
+    " left where MelonBrew keeps its data and worktrees. Servants fail once it is full. Remove worktrees you no longer need."
   ],
-  "79c1175191d93fb9": "Le travail attend un processeur libre la plupart du temps, les agents et les builds sont donc lents.",
-  "a6932d527b6e3772": "Le travail attend la plupart du temps des lectures et écritures disque, les agents sont donc lents.",
+  "afe2b1e0a6c336ed": "Le travail attend un processeur libre la plupart du temps, les servants et les builds sont donc lents.",
+  "1422d01427af92a4": "Le travail attend la plupart du temps des lectures et écritures disque, les servants sont donc lents.",
   "8331636ba4228be0": [["agent"], " (partagé)"],
-  "c1063e828b48acfd": "Impossible de forcer l’arrêt de l’agent",
-  "64fc680292b5ee66": "Forcer l’arrêt de l’agent ?",
+  "d6006d6ff734ee35": "Impossible de forcer l’arrêt de l’servant",
+  "0454d1d774adfa21": "Forcer l’arrêt de l’servant ?",
   "55ea72d3bd6f2b84": ["Forcer l’arrêt tue les processus de ", ["name"], " et met fin à son tour."],
   "59e5d2811cc6d5c8": "Forcer l’arrêt",
   "88f29e56d5447e8d": "Arrêt...",
@@ -715,7 +718,7 @@
   "ceaaa8a697aee9fd": "Objectif",
   "52faf41995975ee3": "Terminé",
   "b5c3f1ccd2e94ddb": "Vous :",
-  "94b8ad6efba40687": "Agent :",
+  "a16f08a8ae1ff5d7": "Servant :",
   "3b5b5a99c61ce092": "Réveillé",
   "1afc6188772d29dd": "Impossible de reporter le fil",
   "feb74aaaa671c005": "Cette heure de report est passée. Choisissez-en une autre.",
@@ -825,6 +828,7 @@
   "a8fc51f0b2663813": "Fil reporté",
   "01d4c303ea0528cd": "Fil désépinglé",
   "c9d86f68f5e2e61f": "Annuler",
+  "3a4825a25efdbaea": "That took too long, so MelonBrew didn't do it. Try again.",
   "dd633616606eb095": "Rechercher des labels",
   "fc859072a76ba3d6": "Rechercher des personnes",
   "07c70cd83e3aa30c": "Impossible de charger les libellés",
@@ -902,7 +906,7 @@
   "06f372b474ad4cc7": "Environnement hors ligne",
   "d499607681259951": "Reconnectez-vous pour charger les tickets.",
   "9d4dd7d1d3c2c1bf": "Tickets indisponibles",
-  "129754340233135d": "Mettez à jour le serveur T3 Code de l’environnement pour parcourir les tickets.",
+  "017cf0976a0b53c3": "Update the environment's MelonBrew server to browse issues.",
   "a20baba0c6f9c47f": "Connecter un environnement",
   "6302509a41c43566": "Ajoutez un environnement dans Paramètres pour parcourir ses tickets.",
   "ee07a37a7d4fa36f": "Le chargement de la page suivante a échoué.",
@@ -1066,9 +1070,9 @@
     ["detail"]
   ],
   "80f2e896f90df81a": "L’environnement n’est pas connecté.",
-  "9136892ded43caed": "Impossible d’activer la publication de l’activité de l’agent.",
-  "8ff401289f9af99e": [
-    "Impossible d’activer la publication de l’activité de l’agent : ",
+  "ce9f9c08aa790a30": "Impossible d’activer la publication de l’activité de l’agent.",
+  "6d7555118d9ba582": [
+    "Impossible d’activer la publication de l’activité de l’servant : ",
     ["detail"]
   ],
   "f8df23da823ee450": "Impossible d’obtenir la preuve d’association de l’environnement.",
@@ -1083,7 +1087,7 @@
     "Impossible de configurer l’accès au relais de l’environnement : ",
     ["detail"]
   ],
-  "69da2e5010a95425": "Travail des agents en cours",
+  "7f48df02fd18a1fc": "Travail des servants en cours",
   "9d9c18268cdf1faf": "Connexion",
   "ea5758af01cd62b9": "Démarrez ou reconnectez un environnement avant d’ajouter un projet.",
   "5fc39e81d8249875": "Environnements",
@@ -1159,7 +1163,7 @@
     ["number"],
     " n’a pas pu être chargée, cette tâche part donc de votre branche par défaut."
   ],
-  "a0ad371da6de2f3a": "Agent",
+  "e68bd7d38191b1b1": "Servant",
   "42b633fa314d2bfd": "Poursuivre le fil",
   "5570b96b724cb342": "Travailler dessus dans un fil",
   "49e373cc96067a82": "Chargement des fils associés…",
@@ -2342,7 +2346,7 @@
   "4453bd64f3953ed4": ["Dossier de configuration, ex. ", ["path"]],
   "200b118f02777c45": "Ajouter",
   "a7ddc2e3231f2462": "Actualiser les environnements",
-  "b7a9f45c51f95881": ["Connectez-vous à votre compte T3 pour configurer ", ["product"], "."],
+  "b291fcca6bda48a7": ["Connectez-vous à votre compte Melon pour configurer ", ["product"], "."],
   "ec88a8212d95fe67": "Ne plus afficher",
   "f340e3b7ed882d90": [
     "Il reste sur votre compte ",
@@ -2439,20 +2443,21 @@
   "8a8ff278f0e01f14": "Actualiser les environnements cloud",
   "27c4ea0622dd8d08": "Aucun environnement connecté pour l’instant.",
   "20fb17df3ae85930": "Touchez + pour en ajouter une.",
+  "8473b6144b01a675": "Ask an agent for a widget, such as “a widget with my open PRs”. Then add the MelonBrew widget to your Home Screen and pick it.",
   "30744965b7824336": "Désactivé",
-  "a0027242afc82925": "Les agents n'envoient aucun retour à l'équipe T3.",
+  "c171678692cdd646": "Les servants n'envoient aucun retour à l'équipe Melon.",
   "67b629d0f2dcabdb": "À ma demande",
   "0c642bfe7530bfda": "À votre demande, un court rapport vous est présenté et vous l'envoyez si vous l'approuvez.",
   "7649181bd2173f19": "Automatique",
-  "1c3550ca6f3e631a": "Les agents signalent aussi spontanément les problèmes qu'ils rencontrent dans T3 Code.",
+  "882a4c1e326723ec": "Servants also report MelonBrew problems they hit on their own.",
   "7f4410b72f4ab572": ["Bêta : ", ["feature"]],
   "eaa192350a5a77de": "Checkout rapide des worktrees",
-  "852caba091be79ab": "Sur Mac, clone les nouveaux worktrees depuis une copie en cache dans le dossier T3 home au lieu d’écrire chaque fichier. Utilise le checkout Git normal quand ce n’est pas possible. La désactivation supprime le cache.",
+  "3fea055e55b1817c": "Sur Mac, clone les nouveaux worktrees depuis une copie en cache dans le dossier Melon home au lieu d’écrire chaque fichier. Utilise le checkout Git normal quand ce n’est pas possible. La désactivation supprime le cache.",
   "bfe8496c33b2169d": "Compactage en arrière-plan",
-  "6bcab932555ed08c": "Les rapports sont envoyés à l'équipe T3. Un rapport demandé vous est d'abord présenté dans une carte, avec un résumé des derniers tours. Activez « Inclure la conversation » dans cette carte pour ajouter les messages des tours concernés par le rapport.",
+  "83ead72374a5c35e": "Les rapports sont envoyés à l'équipe Melon. Un rapport demandé vous est d'abord présenté dans une carte, avec un résumé des derniers tours. Activez « Inclure la conversation » dans cette carte pour ajouter les messages des tours concernés par le rapport.",
   "e16a9dad2a2b646f": "Connectez un environnement pour essayer ses bêtas.",
-  "115808deb6cce3ae": "Bêta : Retours des agents",
-  "0679c5c182b11ff5": ["Bêta : Retours des agents · ", ["label"]],
+  "63ec61816e0bdd65": "Bêta : Retours des servants",
+  "d64471c1410f107f": ["Bêta : Retours des servants · ", ["label"]],
   "2e9a0d339c3466d9": "The bottom bar shows the first three enabled sections alongside Settings. Remaining sections appear at the top of Settings. Hidden sections appear only here. Settings always stays last. Saved on this device.",
   "55e1dbf06069a49a": "Ordre des onglets",
   "2d1af586539c9b77": "Masqué",
@@ -2487,14 +2492,14 @@
     "."
   ],
   "c37bed0bc91263e4": "Activité en cours indisponible",
-  "6262bd719c6b7cbc": "Impossible d’activer les notifications des agents.",
+  "d1cfdb535d1f5b29": "Impossible d’activer les notifications des agents.",
   "454f7656edd90f01": "Autorisation de notification requise",
-  "83ed1551f2c3d1be": "Activez les notifications dans les Réglages du système pour afficher l’activité en cours des agents.",
+  "0d0732845b3d4b15": "Activez les notifications dans les Réglages du système pour afficher l’activité en cours des agents.",
   "015efd07ad28c06c": "Certains environnements doivent être mis à jour",
   "fffee9da1a1944db": "La préférence de l’appareil a été enregistrée. Mettez à jour les anciens serveurs d’environnement pour l’y appliquer.",
   "f37342ee0afd686a": "Activité en cours activée",
   "efdbea5c2d108c35": "Live Activities activées",
-  "505fb5b0a5ca1385": "Les mises à jour d’activité des agents sont activées pour les environnements compatibles.",
+  "574a8f132ecdd928": "Les mises à jour d’activité des servants sont activées pour les environnements compatibles.",
   "55b84e11252e3862": "Les mises à jour de l’activité des agents sont activées. Ajoutez un environnement pour commencer à les recevoir.",
   "11efbf5181ffa65f": "Impossible de terminer l’activation des mises à jour d’activité",
   "91e6b455c731e2d0": [
@@ -2509,14 +2514,13 @@
     "."
   ],
   "63b1d0d5fac389c6": "Live Activities indisponibles",
-  "afe11ecd36dac56f": "Impossible d’activer les mises à jour de l’activité des agents.",
-  "d54834c9ff78cc32": "Impossible de désactiver les mises à jour de l’activité des agents.",
-  "8550992440d452e9": "Live Updates des agents",
-  "6d63f6013a39f986": "Activité en cours des agents",
+  "f4c69abecef835f1": "Impossible d’activer les mises à jour de l’activité des agents.",
+  "a31247bea35c1249": "Live Updates des servants",
+  "a0bbd7bb84d23473": "Activité en cours des servants",
   "776b65760a83bf16": "Mises à jour des Live Activities",
-  "ff0fdf3c51df20b5": "Afficher les agents en cours et les approbations en attente dans une notification permanente",
-  "abc04b5094bd38d5": "Afficher les agents en cours et les approbations en attente sur l’écran verrouillé et Dynamic Island",
-  "1d8d992f311ad550": "Activité des agents",
+  "65daa472bdc6fa16": "Afficher les servants en cours et les approbations en attente dans une notification permanente",
+  "1ffe304ccb17ac5f": "Afficher les servants en cours et les approbations en attente sur l’écran verrouillé et Dynamic Island",
+  "638ce0236f29abfe": "Activité des servants",
   "4bc673fc6e560b1e": "Notifications de l’appareil",
   "cf478ef4da4e52df": "Approbations, questions et travail terminé de tous les environnements de votre compte",
   "e23d70029f516309": "Désactiver la préférence Live Activity",
@@ -2571,16 +2575,16 @@
   "0dba4d3b48f689c8": "Mettre en file d’attente",
   "956651298f452ba0": "Votre message attend et s’exécute une fois le tour actuel terminé.",
   "e36ec1053d6d6d48": "Réorienter",
-  "4f45df35356752d3": "Votre message parvient immédiatement à l’agent et modifie ce sur quoi il travaille.",
-  "c6b68b5251170cac": "Pendant que l’agent travaille",
+  "fd4453799234993c": "Votre message parvient immédiatement à l’servant et modifie ce sur quoi il travaille.",
+  "a4d96641ed2f124b": "Pendant que l’servant travaille",
   "d0d51de28c6c1199": "L’appui long sur Envoyer, qui utilise l’autre option une seule fois, n’est pas encore disponible.",
   "b752d257b98e76e8": "Dépôt Git",
   "bf3283f05a785a2d": "Dossier",
   "e9e59cea46148bff": "Introuvable",
   "f9cafe8af6198d6b": "Échec de la mise à jour des dépôts",
   "457131b2ba7b6b6e": "Retirer le dossier",
-  "a149aff06bdfa175": [
-    "Les agents de ce projet cessent de travailler dans ",
+  "70377baa91340237": [
+    "Les servants de ce projet cessent de travailler dans ",
     ["name"],
     ". Les fichiers sur le disque ne sont pas modifiés."
   ],
@@ -2712,7 +2716,7 @@
   "1381f649a54865d2": "Nom",
   "fcfef3208e148d3c": "Vérifier les problèmes",
   "86d681e02962bb29": "Prompt",
-  "386970de589b9a12": "Que doit faire l’agent à chaque fois ?",
+  "672c740508efde36": "Que doit faire l’servant à chaque fois ?",
   "0311ab4e64a48fbf": "Contexte",
   "614cb7779d6932a5": "Aucun projet disponible",
   "77a5a402f217da4b": "Permissions",
@@ -2749,7 +2753,7 @@
   "5711fad64864f5bd": "L’URL actuelle cesse immédiatement de fonctionner.",
   "0e518931a3263996": "Renouveler",
   "5bc4fd28bc869955": "Impossible de renouveler l’URL",
-  "97bbd19475dc182c": [
+  "d73b3a1629ee8162": [
     "Le prompt peut utiliser ",
     ["body"],
     ", ",
@@ -2788,7 +2792,7 @@
   "9fcf43f2644e7fe9": "Les fournisseurs compatibles approuvent les actions courantes ; les autres demandent toujours.",
   "6420d1b544e25bc0": "Autoriser les commandes et les modifications sans demander.",
   "7fc9b5db11995463": "Après le tour",
-  "5289ecdc32c9f73d": "Affiche la réponse quand l’agent a terminé.",
+  "549a3931a47abd24": "Affiche la réponse quand l’servant a terminé.",
   "edb858c509e59378": "Paragraphes terminés",
   "4049cded13bd35e9": "Affiche chaque paragraphe ou bloc de code dès qu’il est complet.",
   "daf7725a67ee91fe": "Utilise le t3.json du dépôt, ou initialise de façon récursive.",
@@ -2856,8 +2860,8 @@
   "87116d3aa4641da2": "Autorisations par défaut",
   "6e01051c277edcf0": "Affichage progressif des réponses",
   "080216bcb7953282": "Navigateur d’aperçu",
-  "cc274ca68179cb42": "Accès des agents au navigateur",
-  "f10b70ce3d236ea6": "Autorise les agents à utiliser le navigateur d’aperçu intégré.",
+  "07fdc588dd42ac2d": "Accès des servants au navigateur",
+  "9a89c93208fd012f": "Autorise les servants à utiliser le navigateur d’aperçu intégré.",
   "053874d81eaeaa89": "Limites d’utilisation",
   "0b9bf3c26e587da8": "Reprendre après les limites d’utilisation",
   "537b13fd9a0e132a": "Reprend automatiquement les fils quand leurs limites d’utilisation sont réinitialisées. Vous pouvez annuler la reprise automatique dans chaque fil.",
@@ -2872,8 +2876,10 @@
   "5c596848e31e0797": "Appliquer les valeurs par défaut de clôture automatique",
   "c3634a39f8c033a6": "Révoquer",
   "fffe0c4762768026": "Tout réinitialiser",
+  "38d84a8899a10278": "Retirer les crédits d’servant lors de la fusion",
   "87fb3f6be3f8e816": ["Révoquer l’autorisation de ", ["tool"]],
-  "e2c145d54ad3df58": "Retirer les crédits d’agent lors de la fusion",
+  "b92498fe53bdd5ee": "Retire les crédits d’servant reconnus des messages de fusion et de squash sur les hébergeurs qui le permettent, en gardant les co-auteurs humains. Inclut la fusion automatique. Exclut les files de fusion, les fusions de pile et les commits existants.",
+  "7a4e1e4565da2f8d": "Empêche l’ordinateur de se mettre en veille pendant que les servants travaillent. Fermer le capot d’un portable le met quand même en veille.",
   "a3fb8ed4e97fd182": "Retire les crédits d’agent reconnus des messages de fusion et de squash sur les hébergeurs qui le permettent, en gardant les co-auteurs humains. Inclut la fusion automatique. Exclut les files de fusion, les fusions de pile et les commits existants.",
   "35aeafc51ae40ad1": "Branche par défaut",
   "5dd232f61ab522d2": "Pull automatique",
@@ -2896,10 +2902,10 @@
   "a3835242b9d3f31e": "Vérifie si des versions plus récentes des CLI de fournisseurs installées sont disponibles et récupère les mises à jour du catalogue de modèles. Désactivé, les nouveaux modèles peuvent ne pas apparaître.",
   "c215cdcdd8d10f69": "Poursuivre après un redémarrage",
   "cc219dda86f357ab": "Reprend les fils interrompus après une mise à jour ou un redémarrage.",
-  "ed2b58aa84b4ca1c": "Empêcher la mise en veille pendant que les agents travaillent",
+  "45736a409ec2850f": "Empêcher la mise en veille pendant que les servants travaillent",
   "6422aaf10e826a7a": "Empêche l’ordinateur de se mettre en veille pendant que les agents travaillent. Fermer le capot d’un portable le met quand même en veille.",
   "b35682794f0edef1": "Connexions",
-  "e629567149ce1724": "Compte T3",
+  "a86476c0918c2cb9": "Compte Melon",
   "d29aa6295b2ed960": "se connecter",
   "15368ca423bc9cd5": "se déconnecter",
   "d84e696bb1658803": "identifiant",
@@ -2913,7 +2919,7 @@
   "5de16c52eebfced6": "push",
   "5cd5f0f321150acb": "alertes",
   "c72e241accfe5c70": "live activity",
-  "804a644038174687": "activité des agents",
+  "e3b8abe77f2b9a87": "activité des servants",
   "236a3358c0e50ed0": "Général",
   "b7508c3a0ad5f520": "langue",
   "5fe640082d58acf3": "paramètres régionaux",
@@ -2948,7 +2954,7 @@
   "9bc8966d1eed635d": "pull request",
   "58482cb7c4347e82": "tickets",
   "951f03c1893551ea": "fournisseur",
-  "b11b50911cfd025d": "agents",
+  "18cfb1d9a4c0d956": "servants",
   "517bce632fda3004": "sous-agents",
   "362e364a5e90281f": "spacer",
   "543dbea675886ae9": "masquer",
@@ -2964,7 +2970,7 @@
   "4089d455429d86eb": "relances",
   "b20b211e83d282ce": "file d’attente",
   "70e10e8240b25752": "réorienter",
-  "29af836a9813fd87": "pendant que l’agent travaille",
+  "e48ae464a3003918": "pendant que l’servant travaille",
   "fabf341453338782": "Clavier",
   "962bf4b27886035b": "touche retour",
   "2820e65c890f459c": "envoyer le message",
@@ -2996,7 +3002,7 @@
   "14667782b208ab22": "épingler",
   "56dd442cf27bf0b9": "archiver",
   "4dea9f4f2a3499b3": "pull requests",
-  "0be5e0749250664d": "crédits d’agent",
+  "c8a5b642058ef4e3": "crédits d’servant",
   "2afe441fe47f1267": "branche par défaut",
   "3a572375d74f0cb9": "pull automatique",
   "5db0520e5047df6e": "nommage des branches",
@@ -3012,7 +3018,6 @@
   "6200e29a6517a89e": "bêta",
   "90e1ef609e516583": "environnements associés",
   "ff10e831e3611536": "checkout rapide des worktrees",
-  "fcac476519a8afec": "retours des agents",
   "b9048fe222bb7936": "À propos",
   "45f8a509e1694a73": "version",
   "6242a11a71a13faf": "stockage du client",
@@ -3108,12 +3113,12 @@
   "c692c133fd042255": "Déconnecter",
   "08cbda46f4044edb": "Non lié",
   "15c195c21d74e854": [["scope"], " ", ["tracker"], " pour ", ["project"]],
-  "0aa4351f9b03a0f4": [
+  "6f5782924bbf26f5": [
     "Choisissez un ou plusieurs ",
     ["scope"],
     "s ",
     ["tracker"],
-    " pour chaque projet. Leurs tickets s'affichent à côté de ceux du dépôt, et les agents créent les nouveaux tickets dans le premier, sauf si vous leur indiquez une autre destination."
+    " pour chaque projet. Leurs tickets s'affichent à côté de ceux du dépôt, et les servants créent les nouveaux tickets dans le premier, sauf si vous leur indiquez une autre destination."
   ],
   "e6c774f715d65012": "Date d’association indisponible",
   "94faa9bf76c95da8": ["Associé le ", ["date"]],
@@ -3509,17 +3514,24 @@
   "a931b140eb11a189": "Terminé",
   "3dd825618f648e2b": "Erreur",
   "d541200967925ba0": "Non démarré",
+  "c5dc62036b8c9fa7": "Custom host...",
+  "296c28506f086ec2": "SSH Console",
+  "d6b36847d4671d7b": "Enter [user@]host[:port]",
+  "48e5ecc2516391d8": "Invalid SSH host",
+  "8ff3d231b1f488c1": "Enter a host such as user@example.com or example.com:2222.",
   "9ce481a7fc9fd402": "Démarrer un autre shell pour ce fil",
+  "d9d6c6d616921c1c": "Open SSH console",
+  "e01987a81b94d64f": "Connect to a remote host via SSH",
   "22aa380db6f12f31": "Enregistrer de façon sécurisée",
   "3dc0cbed875782b8": "Valeur",
   "334d39ccc4da3883": "Saisir les valeurs de façon sécurisée",
   "60bdf5a1798475b3": "Saisir de façon sécurisée",
   "11635de46626cc0f": "Refuser",
-  "40a7e6fe2f6fce24": "Retour pour l'équipe T3",
-  "04c01f2b2fd9f85e": "Envoyer ce rapport à l'équipe T3 ?",
+  "c472a378ba2c13ca": "Retour pour l'équipe Melon",
+  "684043f5c006a3cb": "Envoyer ce rapport à l'équipe Melon ?",
   "b8cf226928423636": "Voici tout ce qui quitte votre machine. Rien n'est envoyé tant que vous n'appuyez pas sur Envoyer.",
   "840a2c62208b6191": "Inclure la conversation",
-  "3edaf4f782a485b3": "Seule une personne autorisée à exécuter des agents sur cette machine peut l'envoyer ou le refuser.",
+  "a6e459537b518d0d": "Seule une personne autorisée à exécuter des servants sur cette machine peut l'envoyer ou le refuser.",
   "3c1b66a2c683daa3": "Envoyer",
   "931fd6b251190295": "Ne pas envoyer",
   "acb2dde56f6e0bf1": "Masquer",
@@ -3548,7 +3560,7 @@
   "fe3bfcfb45f5b2b3": "Choisissez comment envoyer ce message",
   "58340a699c9ec941": "Discussion annexe",
   "84f4cf2931251360": "Envoyez un commentaire pour refuser cette demande",
-  "071b8c1c6ac06f60": "Envoyez un message pour refuser et réorienter l’agent",
+  "3a76fd04dfdc386e": "Envoyez un message pour refuser et réorienter l’servant",
   "38a21c63de1daf72": "Impossible d’ajouter la citation",
   "ec3d4812e6db0664": "Avec cette citation, le message serait trop long pour être envoyé. Raccourcissez le brouillon ou sélectionnez moins de texte.",
   "63fb55da2b0d1aa9": "Modification d’un message en file d’attente",
@@ -3586,7 +3598,7 @@
   "95aa1ee493ef0d9d": "Interrogation des machines associées…",
   "eb1ec0903b8ed338": "Cette machine n’a aucune machine liée.",
   "e2037b82572fb3c6": "Il se déplace avec sa conversation et son code, modifications non validées comprises. Cette copie passe en lecture seule.",
-  "ef6e33947cebd566": "Seule une personne autorisée à exécuter des agents sur cette machine peut le déplacer ou refuser.",
+  "45894f6ba2daab1a": "Seule une personne autorisée à exécuter des servants sur cette machine peut le déplacer ou refuser.",
   "4a60f0faf05b4ef1": "Machine",
   "172369da3b8a662e": "Pas encore liée",
   "4fe8a3bf8d87dc66": [
@@ -3594,12 +3606,12 @@
     ["machine"],
     ". Liez-la depuis les Réglages sur un appareil autorisé."
   ],
-  "abb2b1c0ab8a69cf": [
+  "66acc6d04dd4ab2c": [
     "Cette machine n’est pas encore liée à ",
     ["machine"],
-    ". Le déplacement du fil les lie d’abord, avec un code que cet appareil crée là-bas. Choisissez ce que les agents d’ici peuvent y faire."
+    ". Le déplacement du fil les lie d’abord, avec un code que cet appareil crée là-bas. Choisissez ce que les servants d’ici peuvent y faire."
   ],
-  "522b0a03d2b2eae6": "Ce que les agents d’ici peuvent faire là-bas",
+  "11afda7b54f10995": "Ce que les servants d’ici peuvent faire là-bas",
   "0f07629ec19e8b16": "Aucun projet n’est disponible sur cette machine.",
   "08b6c2cfe79acd94": "Déplacement…",
   "ecda9fcf706022e0": "Ajouter le projet et déplacer",
@@ -3626,10 +3638,10 @@
     ["label"],
     " accessible depuis une autre machine. Saisissez son adresse https ou Tailscale."
   ],
-  "5b69862947bbd20a": [
+  "4d17bd38eacdc63f": [
     "Cet environnement est déjà associé à ",
     ["targetName"],
-    ". L’agent peut utiliser ce lien tel quel ; modifiez son accès dans Paramètres → Environnements."
+    ". L’servant peut utiliser ce lien tel quel ; modifiez son accès dans Paramètres → Environnements."
   ],
   "d2a1bf41151c3ed6": "Collez le code",
   "3fe4e2693d596ef8": "Créez un lien sur une machine : Paramètres → Partage et accès → Clients autorisés → Créer un lien, puis collez son code ici.",
@@ -3680,9 +3692,9 @@
   "08ace06c89b1257e": "Terminer la connexion",
   "702686f194689cec": "Ne plus demander",
   "688280f8a1e75025": "Désactiver",
-  "6a8ce5846e51d3bd": ["Désactiver ", ["server"], " pour les agents dans T3 Code"],
   "2f534072153fe558": "Désactivé",
   "a10f79215faceff5": [["preview"], ", désactivé"],
+  "f1b61f41f1c64f02": "Ouvre le fil de cet agent. Appuyez longuement pour copier.",
   "9fe86c1eda93d28b": ["Image indisponible. ", ["detail"]],
   "b0869ddd3f0cf8c2": "Cette connexion ne peut pas lire les fichiers de l’hôte. Appairez à nouveau avec un nouveau lien pour les voir.",
   "bd07c6957afd1119": "Impossible de charger le travail du sous-agent.",
@@ -3701,7 +3713,7 @@
   "6d49600afc9dede2": "Aucun message en attente dans cette file.",
   "509a461bc24d0107": "Pièces jointes",
   "7ac271fd763812bc": "Message en file d’attente",
-  "202218c66cf95127": "Envoyé par T3 Code",
+  "63dadc475e00e488": "Sent by MelonBrew",
   "79dc8f0e03d92a29": "En cours de modification",
   "a4a5a4c55a65e00d": ["Actions pour le message en file d’attente ", ["number"]],
   "30acc752519ca54c": "Envoyer maintenant",
@@ -3751,12 +3763,11 @@
   "fab1b6c87b210073": "Ignorer sans répondre",
   "c6fddc4b4b84daae": "Cette connexion ne peut pas envoyer de réponses.",
   "2cbc00fbd0a5f4eb": "Arrêter le workflow ?",
-  "db2eeccf47a34fa3": "Arrêter l’agent ?",
-  "70bba14fec24ad1c": ["Tous les agents en cours dans ", ["label"], " s’arrêtent."],
+  "8312c5631a62aae4": ["Tous les servants en cours dans ", ["label"], " s’arrêtent."],
   "fac83bd7643624dd": ["Arrêter ", ["label"], " ?"],
   "dbdf2bf688ab29ef": "Arrêter",
   "82da957e7e4f0b27": "Impossible d’arrêter le workflow",
-  "00dc6c25d399e444": "Impossible d’arrêter l’agent",
+  "b9c1b82b06442010": "Impossible d’arrêter l’servant",
   "c0ba1ec68e4e3faf": "Commande",
   "d5fc26bc0e251a53": "Rien ne s’exécute en arrière-plan.",
   "52dc93a40982a2a0": "Impossible de mettre à jour le fil",
@@ -3788,8 +3799,8 @@
   "ec5e89ce54bc1048": "Créer un lien",
   "f98692d4248cd7c5": "Impossible d’en faire un fil normal",
   "54636ba8f7b5d514": "Ce fil a été déplacé ici via un lien limité",
-  "e12d120334726a46": [
-    "Son agent ne peut modifier que ce que ",
+  "480977e730c253b6": [
+    "Son servant ne peut modifier que ce que ",
     ["origin"],
     " a lancé ici et ne peut pas utiliser les liens de cette machine tant que vous n’en faites pas un fil normal."
   ],
@@ -3908,6 +3919,7 @@
     ]
   ],
   "62f99ca5873199c0": [["open"], " ouvertes · ", ["linked"], " associées"],
+  "ff4683b9ec649357": "Arrêter l’servant ?",
   "e24e37b097fc521a": ["Ouvrir dans ", ["editor"]],
   "6e1ce29c65b7790b": [
     [
@@ -3942,9 +3954,23 @@
   ],
   "46215f972e430c49": "Invité",
   "6852a074969dc277": "Aucune conversation pour l’instant",
-  "6b6c65f2ed1d5b86": "Demandez à l’agent d’inspecter le dépôt, de lancer une commande ou de poursuivre le fil actif.",
+  "f29ba2a29c331dfd": "Demandez à l’servant d’inspecter le dépôt, de lancer une commande ou de poursuivre le fil actif.",
   "f3867dc4375508d8": "Discussions annexes",
   "45c215da3febd92d": "Supprimer la discussion annexe",
+  "f357d1d34cd71f31": "Installed Assets/Editor/MelonBrewBridge.cs",
+  "f76fff97f0105cbe": "Failed to install Unity bridge.",
+  "7e9076a47d1c445f": "Inspecting Unity project…",
+  "5d4fe58d01a6a208": "Could not read Unity status",
+  "82e836249bf41b74": "Project & Editor",
+  "4556dce4f00faec2": "Unknown version",
+  "22f1d77f93b2873c": "No Unity project detected",
+  "93d9c77ec298e431": "Editor not running",
+  "4be26ab6a91b55fe": "Unity Editor",
+  "222a0040d6667b16": "Play Mode",
+  "bad6e827ba648d3d": "Playing",
+  "25aa6506d880c962": "Unity MCP Servers",
+  "6e00ab6c29e765b5": "No Unity MCP servers configured",
+  "b8fd7b2d5a4f85c6": "Build Scenes",
   "4cf9f622f256004d": "Dossier de travail introuvable",
   "16b4c53c12aac779": "Choisir un dossier",
   "82bae19370780d87": "Vérifier à nouveau",
@@ -4006,7 +4032,7 @@
   "3086508951da85a5": "Extraire les fichiers",
   "fcf990eb937638a9": "Initialiser les sous-modules",
   "42b05b340a956216": "Exécuter le script de configuration",
-  "aeeabf2cdf4cabc9": "Démarrer l’agent",
+  "0e5e25305f3f213d": "Démarrer l’servant",
   "60ba55c0bc79472b": "en attente",
   "b2f422561edac144": "en cours",
   "9c33342ba974af10": "terminé",
@@ -4047,7 +4073,7 @@
   "0f9ee33c83dbc5da": "Réorienter maintenant",
   "ddc0929c7efc970d": "Redémarrer le tour",
   "3b22f02b2bbd49c2": "Exécuter après le tour actuel",
-  "6522a7e905640488": "Interrompre ce que fait l’agent",
+  "cddeddaf0aabca47": "Interrompre ce que fait l’servant",
   "80169c716c793021": "Recommencer le tour avec ce message",
   "1c536540feb64924": "Mettre à jour le message en file d’attente",
   "9ee59ea32d0005e8": "En cours",
@@ -4190,11 +4216,11 @@
   "d468c34ed4d4c170": ["demandé ", ["time"]],
   "b309ef79a47395cb": "Pourquoi, en une phrase. Elle accompagne la réponse que vous choisissez.",
   "2aba4111ef8b63ea": [["choice"], " nécessite une raison."],
-  "c1b3a8d67bf48697": "Demander d’abord à l’agent",
+  "b574fe2b87e6d71a": "Demander d’abord à l’servant",
   "8b8b16ff9df2b054": "Cette connexion peut lire les exécutions, mais pas y répondre.",
   "c28f63d5f6bd956f": "Impossible de reprendre l’exécution",
   "bb53c53d1ef3df5f": "Annuler cette exécution ?",
-  "0b82e56a1396f9d4": "Ses agents s’arrêtent et l’exécution ne pourra pas être reprise.",
+  "05090968b9c232ab": "Ses servants s’arrêtent et l’exécution ne pourra pas être reprise.",
   "21237eb6b59ebd67": "La conserver",
   "653d4c0672c71cf7": "Annuler l’exécution",
   "74f297a7ce3240b7": "Impossible d’annuler l’exécution",
@@ -4313,7 +4339,7 @@
   "a64550cfbf5c5eb2": "Terminer la visite",
   "df24e9b98e68ec95": ["Étape ", ["position"], " sur ", ["total"]],
   "49bca132e5515463": "Réécriture du guide",
-  "8b1e1682be6a0734": "Vous pouvez continuer à lire ce guide pendant que l’agent rédige la mise à jour.",
+  "cb5051e5b9630217": "Vous pouvez continuer à lire ce guide pendant que l’servant rédige la mise à jour.",
   "fd6bb66debd917e2": "Un agent lit la modification et rédige la visite. Vous pouvez partir et revenir quand elle sera prête.",
   "21f72fce9572fbf5": "Réécriture…",
   "990c7ea1bba8f8d5": "Rédaction du guide…",
@@ -4434,6 +4460,8 @@
   "0951cf56cf62050c": "Changer de branche, créer une branche ou passer à un worktree",
   "bdb94d9f79978c6b": "Voir les branches et worktrees",
   "cd3933c4d1740135": "Worktree",
+  "57c79e958e9b6e78": "Loading Git tree…",
+  "c18b4b51b6231257": "Could not read Git tree",
   "37266f9174b14d46": "Voir",
   "0fa16fcdb2476ac4": "Actualisation du statut de la gestion de versions",
   "b743103d5dc5c071": "Impossible d’actualiser",
@@ -4534,10 +4562,10 @@
   "ece7c59acc26a52f": "Résolution des deltas",
   "72ff7998c0bc5796": "Extraction des fichiers",
   "f999afca00c8768e": "Bloqué",
-  "1c0b60942485e277": [["organization"], " gère les mises à jour de T3 Code."],
-  "3790963245580be2": [
+  "a1ccb46d9743b1fe": [["organization"], " gère les mises à jour de MelonBrew."],
+  "050253a719f73b41": [
     ["organization"],
-    " gère les mises à jour de T3 Code. Seules les versions stables peuvent être installées."
+    " gère les mises à jour de MelonBrew. Seules les versions stables peuvent être installées."
   ],
   "78f24f0bffc911e5": [["organization"], " limite les fils au mode Supervisé."],
   "3d01047596ba4f86": [
@@ -4555,7 +4583,7 @@
     ["organization"],
     " n’autorise pas la connexion depuis d’autres appareils."
   ],
-  "9f63780fba436eaf": ["La politique de ", ["organization"], " n’autorise pas T3 Connect."],
+  "fdea9d7ef315be00": ["La politique de ", ["organization"], " n’autorise pas Melon Connect."],
   "ce3cd163937e0408": ["La politique de ", ["organization"], " n’autorise pas les tâches webhook."],
   "dd55ffa14363ed2b": [
     "La politique de ",
@@ -4572,12 +4600,12 @@
     ["organization"],
     " n’autorise pas les commandes de disposition des worktrees des projets."
   ],
-  "b13dfb8a465528df": [
-    "Prépare le contexte pendant que l’agent travaille avec ",
+  "fd3463c5c3c97eaf": [
+    "Prépare le contexte pendant que l’servant travaille avec ",
     ["providers"],
     ". Pour ",
     ["openCode"],
-    ", les changements prennent effet au prochain démarrage du serveur par T3 Code. Lors des tests avec Codex, les pauses sont passées de 7 à 8 secondes à environ 20 ms. Codex nécessite la compaction à distance v2 et applique les changements au tour suivant."
+    ", les changements prennent effet au prochain démarrage du serveur par MelonBrew. Lors des tests avec Codex, les pauses sont passées de 7 à 8 secondes à environ 20 ms. Codex nécessite la compaction à distance v2 et applique les changements au tour suivant."
   ],
   "5d32a2f2dc3fa825": "Utiliser la valeur par défaut",
   "9166fb07e13f1ba7": "À votre retour",
@@ -4586,7 +4614,7 @@
   "173fdc5b4643db9d": "Non installé sur cette machine.",
   "844111bf06abda7b": "Nécessite l’accès au Trousseau pour lire ses cookies.",
   "5200d1e06ba2b6af": "Aucune clé de chiffrement dans votre Trousseau. Connectez-vous une fois à ce navigateur, puis réessayez.",
-  "5ca851d41763ed6e": "Accordez à T3 Code l’accès complet au disque dans Réglages Système → Confidentialité et sécurité, puis réessayez.",
+  "638c2c00933beabb": "Accordez à MelonBrew l’accès complet au disque dans Réglages Système → Confidentialité et sécurité, puis réessayez.",
   "0014fd338f658c7e": "Quittez d’abord le navigateur pour que sa base de cookies puisse être lue.",
   "a9c9b92f663fa340": "L’import depuis ce navigateur n’est pas possible sur cette plateforme.",
   "d8429a8868b599d8": "Impossible d’accéder au trousseau du système. Vérifiez que le trousseau de votre bureau est lancé et déverrouillé, puis réessayez.",
@@ -4719,8 +4747,8 @@
       }
     ]
   ],
-  "3f8711cdeceda043": [
-    "Ajoute le texte de vos messages et des réponses de l'agent dans ",
+  "582ce8c12c42dcd5": [
+    "Ajoute le texte de vos messages et des réponses de l'servant dans ",
     [
       "textTurns",
       "plural",
@@ -4738,11 +4766,11 @@
   "883d489d2c10e9c0": ["Accepté pour ", ["machine"]],
   "9438f05ee269d191": "Refusé",
   "d507ee6caf81d7fd": "Fermé",
-  "127f416f5b8ac336": "macOS peut inclure la mémoire des agents locaux et de leurs outils dans le total de T3 Code.",
-  "0720c6a62e83b5b4": [
-    "Les agents locaux et leurs outils utilisent environ ",
+  "38d1ecce44d4933e": "macOS peut inclure la mémoire des servants locaux et de leurs outils dans le total de MelonBrew.",
+  "e62b3b49ad5697fd": [
+    "Les servants locaux et leurs outils utilisent environ ",
     ["usage"],
-    ". macOS peut inclure cette mémoire dans le total de T3 Code."
+    ". macOS peut inclure cette mémoire dans le total de MelonBrew."
   ],
   "cd1f04ec5213bc69": ["a fermé ce ticket comme ", ["reason"]],
   "37e7b53aa3d58048": "a fermé ce ticket",
@@ -4988,11 +5016,11 @@
     ["number"],
     " a besoin d’un chemin sous body, headers ou query, et d’une valeur."
   ],
-  "56bee13ecd65205d": "Stocké de façon sécurisée, jamais montré à l’agent",
-  "ae5217891f33d8de": "Accès agent 24 h",
-  "e2e8254c030c566c": "Masqué pour l’agent",
-  "8e204ff0a93b163a": "Hors de la discussion, dans un fichier privé que les commandes de cet agent peuvent lire pendant 24 heures",
-  "a378af4be3c2c500": "Hors de la discussion, dans des fichiers privés que les commandes de cet agent peuvent lire pendant 24 heures",
+  "614e7cd58b543d4c": "Accès servant 24 h",
+  "3593d4fb7e770ff5": "Masqué pour l’servant",
+  "5aa75b0ad364f396": "Stocké de façon sécurisée, jamais montré à l’servant",
+  "31bc391c28b138d5": "Hors de la discussion, dans un fichier privé que les commandes de cet servant peuvent lire pendant 24 heures",
+  "fab06e3df997d170": "Hors de la discussion, dans des fichiers privés que les commandes de cet servant peuvent lire pendant 24 heures",
   "a5d0450a81e31cfa": "Collez le secret",
   "5b9acf8a434c232e": "Enregistré de façon sécurisée et gardé privé",
   "383ec0d25615ca90": ["Utilisez une référence 1Password comme ", ["example"], "."],
@@ -5868,6 +5896,46 @@
       {
         "one": ["Tentative d’envoi de ", ["count"], " message"],
         "other": ["Tentative d’envoi de ", ["count"], " messages"]
+      }
+    ]
+  ],
+  "1aaa1190a810f230": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " rapport de retour Melon rédigé"],
+        "other": [["count"], " rapports de retour Melon rédigés"]
+      }
+    ]
+  ],
+  "9495b2c1ca5c7683": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative de rédaction de ", ["count"], " rapport de retour Melon"],
+        "other": ["Tentative de rédaction de ", ["count"], " rapports de retour Melon"]
+      }
+    ]
+  ],
+  "13524384b859d300": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Outils Melon recherchés ", ["count"], " fois"],
+        "other": ["Outils Melon recherchés ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "9e6924f9602c2844": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative de recherche d’outils Melon ", ["count"], " fois"],
+        "other": ["Tentative de recherche d’outils Melon ", ["count"], " fois"]
       }
     ]
   ],
@@ -7183,9 +7251,9 @@
   "01072a167f10eb08": "Compactage…",
   "cd7b04b6cf312a8e": "Compacté automatiquement avant l’expiration du cache",
   "29996e99c60908c9": "Contexte compacté avant l’envoi",
-  "b4dc01021faf4127": "Associez cet environnement à T3 Connect pour obtenir une URL publique.",
-  "c197c95f5ed66584": "Seul cet ordinateur peut appeler cette adresse. Associez T3 Connect pour obtenir une URL publique.",
-  "656bc2938fa43ab7": "Fonctionne partout où l’adresse de cet environnement est joignable, par exemple via Tailscale ou votre propre proxy. Associez T3 Connect pour obtenir une URL publique.",
+  "b13982ea090905ee": "Associez cet environnement à Melon Connect pour obtenir une URL publique.",
+  "a13537afbbfa0b77": "Seul cet ordinateur peut appeler cette adresse. Associez Melon Connect pour obtenir une URL publique.",
+  "00da8926c6275dc3": "Fonctionne partout où l’adresse de cet environnement est joignable, par exemple via Tailscale ou votre propre proxy. Associez Melon Connect pour obtenir une URL publique.",
   "50bf2c8a1914d74d": "N’est plus enregistré sur ce serveur",
   "ff740b9a85183f7a": "S’exécute dans le cadre d’autres workflows",
   "3a22d6e521b377c5": "Démarré à la main",
@@ -7230,7 +7298,7 @@
   ],
   "f2364cf2e915fb11": "Impossible de créer la preuve d’autorisation WebSocket.",
   "fa218ed09d743bea": "Votre connexion cloud a changé. Reconnectez-vous pour autoriser l’environnement.",
-  "b333695edbedd54d": "En attente du chargement de la connexion T3 Connect.",
+  "2b42f23337800fbf": "En attente du chargement de la connexion Melon Connect.",
   "84d2e00915e85ac4": "Impossible de créer la preuve d’autorisation de l’environnement.",
   "bb92b468263bf828": "Impossible de charger la clé d’autorisation de l’environnement.",
   "10a08bee0ec77b65": "Délai dépassé lors du renouvellement des identifiants de l’environnement.",
@@ -7239,42 +7307,38 @@
     ["host"],
     "."
   ],
-  "c74f5d4944999841": [
-    "Ce client nécessite un serveur plus récent. Mettez à jour T3 Code sur ",
+  "1eee74407b031410": [
+    "Ce client nécessite un serveur plus récent. Mettez à jour MelonBrew sur ",
     ["host"],
     " pour vous connecter."
   ],
   "061db4286660c980": "Cet appareil est hors ligne",
-  "7ada273df5553bca": "Cet appareil charge encore sa connexion T3 Connect",
+  "f54d6c30bc430071": "Cet appareil charge encore sa connexion Melon Connect",
   "bc1e9f13486ec3a5": [["host"], " attend que quelqu’un approuve cet appareil"],
-  "48914c27b7c236c1": [["host"], " utilise une ancienne version de T3 Code"],
+  "83e68b7c22c0bdb6": [["host"], " utilise une ancienne version de MelonBrew"],
   "1264a8595d7f54c0": "L’horloge de cet appareil est décalée",
-  "7f1fbbeca06af652": [["host"], " n’est pas associé à votre compte T3 Connect"],
-  "a74cb03733de05dd": "T3 Connect a renvoyé une erreur",
   "9cb566bb725d2984": ["Le tunnel de ", ["host"], " est encore en cours de configuration"],
-  "57dea97fc7fb406f": ["T3 Connect n’est pas activé sur ", ["host"]],
+  "9682b8647c732921": ["Melon Connect n’est pas activé sur ", ["host"]],
   "ec84381209552a7a": ["Le tunnel de ", ["host"], " est hors ligne"],
-  "ff7dd3aab2eb7853": ["Le tunnel fonctionne, mais T3 Code sur ", ["host"], " n’a pas répondu"],
-  "d5e292bd317ce0f5": ["T3 Code sur ", ["host"], " a envoyé une réponse inattendue"],
+  "c020774f6c9e1545": ["Le tunnel fonctionne, mais MelonBrew sur ", ["host"], " n’a pas répondu"],
+  "baa9dc5316f81c53": ["MelonBrew sur ", ["host"], " a envoyé une réponse inattendue"],
   "1eaee247ae41504e": ["L’adresse du tunnel de ", ["host"], " n’a pas pu être résolue"],
   "e10f24b8aaffb6cc": ["La connexion sécurisée au tunnel de ", ["host"], " a échoué"],
   "89afd6fd3f7e1da0": ["Le tunnel de ", ["host"], " a refusé la connexion"],
   "b55a208cde6310e5": [["host"], " n’a pas répondu à temps"],
   "0e7c41f9168ff3d4": "Cet appareil n’a pas pu préparer la connexion",
-  "232d79ff914c910d": "T3 Connect n’a pas accepté la connexion de cet appareil",
-  "c987a6d0235cc6c4": "Cet appareil ne parvient pas à joindre T3 Connect",
+  "427498c5c18e71e4": "Melon Connect n’a pas accepté la connexion de cet appareil",
+  "ebf0e9bba007c67a": "Cet appareil ne parvient pas à joindre Melon Connect",
   "8f820ec6dbabefd2": ["Cet appareil ne parvient pas à joindre le tunnel de ", ["host"]],
-  "5ec39810fe974f5c": ["T3 Connect n’a pas pu joindre le tunnel de ", ["host"]],
-  "51ae508ed80acee6": ["T3 Code sur ", ["host"], " n’a pas accepté cet appareil"],
-  "0bdc021cb93821d7": ["T3 Code sur ", ["host"], " n’a pas répondu"],
+  "a5b43c38f97a6067": ["Melon Connect n’a pas pu joindre le tunnel de ", ["host"]],
   "bb54c41bcdcd711b": [
     "Sur ",
     ["host"],
     ", vérifiez Paramètres > Partage et accès ou exécutez `t3 connect status`."
   ],
-  "b3fb340aca1c3cf1": "Connectez cet appareil à Internet. T3 Code se reconnecte tout seul.",
-  "6c121f1343c70355": "Patientez un instant. T3 Code réessaie tout seul.",
-  "50aa3d832d08ed63": "Si l’attente se prolonge, rechargez ou redémarrez T3 Code sur cet appareil.",
+  "05196f7cf5f75579": "Connectez cet appareil à Internet. MelonBrew se reconnecte tout seul.",
+  "d464455179c2ef63": "Patientez un instant. MelonBrew réessaie tout seul.",
+  "5601559f5bfb0e13": "Si l’attente se prolonge, rechargez ou redémarrez MelonBrew sur cet appareil.",
   "d8acbd125d2486c5": [
     "Sur un appareil déjà connecté à ",
     ["host"],
@@ -7294,40 +7358,42 @@
     ["host"],
     "."
   ],
-  "2cdb53a074eaf3e2": ["Mettez à jour T3 Code sur ", ["host"], "."],
+  "53e77a57e8ef249c": ["Mettez à jour MelonBrew sur ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Activez la date et l’heure automatiques sur cet appareil et sur ",
     ["host"],
     ", puis réessayez."
   ],
-  "959db46811a67482": "Vérifiez que cet appareil est connecté au même compte T3 Connect que l’hôte.",
-  "08623649139481e8": [
-    "Sur ",
+  "cd494491891016b6": [
+    "La session de cet appareil sur ",
     ["host"],
-    ", ouvrez Paramètres > Partage et accès et activez T3 Connect."
+    " a expiré. Réessayez, ou déconnectez-vous de Melon Connect puis reconnectez-vous."
   ],
-  "5aa542d96a0586e4": "Patientez une minute. T3 Code réessaie tout seul.",
-  "da20a85d67fc4a71": "Patientez quelques minutes. T3 Code réessaie tout seul.",
   "e3f82d69d5f4af68": "Si l’échec persiste, copiez les diagnostics et signalez-le.",
-  "22c061bbf746d551": ["Vérifiez que ", ["host"], " est allumé et que T3 Code y est lancé."],
+  "25da011d6950ff63": ["Vérifiez que ", ["host"], " est allumé et que MelonBrew y est lancé."],
   "39eb7a38b5f05efa": [
     "Un VPN ou un nœud de sortie Tailscale sur ",
     ["host"],
     " peut bloquer le tunnel (port 7844). Désactivez-le ou autorisez le tunnel."
   ],
-  "3819e28f9f4791d8": ["Ouvrez ou redémarrez T3 Code sur ", ["host"], "."],
+  "adb7432acb069776": ["Ouvrez ou redémarrez MelonBrew sur ", ["host"], "."],
   "9bf7e48e6694d2cf": ["Vérifiez que ", ["host"], " est allumé et en ligne."],
-  "66be29976146fa46": "Redémarrez T3 Code sur cet appareil.",
+  "10e570711f0fa18d": "Redémarrez MelonBrew sur cet appareil.",
   "a06bdd94d9a766d7": [
     "Si l’échec persiste, retirez ",
     ["host"],
     " de cet appareil puis ajoutez-le à nouveau."
   ],
-  "a300aff809415eee": "Déconnectez-vous de T3 Connect, puis reconnectez-vous.",
+  "aa310840f7dd5445": "Déconnectez-vous de Melon Connect, puis reconnectez-vous.",
   "e074b845dd506894": "Vérifiez la connexion Internet de cet appareil.",
-  "886730f4461ac81a": "Un VPN, un pare-feu ou un bloqueur de publicités sur cet appareil peut bloquer T3 Connect.",
+  "adf4cfb05a91623b": "Un VPN, un pare-feu ou un bloqueur de publicités sur cet appareil peut bloquer Melon Connect.",
   "78e71c35396e1200": "Un VPN, un pare-feu ou un filtre DNS sur cet appareil peut bloquer le tunnel.",
   "1a91e028fcc66d25": "Essayez un autre réseau, ou ajoutez une route directe comme une adresse Tailscale.",
+  "85a926849119d2ff": [
+    "La connexion de cet appareil à ",
+    ["host"],
+    " n’accorde pas l’accès requis. Réessayez, ou déconnectez-vous de Melon Connect puis reconnectez-vous."
+  ],
   "a13e24621d73dee1": [
     "La connexion de cet appareil à ",
     ["host"],
@@ -7335,10 +7401,10 @@
     ["host"],
     "."
   ],
-  "af6e26f55b8534f4": ["Vérifiez que T3 Code est lancé sur ", ["host"], "."],
+  "cc0f27283cf6d03e": ["Vérifiez que MelonBrew est lancé sur ", ["host"], "."],
   "908211dc25baaa25": "Réessayez. Si l’échec persiste, copiez les diagnostics.",
   "febd60fc49e52e52": ["Tunnel de ", ["host"]],
-  "77cf0dd437e97fc8": ["T3 Code sur ", ["host"]],
+  "f61fe0d7bd637dcb": ["MelonBrew sur ", ["host"]],
   "19525502f7f9d83d": "Cause",
   "142615b813f083e3": "Statut HTTP",
   "5097e97ca9105f0b": "Tentatives",
@@ -7356,8 +7422,8 @@
     ["connectionId"],
     " ne sont pas disponibles."
   ],
-  "14c3786a3f156c23": [
-    "Cette adresse exécute désormais une autre installation de T3 Code (",
+  "b0648ce7cfcbc5f8": [
+    "Cette adresse exécute désormais une autre installation de MelonBrew (",
     ["actual"],
     ", et non ",
     ["expected"],
@@ -7384,22 +7450,23 @@
     ],
     ")."
   ],
-  "c8b5aa11f271a13f": ["T3 Code sur ", ["host"], " était trop occupé pour répondre."],
+  "4c9ae66bee35e2a5": ["MelonBrew sur ", ["host"], " était trop occupé pour répondre."],
   "8abbb805af80b2a5": "Les informations d’appairage ne sont pas valides.",
   "f0d1a3ad1f6a872f": [
     "Cette adresse mène à ",
     ["host"],
     ", une autre machine. Ajoutez-la plutôt comme environnement distinct."
   ],
+  "043c190b5a44196a": "Seule une adresse trouvée par Melon Connect peut être associée directement.",
   "9e0bfb0117e752dd": "L’URL de l’environnement n’est pas valide.",
   "78b74c9039fcde9a": "Seuls les environnements bearer enregistrés peuvent être modifiés.",
   "3aebd53b885b54da": "Les identifiants bearer enregistrés ne sont pas disponibles.",
-  "b621c5f18bf15dbe": [
-    "Mettez à jour T3 Code sur ",
+  "3a0a86c326192312": [
+    "Mettez à jour MelonBrew sur ",
     ["host"],
     " manuellement ; il ne peut pas se mettre à jour seul."
   ],
-  "eb5348123c451d7e": [["host"], " n’est pas revenu sur une version compatible de T3 Code."],
+  "d8dc5b81fcaaed49": [["host"], " n’est pas revenu sur une version compatible de MelonBrew."],
   "967e098b5f1cd486": "Disponible",
   "e5178e2feb17b236": "Connexion...",
   "fc6c336587b4276a": "En attente d’approbation sur l’hôte",
@@ -7467,7 +7534,7 @@
   "4f334daae8d6f5fd": "Ce navigateur ne peut pas recevoir le flux WebRTC de l’appareil.",
   "f1b60a28c714227b": "Ce navigateur ne peut pas décoder le flux Android (WebCodecs indisponible).",
   "65dacd78e64ee408": "Ce navigateur ne peut pas décoder le flux de cet appareil (WebCodecs indisponible).",
-  "d3136d981487784d": "Votre DNS ou votre pare-feu bloque peut-être T3 Connect. Essayez un autre réseau, comme un autre Wi-Fi ou les données mobiles.",
+  "dc7bdca7ab606655": "Votre DNS ou votre pare-feu bloque peut-être Melon Connect. Essayez un autre réseau, comme un autre Wi-Fi ou les données mobiles.",
   "6fe2a1d2cdd2b639": "Il est peut-être surchargé, en veille ou hors réseau.",
   "94bf1f38fc8b649e": [["host"], " n’a pas confirmé le message dans les 60 secondes."],
   "43f8b64a91308514": "URL Git",
@@ -7485,7 +7552,7 @@
   "a9406cb603a18154": "Images jointes",
   "d18a37db2d462005": ["Fichier : ", ["name"]],
   "9de35f14a75f98a8": "Vous avez le contrôle",
-  "643c9b87c32198a6": "L’agent a le contrôle",
+  "7c45a77fc52a8e8f": "L’servant a le contrôle",
   "d7e20b83b8345d80": "Un autre spectateur a le contrôle",
   "19dd7c79d1e9f4bd": "Visionnage",
   "92e9afbfdc86045e": "L’hôte de ce serveur bloque le bac à sable dans lequel tourne son navigateur. Exécutez ceci une fois sur l’hôte, puis réessayez :",
@@ -7506,9 +7573,9 @@
     ["reason"],
     ")."
   ],
-  "f1d9007e232392b0": "Le relais n’a aucune association active pour cet environnement. S’il a été désinscrit de T3 Connect, associez-le à nouveau sur cette machine.",
-  "8589743dd6d95593": "Le tunnel T3 Connect de l’environnement est encore en cours de configuration.",
-  "7ce2293d65777d54": "Cet environnement est associé uniquement pour publier l’activité des agents ; il ne peut donc pas accepter de connexions. Sur cet ordinateur, ouvrez Paramètres > Partage et accès et activez T3 Connect.",
+  "f55f9ef1a82bd000": "Le relais n’a aucune association active pour cet environnement. S’il a été désinscrit de Melon Connect, associez-le à nouveau sur cette machine.",
+  "47f0fafc2f939609": "Le tunnel Melon Connect de l’environnement est encore en cours de configuration.",
+  "60a3992336eb55d5": "Cet environnement est associé uniquement pour publier l’activité des agents ; il ne peut donc pas accepter de connexions. Sur cet ordinateur, ouvrez Paramètres > Partage et accès et activez Melon Connect.",
   "0185144978496216": [
     "Le relais a rejeté la demande de connexion à l’environnement (",
     ["reason"],
@@ -7534,10 +7601,10 @@
     ["reason"],
     ")."
   ],
-  "9d908d3bc33e3492": [
+  "18cfe52e68b05a14": [
     "Le relais a refusé l’association : ce compte a déjà atteint son maximum de ",
     ["maxTunnels"],
-    " tunnels gérés. Dissociez un environnement, ou associez un compte T3 Chat payant dans les paramètres de votre compte T3 Connect sur le web ou sur desktop. Pro relève la limite par défaut à ",
+    " tunnels gérés. Dissociez un environnement, ou associez un compte Melon Chat payant dans les paramètres de votre compte Melon Connect sur le web ou sur desktop. Pro relève la limite par défaut à ",
     ["pro"],
     " et Premier à ",
     ["premier"],
@@ -7548,16 +7615,17 @@
     ["maxTunnels"],
     " tunnels gérés. Dissociez un environnement pour en libérer un."
   ],
-  "0711643f9d3fb731": "Le relais a rejeté une preuve de publication d’activité d’agent expirée.",
-  "57a2b2f0a8bbe64e": [
-    "Le relais a rejeté la preuve de publication d’activité d’agent (",
+  "5daad539594be610": "Le relais a rejeté une preuve de publication d’activité d’servant expirée.",
+  "32769c79cb0a0869": [
+    "Le relais a rejeté la preuve de publication d’activité d’servant (",
     ["reason"],
     ")."
   ],
+  "b713f5ec2e3ede58": "Le relais limite les mises à jour d'activité de l'servant provenant de cet environnement.",
   "95690dfe04bff138": ["Le relais a rencontré une erreur interne (", ["reason"], ")."],
   "451052f59781a678": "Le relais a expiré avant de terminer la requête (HTTP 504). Réessayez dans quelques minutes. Si l’échec persiste, copiez l’ID de trace lorsque vous le signalez.",
   "cd1b7f7fe4209f60": ["Le relais a renvoyé un HTTP ", ["status"], " inattendu."],
-  "9aaa21da01497d8d": "Hors ligne depuis un moment, son tunnel T3 Connect a donc été supprimé. Lancez T3 Code sur cet ordinateur et mettez-le à jour vers la dernière version pour vous reconnecter.",
+  "93165cfbe1970068": "Hors ligne depuis un moment, son tunnel Melon Connect a donc été supprimé. Lancez MelonBrew sur cet ordinateur et mettez-le à jour vers la dernière version pour vous reconnecter.",
   "2047a3b7ca77f365": "Impossible de charger la clé de preuve DPoP du relais.",
   "9516251633488486": "Délai dépassé pour l’échange du jeton d’accès DPoP du relais.",
   "1860144bdea16f13": "Délai dépassé pour la liste des environnements du relais.",
@@ -7570,10 +7638,10 @@
   "8d57196a7854d2e7": "Délai dépassé pour l’inscription de l’appareil mobile auprès du relais.",
   "fb761922741fe1c4": "Délai dépassé pour la désinscription de l’appareil mobile du relais.",
   "3f2f592f75954336": "Délai dépassé pour l’inscription de la Live Activity auprès du relais.",
-  "0cf612f686bb2491": "Délai dépassé pour l’instantané d’activité des agents du relais.",
-  "aac81e62cf8cd19b": "Délai dépassé pour la recherche de l’association T3 Chat du relais.",
-  "fd16edb8e14be650": "Délai dépassé pour la demande d’association T3 Chat du relais.",
-  "3757a7e7e6614061": "Délai dépassé pour la dissociation de T3 Chat du relais.",
+  "5c13b35ebce746ba": "Délai dépassé pour l’instantané d’activité des servants du relais.",
+  "1db785da8a1413f5": "Délai dépassé pour la recherche de l’association Melon Chat du relais.",
+  "64989fe487c732e6": "Délai dépassé pour la demande d’association Melon Chat du relais.",
+  "054381ecf5083fbd": "Délai dépassé pour la dissociation de Melon Chat du relais.",
   "3972e190f347696f": "L’URL du relais doit être une origine HTTPS absolue et sécurisée.",
   "ea5ada135b0ccf17": "Impossible d’échanger le jeton d’accès DPoP du relais.",
   "737d3906ffff5cc6": "Impossible d’échanger le jeton d’accès DPoP du relais :",
@@ -7597,25 +7665,26 @@
   "a375aa781a25da80": "Impossible de désinscrire l’appareil mobile du relais :",
   "0252b24c45880c93": "Impossible d’inscrire la Live Activity auprès du relais.",
   "ec24a20f52d9a3a9": "Impossible d’inscrire la Live Activity auprès du relais :",
-  "3b970dd08cd01ad7": "Impossible de lire l’instantané d’activité des agents du relais.",
-  "07e22f29bc10acdc": "Impossible de lire l’instantané d’activité des agents du relais :",
-  "63e5559bcec057a3": "Impossible de lire le compte T3 Chat associé.",
-  "023665709a4a8cce": "Impossible de lire le compte T3 Chat associé :",
-  "95d4efeeb910db27": "Impossible de lancer l’association à T3 Chat.",
-  "2a84feba2a5a0f50": "Impossible de lancer l’association à T3 Chat :",
-  "2574c185a04794cc": "Impossible de dissocier le compte T3 Chat.",
-  "9aede2e3f482a399": "Impossible de dissocier le compte T3 Chat :",
+  "a58653a028e97108": "Impossible de lire l’instantané d’activité des servants du relais.",
+  "a9cee0431303a168": "Impossible de lire l’instantané d’activité des servants du relais :",
+  "f4af6a6efd683273": "Impossible de lire le compte Melon Chat associé.",
+  "263903159a32e80b": "Impossible de lire le compte Melon Chat associé :",
+  "3ff0e10abf11fc80": "Impossible de lancer l’association à Melon Chat.",
+  "c77e237bb1c9bc20": "Impossible de lancer l’association à Melon Chat :",
+  "5faa6129d36a7250": "Impossible de dissocier le compte Melon Chat.",
+  "81da961586d21066": "Impossible de dissocier le compte Melon Chat :",
   "732a89aba392f0e2": "Le relais a accordé des portées inattendues au jeton d’accès DPoP.",
   "5f452876d6f22e93": "Impossible de créer la preuve DPoP du jeton du relais.",
   "5ccb5d6ac62fb4c4": "Impossible de créer la preuve DPoP de la requête au relais.",
-  "6901989f53524711": "Impossible d’obtenir le jeton de session T3 Connect.",
-  "33a1468c910c1c59": "Délai dépassé pour l’obtention du jeton de session T3 Connect.",
-  "8d8c6560ae7c6983": "Le jeton de session T3 Connect n’est pas disponible.",
-  "5dcd1920bf4390e5": "Connectez-vous à T3 Connect avant de désinscrire un environnement.",
-  "90eecee7de5a621f": "Connectez-vous à T3 Connect avant d’associer T3 Chat.",
-  "165d0f587b040a74": "Connectez-vous à T3 Connect avant de dissocier T3 Chat.",
-  "4ab74e5b04bcbbdb": "Connectez-vous à T3 Connect avant de charger les données du relais.",
-  "f50c2c167df8c59e": "Impossible de charger les données T3 Connect.",
+  "42126438ed39fd5e": "Impossible d’obtenir le jeton de session Melon Connect.",
+  "7eab5f1920be0ea5": "Délai dépassé pour l’obtention du jeton de session Melon Connect.",
+  "d83fcee4c1186c20": "Le jeton de session Melon Connect n’est pas disponible.",
+  "a2339953b4298f6c": "Connectez-vous à Melon Connect avant de désinscrire un environnement.",
+  "3c3d192336288d86": "Connectez-vous à Melon Connect avant d’associer Melon Chat.",
+  "153d80baec3d6e5e": "Connectez-vous à Melon Connect avant de dissocier Melon Chat.",
+  "618587f474be45c3": "Connectez-vous à Melon Connect avant d'ajouter ou de refuser une machine.",
+  "5bd11cfdf09660d3": "Connectez-vous à Melon Connect avant de charger les données du relais.",
+  "39d19c0869ad1cfd": "Impossible de charger les données Melon Connect.",
   "3d04fa76db44a4c8": ["Cette connexion nécessite ", ["scope"], "."],
   "849d98121b8e81c5": [["host"], " n’est pas connecté."],
   "0521142bfed308ba": [
@@ -7670,10 +7739,10 @@
     ]
   ],
   "5906e2d9c2a37c35": ["« ", ["name"], " » dépasse la limite de ", ["size"], " par pièce jointe."],
-  "7a852a806bf97a90": "Impossible de joindre cet environnement via T3 Connect avec ce compte.",
+  "4ffbf48a7384326b": "Impossible de joindre cet environnement via Melon Connect avec ce compte.",
   "2cab5cc58b8bf952": "Les versions des outils d’appareil n’ont pas été vérifiées.",
   "faf9a54c3da0cfa0": "Hub d’appareils",
-  "dd60f32ec278b01d": "Outils de l’agent",
+  "e8096b0c30fc0a5e": "Outils de l’servant",
   "59d37f458cb2ba37": "aucune",
   "6953d289ea04ff15": [
     ["name"],
@@ -7689,7 +7758,7 @@
   "805d4132c9755233": "Les versions n’ont pas été vérifiées. Reconnectez l’hôte et vérifiez les versions.",
   "ee8f10f9673d9aa2": "Mise à jour en attente. Les outils requis s’installeront automatiquement à leur prochaine utilisation. L’hôte doit avoir accès au réseau ; une installation plus ancienne n’est pas utilisée en secours.",
   "97ecf466ac79272d": "Les outils requis s’installent automatiquement quand ils sont nécessaires. Vérifier les versions n’installe ni ne lance rien.",
-  "6f99299bcc321604": "Le serveur T3 de cet environnement choisit les versions des outils d’appareil pour lui-même et ses hôtes SSH. Mettez à jour ce serveur pour recevoir des versions plus récentes ; mettre à jour uniquement votre navigateur ou l’app mobile ne met pas à jour un serveur distant.",
+  "f90e73a3ed7663f8": "Le serveur Melon de cet environnement choisit les versions des outils d’appareil pour lui-même et ses hôtes SSH. Mettez à jour ce serveur pour recevoir des versions plus récentes ; mettre à jour uniquement votre navigateur ou l’app mobile ne met pas à jour un serveur distant.",
   "eb6ece736b73c30b": "Aucun signataire DPoP n’est disponible pour autoriser la requête vers l’environnement.",
   "1cc3606699b32265": "Impossible de créer la preuve d’autorisation de la requête vers l’environnement.",
   "b99d23b1147d1483": "Aucun service d’autorisation du relais n’est disponible pour la requête vers l’environnement.",
@@ -7943,12 +8012,11 @@
   "94e485621988ab44": ["Chemin : ", ["path"]],
   "ff56417bdb195448": ["Environnement : ", ["environment"]],
   "d4c2ae84e841347e": ["Cela retire ", ["count"], " entrées de projet regroupées."],
-  "883dcb0264d65bf1": "Ces fils et tous les fils archivés sont supprimés de T3 Code. Les sessions du fournisseur sont conservées.",
-  "f8991a490732b907": "Tous les fils archivés sont supprimés de T3 Code. Les sessions du fournisseur sont conservées.",
+  "b87f2d8fa440c9f6": "Ces fils et tous les fils archivés sont supprimés de MelonBrew. Les sessions du fournisseur sont conservées.",
+  "11aa5e0727ad9860": "Tous les fils archivés sont supprimés de MelonBrew. Les sessions du fournisseur sont conservées.",
   "bebcd316dae945d9": "Cela retire uniquement les entrées de projet, pas les fichiers sur le disque.",
   "35dbd4fa0d95b57e": "Les autres entrées de ce projet regroupé ne sont pas affectées.",
   "0e54bead1984a4c7": "Cette action est irréversible.",
-  "fc2ffe5f298d89fa": "Cette session d’environnement n’est plus valide (invalid_credential). Actualisez la page ou quittez et rouvrez T3 Code.",
   "f35ed412353e4761": "L’environnement n’a pas répondu à la requête de PR.",
   "fbd8f6c6e68baa18": "L’environnement a été supprimé.",
   "d08ccb18ce9f350f": "La connexion HTTP de l’environnement n’est pas prête.",
@@ -8010,7 +8078,7 @@
     "."
   ],
   "bea831d808c58a30": "Échec de la mise à jour du serveur :",
-  "806f44c2bf6a1aa6": "Outils T3 Code",
+  "25fb7e2c91fc0ce5": "Outils MelonBrew",
   "4794fd5ae2302a97": ["Toujours autorisés : ", ["count"]],
   "7d58eea9b7b3617b": "Impossible de synchroniser les données de l’environnement.",
   "1f18ce565b54190e": [
@@ -8069,6 +8137,14 @@
   "775c4a4f12684201": "Attend votre réponse",
   "7648cd8201317d85": "Échec",
   "cfc3f175863ddf0f": "Arrêté",
+  "d8fc1f20e8908800": "MelonBrewBridge installed",
+  "00d7d0ce5173c986": "MelonBrewBridge not installed",
+  "de4d26cc2b91c82a": "Live (750ms)",
+  "46566fe98f06afeb": "Paused Feed",
+  "bb13948928f4ce11": "Installing…",
+  "8490f850b8c715d3": "Update Bridge",
+  "043635f415b7ee37": "Install Bridge",
+  "ebd16476bf40d612": "Live Play Mode Console",
   "914c456caa0095e0": ["Chargement des plugins de ", ["provider"]],
   "51922e4821d3a5fd": ["Démarrage des serveurs MCP de ", ["provider"]],
   "c357fbf49a743a2a": ["Chargement des hooks de ", ["provider"]],
@@ -8125,7 +8201,13 @@
   "82aeb2358dc16045": ["En attente de ", ["groups"]],
   "1bd9dfcadea4c554": ["Exécution de ", ["groups"]],
   "5caab9cd43475707": ["En attente de toi · ", ["kind"]],
-  "ece450a743ee54dc": ["En attente de toi · ", { "i": 1, "v": "v" }],
+  "ece450a743ee54dc": [
+    "En attente de toi · ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3e1325a7c4923f84": "Attend ton action",
   "94d9357656f20c22": ["En attente de toi · ", ["tasks"]],
   "d0a56145cb89b208": "En attente d’un sous-agent",
@@ -8186,7 +8268,7 @@
   "86fd5e56fce46f08": "Hook configuré",
   "983f531acc51c3c2": "Pourquoi cette question ?",
   "2f74dfe54d8347e3": "L’accès complet ignore les approbations, mais une règle « ask » dans les paramètres de l’agent correspond à cette action ; il demande donc quand même. Supprimez ou restreignez cette règle pour ne plus voir ces demandes.",
-  "ec72bcb7a2beb08b": "L’accès complet ignore les approbations, mais l’agent s’arrête quand même pour quelques contrôles de sécurité qui lui sont propres et qu’aucun paramètre ne peut ignorer, comme une suppression dont il ne peut pas vérifier le chemin. T3 Code ne peut pas les désactiver ; vérifiez donc la demande et approuvez-la si elle correspond à ce que vous attendez.",
+  "cc0e680b4f7943db": "Full access skips approvals, but the agent still stops for a few safety checks of its own that no setting can skip, such as a delete whose path it can't verify. MelonBrew can't turn these off, so check the request and approve it if it's what you expect.",
   "1c7d050a23500052": [
     [
       "count",
@@ -8977,87 +9059,87 @@
       }
     ]
   ],
-  "f07ed192005ff2e7": [
+  "8acff1a48d0f64d0": [
     [
       "status",
       "select",
       {
-        "completed": "Fils T3 créés",
-        "declined": "Refus de créer des fils T3",
-        "failed": "Impossible de créer des fils T3",
-        "inProgress": "Création de fils T3",
-        "other": "Création de fils T3",
-        "stopped": "Arrêt de la création de fils T3"
+        "completed": "Fils Melon créés",
+        "declined": "Refus de créer des fils Melon",
+        "failed": "Impossible de créer des fils Melon",
+        "inProgress": "Création de fils Melon",
+        "other": "Création de fils Melon",
+        "stopped": "Arrêt de la création de fils Melon"
       }
     ]
   ],
-  "8cba2374c6af2325": [
+  "427e1aa5e701d1cc": [
     [
       "status",
       "select",
       {
-        "completed": "Fil T3 démarré",
-        "declined": "Refus de démarrer un fil T3",
-        "failed": "Impossible de démarrer un fil T3",
-        "inProgress": "Démarrage d’un fil T3",
-        "other": "Démarrage d’un fil T3",
-        "stopped": "Arrêt du démarrage d’un fil T3"
+        "completed": "Fil Melon démarré",
+        "declined": "Refus de démarrer un fil Melon",
+        "failed": "Impossible de démarrer un fil Melon",
+        "inProgress": "Démarrage d’un fil Melon",
+        "other": "Démarrage d’un fil Melon",
+        "stopped": "Arrêt du démarrage d’un fil Melon"
       }
     ]
   ],
-  "7143e444132a8d5a": [
+  "5694528cbf9c364d": [
     [
       "status",
       "select",
       {
-        "completed": "Fils T3 listés",
-        "declined": "Refus de lister les fils T3",
-        "failed": "Impossible de lister les fils T3",
-        "inProgress": "Liste des fils T3",
-        "other": "Liste des fils T3",
-        "stopped": "Arrêt de la liste des fils T3"
+        "completed": "Fils Melon listés",
+        "declined": "Refus de lister les fils Melon",
+        "failed": "Impossible de lister les fils Melon",
+        "inProgress": "Liste des fils Melon",
+        "other": "Liste des fils Melon",
+        "stopped": "Arrêt de la liste des fils Melon"
       }
     ]
   ],
-  "9361a5a94ab1a281": [
+  "57a14522f356d9ea": [
     [
       "status",
       "select",
       {
-        "completed": "Fil T3 lu",
-        "declined": "Refus de lire un fil T3",
-        "failed": "Impossible de lire un fil T3",
-        "inProgress": "Lecture d’un fil T3",
-        "other": "Lecture d’un fil T3",
-        "stopped": "Arrêt de la lecture d’un fil T3"
+        "completed": "Fil Melon lu",
+        "declined": "Refus de lire un fil Melon",
+        "failed": "Impossible de lire un fil Melon",
+        "inProgress": "Lecture d’un fil Melon",
+        "other": "Lecture d’un fil Melon",
+        "stopped": "Arrêt de la lecture d’un fil Melon"
       }
     ]
   ],
-  "6a0a61799496d235": [
+  "f49d29660c9cf8c8": [
     [
       "status",
       "select",
       {
-        "completed": "Envoyé vers un fil T3",
-        "declined": "Refus d’envoyer vers un fil T3",
-        "failed": "Impossible d’envoyer vers un fil T3",
-        "inProgress": "Envoi vers un fil T3",
-        "other": "Envoi vers un fil T3",
-        "stopped": "Arrêt de l’envoi vers un fil T3"
+        "completed": "Envoyé vers un fil Melon",
+        "declined": "Refus d’envoyer vers un fil Melon",
+        "failed": "Impossible d’envoyer vers un fil Melon",
+        "inProgress": "Envoi vers un fil Melon",
+        "other": "Envoi vers un fil Melon",
+        "stopped": "Arrêt de l’envoi vers un fil Melon"
       }
     ]
   ],
-  "3632732db1ce1416": [
+  "9794d6ebaf141d07": [
     [
       "status",
       "select",
       {
-        "completed": "Fil T3 attendu",
-        "declined": "Refus d’attendre un fil T3",
-        "failed": "Impossible d’attendre un fil T3",
-        "inProgress": "Attente d’un fil T3",
-        "other": "Attente d’un fil T3",
-        "stopped": "Arrêt de l’attente d’un fil T3"
+        "completed": "Fil Melon attendu",
+        "declined": "Refus d’attendre un fil Melon",
+        "failed": "Impossible d’attendre un fil Melon",
+        "inProgress": "Attente d’un fil Melon",
+        "other": "Attente d’un fil Melon",
+        "stopped": "Arrêt de l’attente d’un fil Melon"
       }
     ]
   ],
@@ -9089,17 +9171,17 @@
       }
     ]
   ],
-  "0f51af35ebc9e0b0": [
+  "bf28d84e56bbc429": [
     [
       "status",
       "select",
       {
-        "completed": "Interruption d’un fil T3 demandée",
-        "declined": "Refus d’interrompre un fil T3",
-        "failed": "Impossible d’interrompre un fil T3",
-        "inProgress": "Interruption d’un fil T3",
-        "other": "Interruption d’un fil T3",
-        "stopped": "Arrêt de l’interruption d’un fil T3"
+        "completed": "Interruption d’un fil Melon demandée",
+        "declined": "Refus d’interrompre un fil Melon",
+        "failed": "Impossible d’interrompre un fil Melon",
+        "inProgress": "Interruption d’un fil Melon",
+        "other": "Interruption d’un fil Melon",
+        "stopped": "Arrêt de l’interruption d’un fil Melon"
       }
     ]
   ],
@@ -9747,17 +9829,17 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
+  "83ec5941c6bebe88": [
     [
       "status",
       "select",
       {
-        "completed": "Métadonnées du fil T3 mises à jour",
-        "declined": "Refus de mettre à jour les métadonnées d’un fil T3",
-        "failed": "Impossible de mettre à jour les métadonnées d’un fil T3",
-        "inProgress": "Mise à jour des métadonnées d’un fil T3",
-        "other": "Mise à jour des métadonnées d’un fil T3",
-        "stopped": "Arrêt de la mise à jour des métadonnées d’un fil T3"
+        "completed": "Métadonnées du fil Melon mises à jour",
+        "declined": "Refus de mettre à jour les métadonnées d’un fil Melon",
+        "failed": "Impossible de mettre à jour les métadonnées d’un fil Melon",
+        "inProgress": "Mise à jour des métadonnées d’un fil Melon",
+        "other": "Mise à jour des métadonnées d’un fil Melon",
+        "stopped": "Arrêt de la mise à jour des métadonnées d’un fil Melon"
       }
     ]
   ],
@@ -10125,6 +10207,34 @@
       }
     ]
   ],
+  "b6ca30fe6b3b8efd": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Retour Melon rédigé",
+        "declined": "Refus de rédiger un retour Melon",
+        "failed": "Impossible de rédiger un retour Melon",
+        "inProgress": "Rédaction d’un retour Melon",
+        "other": "Rédaction d’un retour Melon",
+        "stopped": "Arrêt de la rédaction d’un retour Melon"
+      }
+    ]
+  ],
+  "42f93682bb1b429c": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Outils Melon recherchés",
+        "declined": "Refus de rechercher des outils Melon",
+        "failed": "Impossible de rechercher des outils Melon",
+        "inProgress": "Recherche d’outils Melon",
+        "other": "Recherche d’outils Melon",
+        "stopped": "Arrêt de la recherche d’outils Melon"
+      }
+    ]
+  ],
   "e9425ec49c42b470": "Réflexion",
   "547f96861c267f10": "Fichier lu",
   "7e2c9d593ebbeb07": [["path"], " et ", ["count"], " de plus"],
@@ -10204,9 +10314,9 @@
   "db5c97ba37b447fc": "Voir le relais",
   "ab1791be94df42b5": "Inspecter la connectivité du relais géré.",
   "c4753af3e09f2b90": "Gérer le relais",
-  "33b60e0f1fb5dd0a": "Modifier les préférences du relais ou dissocier T3 Connect.",
+  "53570505923925e5": "Modifier les préférences du relais ou dissocier Melon Connect.",
   "131302c65dab486f": "Configurer le relais (admin)",
-  "e1b7c11173f4c01a": "Configurer ou remplacer T3 Connect, y compris son émetteur de confiance d’identifiants d’appairage.",
+  "0dd8b96839948410": "Configurer ou remplacer Melon Connect, y compris son émetteur de confiance d’identifiants d’appairage.",
   "b71c623f6b725126": "Connectez-vous à cet environnement pour voir les autorisations de cette session.",
   "e15223b5e89cdd51": "Cet environnement n’a pas accepté votre session. Reconnectez-vous pour réessayer.",
   "599f8a0035749616": "Impossible de vérifier vos autorisations. Nouvelle tentative automatique.",
@@ -10231,19 +10341,19 @@
   "b6696b946a92478c": [["name"], " (configuration, à la clôture)"],
   "28876a1af0f91aaf": [["name"], " (configuration)"],
   "88cabe9d3d76aa3c": [["name"], " (à la clôture)"],
-  "1d532ae8b2574e59": [
+  "b4870d3e53360b3d": [
     "Ce prompt dépasse ",
     ["maxLength"],
-    " caractères, T3 Code ne l’a donc pas ouvert."
+    " caractères, MelonBrew ne l’a donc pas ouvert."
   ],
-  "6c259b0d84925fb1": "Ce prompt ne contenait que des caractères masqués, il est peut-être malveillant. T3 Code ne l’a pas ouvert.",
-  "5ce2e1997e265e92": "Ce lien désigne une pull request que T3 Code ne peut pas lire.",
+  "455c6fcc5527fc04": "Ce prompt ne contenait que des caractères masqués, il est peut-être malveillant. MelonBrew ne l’a pas ouvert.",
+  "343592b029402a2a": "Ce lien désigne une pull request que MelonBrew ne peut pas lire.",
   "7e2a2a42f64ae9aa": "Ce lien ne contient aucun prompt.",
-  "a1c2c8fb58478ef7": "Ce lien désigne un dépôt que T3 Code ne peut pas lire.",
-  "f6dd82054d2c8b75": [
+  "131c60e1bb49e475": "Ce lien désigne un dépôt que MelonBrew ne peut pas lire.",
+  "b95c8ae5d97d4926": [
     "Une fois l’enregistrement arrêté, ",
     ["environment"],
-    " l’envoie à OpenRouter. OpenRouter choisit qui exécute votre modèle. T3 demande une conservation nulle des données ; votre compte OpenRouter peut autoriser une conservation à des fins de sécurité."
+    " l’envoie à OpenRouter. OpenRouter choisit qui exécute votre modèle. Melon demande une conservation nulle des données ; votre compte OpenRouter peut autoriser une conservation à des fins de sécurité."
   ],
   "3dddfb8a85fbfab9": [
     "Une fois l’enregistrement arrêté, ",
@@ -10288,15 +10398,15 @@
   "40c8e225eed10ca7": "Mettre à jour une tâche planifiée",
   "0e50139ae52e8574": "Supprimer une tâche planifiée",
   "426e688beafeafb5": "Demander un secret",
-  "65c6ae1b8c479bd9": "Créer des fils T3",
-  "0bf893cf81f4d690": "Démarrer un fil T3",
-  "991645bf3b64de7e": "Lister les fils T3",
-  "fd3ad10da61be23e": "Lire un fil T3",
-  "a4ec28193a956093": "Envoyer vers un fil T3",
-  "aff5dac41c1f2c66": "Attendre un fil T3",
+  "9876d41bf1c4252b": "Créer des fils Melon",
+  "a1306cfe7d6c565d": "Démarrer un fil Melon",
+  "cfbb6eb2a2dcf8de": "Lister les fils Melon",
+  "c819919ad2c655f9": "Lire un fil Melon",
+  "f03310f2444a97b5": "Envoyer vers un fil Melon",
+  "3bf22530a4734657": "Attendre un fil Melon",
   "6c0f36e93d8e8707": "Arrêter un workflow",
   "ad9eee7524568002": "Mettre à jour les attentes en arrière-plan",
-  "19b48fcc52328f1a": "Interrompre un fil T3",
+  "f981c888a38dfa0c": "Interrompre un fil Melon",
   "c2df5bdda884d8bc": "Transférer le fil vers un worktree git",
   "d27ed5407327d529": "Récupérer le statut du worktree du fil",
   "fc504215ae399b8d": "Récupérer le statut du navigateur d’aperçu",
@@ -10343,7 +10453,7 @@
   "b8f026420851a65e": "Rechercher dans le contenu des fils",
   "5f92fd5ae0997594": "Lire les transferts de fil",
   "51dba0dc3fafe4af": "Organiser un fil",
-  "aabc7679b1936396": "Mettre à jour les métadonnées d’un fil T3",
+  "d4a43f15e14fbb5b": "Mettre à jour les métadonnées d’un fil Melon",
   "bfe15d7f26aa7012": "Lister les branches de l’espace de travail",
   "509b376752a0aaac": "Lister les onglets d’aperçu",
   "289a225a6b746ff3": "Fermer un onglet d’aperçu",
@@ -10431,7 +10541,7 @@
   "d434264a12bbb47c": "Autres modèles",
   "8fd193dc021bfb86": "Quota d’utilisation des modèles tiers comme Claude, GPT et Gemini.",
   "0f3a7823d6ec8641": [["provider"], " sur ", ["environment"]],
-  "bab82f0afb2e27af": "Autorisez l'accès à l'utilisation pour afficher les limites de cet agent.",
+  "8f5557a16911ec37": "Autorisez l'accès à l'utilisation pour afficher les limites de cet agent.",
   "8d4299c18369f2e4": "Ce compte n’a pas de limites d’abonnement.",
   "b44af9ec1c794684": "Impossible de lire les limites.",
   "7f885e0e9626b3d2": "Aucune limite signalée.",
@@ -10497,7 +10607,7 @@
   "359a378d204fef31": "Dev",
   "5d4dcc8a1fbee6bf": "Preview",
   "72204cfcf2944f48": "Surface de contrôle mobile pour vos environnements de développement actifs",
-  "4dff75c6cde64b6e": "T3 Code, Conversations",
+  "80f6279cacfedf21": "MelonBrew, Threads",
   "fef8fba3d31d6e90": ["Relancer l’envoi de ", ["name"]],
   "c487d01b5d9e8bf4": ["Envoi de ", ["name"], ", ", ["percent"], " %"],
   "b7fc3c8b11777d62": ["Ouvrir ", ["name"]],
@@ -11156,7 +11266,7 @@
   "1f38fd1449f594cc": "Cette vidéo n’a pas pu être chargée ou lue. Vérifiez la connexion, ou appuyez longuement sur la vidéo pour enregistrer ou partager l’original.",
   "25d449961765212f": "Impossible de lire les autorisations de notification.",
   "e2609c7786505d7f": "Impossible de demander les autorisations de notification.",
-  "6a23e2b2e563f467": "Alertes des agents",
+  "5ac1a95af6c5a599": "Alertes des servants",
   "8483b7ab8af1d10a": "Options des fils archivés",
   "28c0be74dd5fad3b": "Actualiser les fils archivés",
   "ef5fd3138f95f318": "Impossible de charger toutes les archives",
@@ -11197,7 +11307,7 @@
       "t": "s"
     }
   },
-  "bb42e5259b4a0da4": "Aide l’équipe T3 Code à résoudre les problèmes de connexion. Les traces contiennent des durées, des types d’erreur, un identifiant de cette session de l’app et la version de l’app, jamais vos fils, prompts ni votre code. Modifiable dans Réglages > À propos de T3 Code > Diagnostic.",
+  "c7b666e9cb27bb1a": "Helps the MelonBrew team fix connection problems. Traces hold timings, error types, an ID for this app session, and the app version, never your threads, prompts, or code. You can change this in Settings > About MelonBrew > Diagnostics.",
   "303f9e0e53a6ce33": ["Actions pour ", ["environment"]],
   "380ac33a4ff9f22e": "Chargement des environnements",
   "5db99c0d6e154509": "Les connexions de cet appareil sont gérées dans les Paramètres.",
@@ -11291,7 +11401,7 @@
       }
     ]
   ],
-  "b550d04490078bda": "Les agents d’ici pourront alors lancer des fils sur chaque machine choisie, leur envoyer des messages et les attendre. Chaque association apparaît sous Clients autorisés dans Partage et accès de la machine concernée, où elle peut être révoquée.",
+  "60fafbe1f90715a2": "Les servants d’ici pourront alors lancer des fils sur chaque machine choisie, leur envoyer des messages et les attendre. Chaque association apparaît sous Clients autorisés dans Partage et accès de la machine concernée, où elle peut être révoquée.",
   "c2553b323479499a": "Cette app ne connaît aucune autre machine. Ajoutez-les d’abord dans Environnements.",
   "03860d65c4052ab5": "Vérification des machines déjà associées…",
   "78258a630e2c20fe": ["Associé depuis ", ["environment"]],
@@ -11360,14 +11470,14 @@
   "7464b878a45eda77": "Les plantages au démarrage ne sont enregistrés que dans les builds de l’App Store et de TestFlight.",
   "b769ecfb64585798": "Rapports de plantage",
   "dc7bb245682702c3": "Envoyer les rapports de plantage",
-  "e98d7b1583b5057c": [
-    "Quand l’app se connecte à un ordinateur via ",
+  "aeef282f0e7574b7": [
+    "When the app connects to a computer through ",
     ["product"],
-    ", elle envoie à l’équipe T3 Code la durée de chaque étape, le type d’erreur, un identifiant de cette session de l’app et la version de l’app. Les traces n’incluent jamais vos fils, prompts ni votre code."
+    ", it sends the MelonBrew team how long each step took, any error type, an ID for this app session, and the app version. Traces never include your threads, prompts, or code."
   ],
   "93eb8ae0bf209025": "Lecture du journal des plantages…",
   "4429ccae147b2b2f": "Collez le rapport dans une issue GitHub. Il contient la version de l’app, le message d’erreur JavaScript et la pile des composants. Les messages d’erreur peuvent citer des valeurs de l’app, relisez-le donc avant de le partager.",
-  "58df920ec2681250": "Quand l’app plante ou rencontre une erreur, elle envoie à l’équipe T3 Code le message d’erreur, la trace de pile, la version de l’app, ainsi que le modèle et la version du système de l’appareil. Chaque lancement envoie aussi les temps de démarrage. Les rapports portent un ID aléatoire propre à cette installation.",
+  "2ca2bd5724e10ea7": "When the app crashes or hits an error, it sends the error message, the stack trace, the app version, and the device model and OS version to the MelonBrew team. Each launch also sends startup timings. Reports carry a random ID for this install.",
   "1dd993097b000338": "Impossible d’afficher le diff",
   "9f5803fbf9c4c9f2": "Essayez de recharger la vue du diff.",
   "6303d25312581389": "Recharger le diff",
@@ -11459,6 +11569,7 @@
     }
   ],
   "da26d922c7e1895b": ["Forcer l’arrêt de ", ["name"]],
+  "a39b04442af4b545": "Les servants attendent sans cesse que le système libère de la mémoire, ils peuvent donc cesser de répondre. Arrêter le plus gros servant aide les autres.",
   "c4664e872a13bbbb": "Filtrer les fils par environnement",
   "52df2c66071357de": "Filtrer les fils par projet",
   "e0b74d6b4e32d3af": "Réinitialiser les filtres de fils",
@@ -11559,8 +11670,8 @@
     ]
   ],
   "3b536c36933ef841": ["Envoyer la revue · ", ["count"]],
-  "846ad05aa40f57bc": [
-    "Actions de l’agent sur la ",
+  "84db3c381986c1ed": [
+    "Actions de l’servant sur la ",
     [
       "term",
       "select",
@@ -12011,6 +12122,9 @@
   "7a5d1c9379d91c1d": "Dernier tour",
   "7e1351b99dc87a64": "Tour",
   "5278f972c1aa05e9": "Dépôt",
+  "6937624a3afa6ea8": "Working tree",
+  "8c64acb67c8d85ce": "changes",
+  "d86d6a01b44b3584": "Clean",
   "fc09b2c29743bc12": "Effacer la sélection de lignes",
   "dcb66ca96253d444": "Citer la sélection dans la zone de saisie",
   "d1e9fedec3944e77": "Commenter la sélection",
@@ -12143,13 +12257,18 @@
   "e4ae57e5f7524e2b": "Choisissez les liens de navigation. Les paramètres restent toujours visibles. Enregistré sur cet appareil.",
   "36c7621ada1896ee": "Éléments de navigation",
   "d5042c871aa6729a": "Activée",
+  "e42fd25c651cf773": "Disabled",
+  "b9d6733cf907cc78": "Resources",
+  "1404739c0502a11f": "Console",
   "6e25510bf3a902c4": ["Afficher ", ["tab"]],
   "99d18c196f32dd0e": ["Masquer ", ["tab"]],
   "93e4cb5e21ff0d3c": ["Monter ", ["tab"]],
   "4f64e3b547e31a00": ["Descendre ", ["tab"]],
   "2e6a07a7d9171845": ["Les notifications nécessitent ", ["product"], " dans ce build de l’app."],
   "ef321515d35aa916": "Installez un build plus récent de l’app pour activer les notifications",
-  "a4003c18149ab034": "Les notifications des agents ne sont pas disponibles sur cette plateforme.",
+  "27594552cd5bd1d9": "Les notifications des servants ne sont pas disponibles sur cette plateforme.",
+  "6ce65fb3bc65d9c5": "Les mises à jour de l’activité des servants sont activées. Ajoutez un environnement pour commencer à les recevoir.",
+  "de31796a82868302": "Impossible de désactiver les mises à jour de l’activité des agents.",
   "5446e5374cd0f737": "Rechercher dans les licences open source",
   "4a80e125de9c47ab": "Effacer la recherche de paquets",
   "3b9f6d1b64931317": "Ouvre le site web du projet",
@@ -12250,6 +12369,7 @@
   "a5bbe09b0c89d86c": "Le regroupement exécute la dernière charge utile quand la fenêtre ouverte par la première livraison se ferme. Les clés vides s’exécutent normalement.",
   "0e2233fb297f7c07": "Les intervalles doivent être d’au moins 1 minute. Modifiez cet intervalle avant d’enregistrer.",
   "5910fee0e62286fd": "Cette tâche s’exécutait auparavant plus d’une fois par minute. L’enregistrement nécessite un intervalle d’au moins 1 minute.",
+  "d754494ecb93b8dc": "S'exécute avant chaque exécution planifiée. L'servant ne démarre que si le script se termine avec 0.",
   "831c6136a8c83755": "L’heure suit le fuseau horaire de l’environnement, qui peut différer de celui de votre téléphone.",
   "377aa4ea24aa0c3b": "Enregistrez la tâche pour obtenir son URL de webhook.",
   "b10990191d5d5b76": "Vérification de signature configurée sur bureau/web.",
@@ -12313,10 +12433,11 @@
   "1c86fec6cd534e04": ["Déplacer ", ["item"], " plus tard"],
   "7a9aecbb0df4bf6b": ["Déplacer ", ["item"], " vers ", ["line"]],
   "2c1b72057929c0eb": ["Retirer ", ["item"]],
+  "6e2361ac1fb9be4d": "Reporte les fils jusqu’à la réinitialisation de leurs limites d’utilisation. Activez la reprise automatique pour que l’servant continue après la réinitialisation.",
   "c8c52fccfab3ed12": "Jours d’inactivité",
   "bd1801b4c1402c9f": "Les valeurs par défaut de clôture automatique diffèrent",
   "a39859173ceced06": "Regroupe les fils en cours et en surveillance dans une section En cours. Ils reviennent en haut de la liste quand ils ont besoin de vous. Tant que l’option est activée, les fils actifs sont triés par date et ne peuvent pas être déplacés.",
-  "3a260203f2c67208": "Les rapports sont envoyés à l'équipe T3. Un rapport demandé vous est d'abord présenté dans une carte, avec un résumé des derniers tours. Activez « Inclure la conversation » dans cette carte pour ajouter les messages des tours concernés par le rapport.",
+  "fc4e44dd6425f3c4": "Les rapports sont envoyés à l'équipe Melon. Un rapport demandé vous est d'abord présenté dans une carte, avec un résumé des derniers tours. Activez « Inclure la conversation » dans cette carte pour ajouter les messages des tours concernés par le rapport.",
   "dd96626316161779": ["Télécharger ", ["model"], " ?"],
   "99efdf5c165f63db": [
     ["environment"],
@@ -12393,6 +12514,7 @@
   "a9030c9eba6d00fd": "associer une machine",
   "1760c55a7a195c2c": "cache de clonage",
   "356b52cd742988fa": "compactage en arrière-plan",
+  "d4787aeda788a86b": "retours des servants",
   "e35396ecf826c594": "Impossible d’importer le contenu partagé",
   "e081de9587c0d7b0": "Le contenu partagé n’a pas pu être enregistré.",
   "d7bbfa130e6339e5": "Annuler l’import",
@@ -12482,19 +12604,20 @@
   ],
   "cd33167e7c49cac0": "Cette action nécessite un fil enregistré.",
   "bd011a70a5d3a000": "Pull impossible",
-  "4e0710d19dfc2e7e": "Envoyer ce rapport à l'équipe T3 ?",
+  "8d4babcb118bb6d4": "Envoyer ce rapport à l'équipe Melon ?",
   "bddfc683c21e1362": "Voici tout ce qui quitte votre machine. Rien n'est envoyé tant que vous n'appuyez pas sur Envoyer.",
   "bf19826f81484328": "Inclure la conversation",
-  "ddb7e6f8ce99e657": "Seule une personne autorisée à exécuter des agents sur cette machine peut l'envoyer ou le refuser.",
+  "6b36623c06328c38": "Seule une personne autorisée à exécuter des servants sur cette machine peut l'envoyer ou le refuser.",
+  "d0507d16e24cf700": "Votre prochain message démarre une nouvelle session. L’servant ne verra pas les messages précédents de ce fil.",
   "47d48991411b7be7": "Garder la session actuelle",
   "c3b53d05717c10dd": "Gestion de versions",
   "f857fb59247dda45": "Déplacer ce fil vers une autre machine ?",
-  "6b2743e5e1d65c18": "Seule une personne autorisée à exécuter des agents sur cette machine peut le déplacer ou refuser.",
+  "6a0b3f563b568fe2": "Seule une personne autorisée à exécuter des servants sur cette machine peut le déplacer ou refuser.",
   "8ecb601325fea12b": ["Ouvrir ", ["title"]],
   "d9209e3f3cade31a": ["Recharger ", ["title"]],
   "12f0890f800baa7a": "Page indisponible",
   "481373fbd4042755": "Seule une session qui gère les accès ici peut répondre.",
-  "a5df4321e1820773": "Les agents d’ici pourront alors lancer des fils là-bas, leur envoyer des messages et les attendre. L’association apparaît sous Clients autorisés dans Partage et accès de cette machine, où elle peut être révoquée.",
+  "6fbefe326ccb07a9": "Les servants d’ici pourront alors lancer des fils là-bas, leur envoyer des messages et les attendre. L’association apparaît sous Clients autorisés dans Partage et accès de cette machine, où elle peut être révoquée.",
   "9cab5bd6475291cf": "Vérifier cette adresse",
   "03ce9bea5f88ddbd": "Cette app ne peut pas confirmer qu’il s’agit de l’une de vos machines. Le code d’appairage que vous collez y est envoyé.",
   "890d9af4a3637219": [
@@ -12505,13 +12628,13 @@
     },
     " aucune adresse joignable par une autre machine. Saisissez son adresse https ou Tailscale."
   ],
-  "b45e9badadee2740": [
+  "860d993ca6bc14f1": [
     "Cet environnement est déjà associé à ",
     {
       "i": 1,
       "v": "v"
     },
-    ". L’agent peut utiliser cette association telle quelle ; modifiez son accès dans Paramètres → Environnements."
+    ". L’servant peut utiliser cette association telle quelle ; modifiez son accès dans Paramètres → Environnements."
   ],
   "e8235ebb43ad7228": "Créez un lien sur une machine : Paramètres → Partage et accès → Clients autorisés → Créer un lien, puis collez son code ici.",
   "328711cef53afae8": [
@@ -12522,7 +12645,7 @@
     },
     " : Paramètres → Partage et accès → Clients autorisés → Créer un lien, puis collez son code ici."
   ],
-  "f4df93b2da86737f": "Un agent d’ici n’obtient jamais non plus là-bas plus que son propre mode ici. Les fils qu’il y démarre ne peuvent pas modifier les fils, projets ou paramètres propres à cet environnement.",
+  "8fa164e22018ba88": "Un servant d’ici n’obtient jamais non plus là-bas plus que son propre mode ici. Les fils qu’il y démarre ne peuvent pas modifier les fils, projets ou paramètres propres à cet environnement.",
   "b82fac2740308147": [
     [
       "term",
@@ -12628,6 +12751,7 @@
     }
   ],
   "22061afc7cad5f74": "Adresse de la page ouverte par votre navigateur",
+  "ddac17f93929d96c": ["Turn off ", ["server"], " for servants in MelonBrew"],
   "8aecbd38f1facf71": "Autorisez l’accès dans votre navigateur. Il ouvre ensuite une page qui peut ne pas se charger : copiez l’adresse de cette page et collez-la ici.",
   "4740c38b2edd194d": "Lecture seule. Ces sous-agents ne peuvent pas recevoir de messages.",
   "5a0125dd9241cdec": "Chargement…",
@@ -12752,11 +12876,12 @@
   "7a107d22578ec4fd": ["Référence de ", ["label"], " dans ", ["source"]],
   "6de8e51516a62beb": ["Arrêt du workflow ", ["label"]],
   "008cfd4cecc13fd4": ["Arrêter le workflow ", ["label"]],
-  "c601a451642efad7": ["Arrêt de l’agent ", ["label"]],
-  "30fce0881e60f363": ["Arrêter l’agent ", ["label"]],
+  "bd3d7b1992078cdd": ["Arrêt de l’servant ", ["label"]],
+  "1e2d554558bdeb32": ["Arrêter l’servant ", ["label"]],
   "721cb639ea5ceb9c": "Agent géré par le fournisseur. Son travail apparaît dans la transcription.",
-  "80c7d5ba3fa1bc47": "Ouvre le fil de cet agent",
-  "1d6d80b2f96bbc4e": ["Ouvre une vue en lecture seule du fil de cet agent sur ", ["label"]],
+  "d3af6a6796d1b878": "Ouvre le fil de cet servant",
+  "48df57fde828317a": ["Ouvre une vue en lecture seule du fil de cet servant sur ", ["label"]],
+  "eda0b1aae0eb1dcd": "Pas encore d’servant",
   "9f8dd2a1ed8088ef": ["Réordonner ", ["title"]],
   "dc00611d101531f3": "Monter et Descendre réordonnent dans cette section. Les autres actions déplacent entre les sections.",
   "667bf02685203ecc": "Fermer l’organisation des fils",
@@ -12776,14 +12901,14 @@
   "7ad36fe589384935": "Conserve tout l’historique",
   "7761fa9716fb211b": "Le texte collé est trop long pour ce message",
   "9b670a4e1fb62e4a": "Retirez du texte ou une pièce jointe, puis collez à nouveau.",
-  "3731005840e1f431": "Arrêter l’agent",
+  "a460fee5eb76d16d": "Arrêter l’servant",
   "80391d61ed9e0839": "Reprendre le fil",
   "c19358bac32e58e8": "Cette connexion ne peut pas contrôler cette tâche. Vous pouvez toujours modifier votre brouillon.",
   "9c285087ff3b7120": "Modifier la tâche",
   "2269639b96d04225": "Impossible de démarrer la tâche",
   "63163a401eaea6cc": "Votre prompt a été conservé dans le brouillon du projet.",
-  "ad38faa02e661207": "Tour arrêté ; l’agent est encore en train de s’arrêter",
-  "2340ea100bf80a50": "Tour arrêté ; le processus de l’agent continue de tourner",
+  "d193ea68ace554ce": "Tour arrêté ; l’servant est encore en train de s’arrêter",
+  "23b03166c59830f8": "Tour arrêté ; le processus de l’servant continue de tourner",
   "411fb2e2b165a38c": [
     [
       "count",
@@ -12804,11 +12929,17 @@
   "4a837115df4980bb": "Réveil...",
   "6f1c7414253a4eeb": "Réouverture...",
   "172c38e93cdcebc6": "Fermeture...",
+  "1de672a3f776a6ef": "Unity Editor running",
+  "487b9d7cc2f6cb87": "Unity project",
+  "48a20dabf20fc6ce": "Open Unity status",
+  "ba4f1220d9c6afad": [["branch"], " (", ["count"], ")"],
+  "670abf0542f4ecc9": "HEAD",
+  "8ba6141f195c8fab": "Open Git tree",
   "f65f3bee24798a3c": "Ne répond pas à Arrêter",
   "5274e0fdc6fa45c5": "Arrêt…",
   "382039fd6af12147": "Arrêt forcé...",
-  "a1af3dde46a1f1f9": "Forcer l’arrêt de l’agent",
-  "53fefcb6e5f1ac2f": "Il n’a pas répondu à Arrêter. Forcer l’arrêt termine le tour et tue les processus de l’agent, sauf si d’autres fils en cours les partagent.",
+  "0bbdc4397fb1eda3": "Forcer l’arrêt de l’servant",
+  "b8cb5cfb918a448f": "Il n’a pas répondu à Arrêter. Forcer l’arrêt termine le tour et tue les processus de l’servant, sauf si d’autres fils en cours les partagent.",
   "00a81a460be9ba18": ["Ouvrir l’approbation de ", ["title"]],
   "dbfac68a98ec122a": ["Ouvrir la question de ", ["title"]],
   "3f4ff0cbfbaa6f2b": "Reprendre l’objectif",
@@ -12821,6 +12952,7 @@
   "1e4799a24780496c": "Copier le lien du prompt",
   "c8b554791f39f200": [["title"], " ", ["before"], " → ", ["after"], " jetons"],
   "a2195e7a986c1341": "En attente",
+  "22f318506c8fbbaa": ["Open servants, ", ["agents"]],
   "c2cd1abeed1da46d": "Compactage du contexte",
   "c37f986818531665": "Modifier le message en attente",
   "de5331276861cb54": "Copier le message",
@@ -12862,7 +12994,7 @@
   "fc276e57fc0e5c99": "Impossible de partager le lien",
   "3e1fb0fa426dd629": "Copiez-le à la place.",
   "c0a91279ab9b7a3e": "Envoyez-le à une personne. Il est à usage unique et expire dans 24 heures.",
-  "356ec2ce33231586": "L'invité voit le fil comme vous, y compris les sorties des commandes et le raisonnement de l'agent. Chaque message qu'il envoie attend votre intervention.",
+  "b313874c17e67b89": "L'invité voit le fil comme vous, y compris les sorties des commandes et le raisonnement de l'agent. Chaque message qu'il envoie attend votre intervention.",
   "11bb30071c8d00e4": "Le lien est à usage unique et expire dans 24 heures.",
   "f174b5d3c91658f9": "Le fil est déplacé avec sa conversation et son code, y compris les commits non poussés et les modifications non commitées. Cette copie passe en lecture seule.",
   "a87c05459518cd4a": "Un message attend encore d’être envoyé depuis cet appareil. Envoyez-le ou supprimez-le d’abord.",
@@ -12931,6 +13063,15 @@
   "fb66d39aaa1fec32": ["Ouvrir la discussion annexe ", ["title"], ", approbation requise"],
   "3ed6c4abd72e6b31": ["Ouvrir la discussion annexe ", ["title"], ", réponse requise"],
   "0393de22f4c75ab3": "Discussions annexes",
+  "39347fa3dfe9c4bc": "Could not read Unity status.",
+  "0a21bba08ae4b6aa": [["label"], " (PID ", ["pid"], ")"],
+  "217c9625dd931e1c": "No active scene",
+  "4a7b1db17ee926c4": [["_gt_1"], " FPS"],
+  "13de75e54231d1f7": "Live",
+  "818dd042e3476fcb": "No Game View frame received yet. Enter Play Mode in Unity.",
+  "bf8aa70e9213936a": "Install MelonBrewBridge.cs to stream live Play Mode logs and Game View frames.",
+  "49441ac3aafdeb7a": "Update Unity Bridge",
+  "459eef004d6921d5": "Install Unity Bridge",
   "7f2677966de2725a": ["Workflow ", ["label"], ", ", ["status"]],
   "f59949f88261d67a": "Réduit le workflow",
   "b176915355b94aa1": "Ouvre la phase actuelle",
@@ -12970,7 +13111,6 @@
     ]
   ],
   "ad759f5617a56aad": "Son fil n’est pas encore disponible",
-  "2a61b633ec5035a5": "Pas encore d’agent",
   "0ee67c40e79362f8": "Dossier de travail introuvable",
   "2df76011417604dd": "Cette conversation continuera dans un dossier vide. Son historique reste ici.",
   "9ed416604a3e6a5f": "L’historique de la conversation est conservé. Les fichiers restent dans leur dossier actuel.",
@@ -12981,7 +13121,6 @@
   "d34728de093178e2": "Le serveur n’a pas indiqué si ce projet est à la racine du dépôt, ce worktree ne peut donc pas être réutilisé en toute sécurité. Mettez à jour le serveur ou choisissez une autre branche.",
   "19884bc2089327b0": "Ce projet est un sous-répertoire du dépôt. Choisissez une autre branche ou ajoutez la racine du dépôt comme projet pour réutiliser ce worktree.",
   "3d99040e64e890ed": "Affiche le statut complet de Pi",
-  "fb9c21fffbf9a7a4": ["Ouvrir les agents, ", ["agents"]],
   "da53e8b2e6b0f117": "Ouvre les sous-agents de ce tour",
   "f7868e6f4f77c279": [
     [
@@ -13101,14 +13240,13 @@
   "a94f4f487f873c7c": "Brouillon",
   "79e1c2414afe8ab5": "Envoi à la reconnexion",
   "b0ee53f27b5d15c8": ["Nouveau fil sur ", ["branch"]],
-  "ae34c537dfc5679e": "Agent géré par le fournisseur",
+  "acefd797b7c7779c": "Servant géré par le fournisseur",
   "dcdf040dcbb09692": "Relancer la préparation de l’espace de travail",
   "63023e9894d35df8": [["summary"], " : ", ["message"]],
   "7d74a624fd65f8a2": "Appuyez longuement pour copier.",
   "8657b4fbc05cc08e": "Vérifier le compte Google",
   "5bc8a1e94c73fec7": [["preview"], ", échec de l’appel d’outil"],
   "8c619cae0c6c6a08": [["preview"], ", connecté"],
-  "366f45c9a43941f7": "Ouvre le fil de cet agent. Appuyez longuement pour copier.",
   "ab6c733017464571": "Ouvre la connexion. Appuyez longuement pour copier.",
   "27846e85774afe71": "Touchez deux fois pour masquer tous les détails. Appuyez longuement pour copier.",
   "cb17ac36a6e97019": "Touchez deux fois pour afficher tous les détails. Appuyez longuement pour copier.",
@@ -13181,7 +13319,7 @@
     ]
   ],
   "5661986afecc9e5e": "Réorientation · en attente de lecture",
-  "270bc6ec122a3a2f": "Réorientation en attente : l’agent la lira une fois la commande en cours terminée",
+  "8ded39967ff1130d": "Réorientation en attente : l’servant la lira une fois la commande en cours terminée",
   "f79d0bbc0cdc88f6": "Réorientation",
   "ad7ed8b0d622f0f2": "A réorienté le tour actif",
   "90005ecaf617a07c": "Initialement en file d’attente, puis promu pour réorienter le tour actif",
@@ -13216,9 +13354,9 @@
     ". Ouvrez ChatGPT avec le compte que vous avez connecté."
   ],
   "1f8486f9b5a75976": "Impossible d'enregistrer l'accès à l'utilisation",
-  "411d9136c9e0dae3": "Afficher l’utilisation des agents ?",
-  "b8621dc367f22530": "T3 Code lit ces données pour chaque agent, sur tout le système. Choisissez les agents à autoriser.",
-  "16d1331d666983ae": "Vous pouvez modifier ce choix pour chaque agent dans Réglages → Fournisseurs, sur le web ou l'ordinateur.",
+  "d049482a630af3ca": "Afficher l’utilisation des servants ?",
+  "705d9bde17efe7af": "MelonBrew reads these from each servant, system-wide. Pick which servants to allow.",
+  "b616b8a169e2241f": "Vous pouvez modifier ce choix pour chaque servant dans Réglages → Fournisseurs, sur le web ou l'ordinateur.",
   "20b2af0ee024aed5": [["environment"], " · ", ["detail"]],
   "a4620bf76d66be52": "Autoriser",
   "25c7d7571a5d3ccf": "Ne pas autoriser",
@@ -13369,7 +13507,7 @@
   "7b24d6356be51736": "Démarrer la dictée",
   "6cd19936ba9f9f89": "Relancer la dictée",
   "136e886dfbe5951a": "L’enregistreur vocal n’est pas prêt. Réessayez.",
-  "8aa3e3ac3bbc5255": "Mettez à jour T3 Code pour transcrire dans un environnement.",
+  "95593ba9eea52722": "Update MelonBrew to transcribe on an environment.",
   "60fbd9ca94b40a70": ["Raison pour ", ["title"]],
   "5609160185fd6322": [
     "question posée",
@@ -13428,6 +13566,7 @@
       "v": "v"
     }
   ],
+  "a3259faf36997ec1": "Un workflow réunit servants, code, planifications et questions qui vous sont posées en une seule exécution qui survit aux redémarrages. Écrivez-en un sur votre ordinateur, dans Workflows, puis Définitions.",
   "f86e230035fbc5eb": "Filtrer les tickets",
   "34bb3200495d37ad": "Filtrer les pull requests",
   "51e4c77f8ed218f0": [
@@ -13568,7 +13707,13 @@
   ],
   "a8820c942835b549": "Retirer de ce fil",
   "91a95f78cd6ddb01": "Le dépôt reste suivi par le projet",
+  "88d3c4c3c42b96c6": "Could not read Git tree.",
+  "25d78064ad2dc324": [["count"], " working changes"],
   "7972b771c0723991": "Pas un dépôt Git",
+  "8f0677248739bc64": "Working Files",
+  "8c183cfded5d2ec6": "Recent Commits",
+  "c7dc5fc7033b8b8f": "Branches",
+  "fa8b82a342f63f95": "Current",
   "807d91669205d59a": [["branch"], " · Propre"],
   "208c7decf40ae86b": [
     ["branch"],
@@ -13606,7 +13751,7 @@
   "1ab119761e56e578": "Définit les apparences claire et sombre",
   "24acaf6376f08666": ["Thème ", ["theme"]],
   "fc81bc22e1922b68": ["Apparence ", ["mode"]],
-  "8d545d54c0a9e950": "Masque les commandes, modifications et recherches lancées par les agents. Masquer les réussis garde les échecs. Zen n’affiche que les réponses finales. Les approbations, questions et erreurs s’affichent toujours.",
+  "38a81d4ae4078e88": "Hide the commands, edits, and searches servants run. Hide successful keeps failures. Zen shows only final answers. Approvals, questions, and errors always show.",
   "206e7ded56e57bd0": "Enregistré dans Photos",
   "3ddbe29369a0f958": "La vidéo est trop volumineuse pour être partagée en tant que fichier",
   "83eb023509d8d7e6": "Les vidéos de plus de 50 Mo ne peuvent pas être partagées directement. Enregistrez-la dans Photos ou partagez un lien temporaire (les destinataires doivent pouvoir accéder à ce serveur).",
@@ -13654,7 +13799,6 @@
   "d94081fe7365f85b": "Impossible d'ajouter la machine :",
   "a91876ba6f77c9da": "Impossible de refuser la machine.",
   "9d4f6d521e23b390": "Impossible de refuser la machine :",
-  "92ec6fee3f2afee1": "Connectez-vous à T3 Connect avant d'ajouter ou de refuser une machine.",
   "53d86c6c1d6bd54c": "Ajoutez-la uniquement si la machine affiche ce code.",
   "ed5a32eddd489a9d": "En attente de la connexion de la machine",
   "60886391b6fa0380": "La clé de cette demande ne correspond pas. Refusez-la.",
@@ -13688,7 +13832,14 @@
   "9f93cd2411723c4a": "Appuyez longuement sur un fil. Choisissez « Plus » → « Ajouter au groupe » ou, s’il est déjà groupé, « Plus » → « Groupe ». Les forks et les fils lancés par l’agent rejoignent automatiquement le groupe. Les sous-agents restent à part.",
   "3842b7c563d94e76": "Appuyez longuement sur un fil. Dans « Plus » puis « Organiser » si présent, choisissez « Ajouter au groupe » ou « Déplacer vers le groupe ». Les forks et les fils lancés par l’agent rejoignent automatiquement le groupe. Les sous-agents restent à part.",
   "47cd1f3aafc890ef": [
-    ["count", "plural", { "one": [["shown"], " fil"], "other": [["shown"], " fils"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["shown"], " fil"],
+        "other": [["shown"], " fils"]
+      }
+    ]
   ],
   "5ca008b1629ffacb": ["Pull requests : ", ["count"]],
   "3e9a8eef15d24479": "Affiche les fils du groupe.",
@@ -13715,19 +13866,18 @@
   "d026e4c5624bd14c": ["Épingler ", ["title"]],
   "4b3c32488aeb6888": ["La session de cet appareil sur ", ["host"], " a expiré"],
   "4f999b756625e3c9": ["L’accès de cet appareil à ", ["host"], " a été révoqué"],
-  "2c0262f6931c8c4d": ["T3 Code sur ", ["host"], " n’a pas reçu la connexion de cet appareil"],
-  "96b19540d3b0d48b": "T3 Connect a rejeté la preuve de connexion de cet appareil",
-  "133b5b6c6db541b9": [
-    "T3 Code sur ",
+  "6c853db2bd22038b": ["MelonBrew sur ", ["host"], " n’a pas reçu la connexion de cet appareil"],
+  "cdb2e0c244e16bbc": "Melon Connect a rejeté la preuve de connexion de cet appareil",
+  "82d7b945ea42bd12": [
+    "MelonBrew sur ",
     ["host"],
     " a rejeté la preuve de connexion de cet appareil"
   ],
+  "8aba5b7184bdbe3c": [["host"], " n’est pas associé à votre compte Melon Connect"],
+  "713f2477a55981d7": "Melon Connect a renvoyé une erreur",
   "99764ff16fb386f2": ["Cet appareil n’a pas la permission d’accéder à ", ["host"]],
-  "f121312ffb55e385": [
-    "La session de cet appareil sur ",
-    ["host"],
-    " a expiré. Réessayez, ou déconnectez-vous de T3 Connect puis reconnectez-vous."
-  ],
+  "7f9eb3a0ffe29366": ["MelonBrew sur ", ["host"], " n’a pas accepté cet appareil"],
+  "51808625017c371c": ["MelonBrew sur ", ["host"], " n’a pas répondu"],
   "296de0abdaad2844": [
     "La session de cet appareil sur ",
     ["host"],
@@ -13749,6 +13899,7 @@
     ["host"],
     "."
   ],
+  "7e2cd4f7f5e7b3bf": "Réessayez. Si l’échec persiste, déconnectez-vous de Melon Connect puis reconnectez-vous.",
   "16c7db717f07a9cc": [
     "Vérifiez si un proxy inverse devant ",
     ["host"],
@@ -13756,17 +13907,19 @@
     ["host"],
     "."
   ],
-  "2e7dc4607c528a79": "Réessayez. Si l’échec persiste, déconnectez-vous de T3 Connect puis reconnectez-vous.",
   "f6b8265f592c9ff9": [
     "Réessayez. Si l’échec persiste, vérifiez tout proxy entre cet appareil et ",
     ["host"],
     ", ou appairez cet appareil à nouveau."
   ],
-  "cfce15ec99663778": [
-    "La connexion de cet appareil à ",
+  "81a863e19a3cf410": "Vérifiez que cet appareil est connecté au même compte Melon Connect que l’hôte.",
+  "04f04bf63bab8bd4": [
+    "Sur ",
     ["host"],
-    " n’accorde pas l’accès requis. Réessayez, ou déconnectez-vous de T3 Connect puis reconnectez-vous."
+    ", ouvrez Paramètres > Partage et accès et activez Melon Connect."
   ],
+  "11edf57c50621756": "Patientez une minute. MelonBrew réessaie tout seul.",
+  "b71edd2c60135f6b": "Patientez quelques minutes. MelonBrew réessaie tout seul.",
   "be9c037310085460": [
     "La connexion de cet appareil à ",
     ["host"],
@@ -13774,16 +13927,17 @@
     ["host"],
     " qui accorde les permissions nécessaires."
   ],
-  "a424fe10a4cfed9d": [
-    "T3 Code sur ",
+  "4b716b50f4d877c2": [
+    "MelonBrew sur ",
     ["host"],
-    " n’a pas accepté la connexion de cet appareil. Réessayez, ou déconnectez-vous de T3 Connect puis reconnectez-vous."
+    " n’a pas accepté la connexion de cet appareil. Réessayez, ou déconnectez-vous de Melon Connect puis reconnectez-vous."
   ],
   "57b997ea239b01eb": "L’environnement n’a reçu aucun identifiant pour cette requête.",
   "4e35f20768655e8d": "La session de l’environnement a expiré.",
   "3db2fe8775c0c11c": "La session de l’environnement a été révoquée.",
   "dfed99393c514126": "Cette session d’environnement a expiré. Actualisez la page ou appairez cet appareil à nouveau.",
   "e86e515f1ecc08b7": "Cette session d’environnement a été révoquée. Appairez cet appareil à nouveau pour rétablir l’accès.",
+  "fbdeef1021e98375": "Cette session d’environnement n’est plus valide (invalid_credential). Actualisez la page ou quittez et rouvrez MelonBrew.",
   "efe351f7ec99eea8": "Impossible de lire cette réponse.",
   "15dd6ee655517763": "Impossible de reprendre la lecture.",
   "a64fc1719e73c34e": "Lire à partir d'ici",
@@ -13853,7 +14007,7 @@
   "06159fe223ae0433": "Ignorer les blocs de code",
   "95be9183d2878d55": "Arrêter l’aperçu",
   "92d17671e6a4dff8": "Lire l’aperçu",
-  "184c28e16922152d": "Voici T3 Code. La réponse de votre agent est prête à être lue à voix haute.",
+  "ef4e8aaaddf211c9": "This is MelonBrew. Your servant’s response is ready to read aloud.",
   "8ed56457c94b3078": "S’exécute sur l’environnement sélectionné : les réponses sont lues sans le quitter.",
   "635dac88b4f0e978": ["Annuler le téléchargement de ", ["name"]],
   "f3df412f1662e110": [["percent"], " % téléchargé"],
@@ -14091,27 +14245,23 @@
   "3191668c53a48a74": "Arrêter l’enregistrement vidéo",
   "b3e9819921187846": "Impossible d’ouvrir l’appareil photo.",
   "ee904ce2d9eb12e8": "Impossible de charger cette image.",
-  "3b4425712658dc07": "Autorisez T3 Code à ajouter des photos dans Réglages.",
   "9cbfb8fc9be6b579": ["Suivi des demandes de fusion ", ["references"]],
-  "8aa9ad39cfb09049": "Le relais limite les mises à jour d'activité de l'agent provenant de cet environnement.",
-  "a00650204a67f954": "Seule une adresse trouvée par T3 Connect peut être associée directement.",
   "3706b4712aa54731": "Connectez-vous à cet environnement avant de l’associer directement.",
-  "19ec7f443ee94399": "Mettez à jour T3 Code sur cet environnement pour l’associer directement.",
+  "993db191d60b1745": "Connectez-vous à cet environnement via Melon Connect avant de l’associer directement.",
+  "fa41eee8e452a64c": "Mettez à jour MelonBrew sur cet environnement pour l’associer directement.",
   "2f27f3ecb9bf8c15": ["L’environnement n’a pas pu émettre de code d’association : ", ["cause"]],
   "fdf05ae83a79abfe": "Cet environnement n’est plus enregistré.",
   "515cd49a93147b17": "Cet appareil n’a pas pu signer la demande d’association.",
+  "5174d4ce02a0735b": "Vous vous êtes déconnecté de Melon Connect pendant l’association.",
   "e0714695efb14842": "trouvée automatiquement",
   "ef47854ab3206640": "Association…",
   "38d7dab5d4d934bd": "Associer directement",
-  "4d46008614db6682": "Connectez-vous à cet environnement via T3 Connect avant de l’associer directement.",
-  "392aee0f679754d8": "Vous vous êtes déconnecté de T3 Connect pendant l’association.",
   "7277ba8fdbec9bf4": "associé directement",
   "e5b172ccc7d67441": "Associé directement",
-  "58e50732a57c3e94": "Supprimé lorsque vous vous déconnectez de T3 Connect ou changez de compte.",
+  "8278c20488e74c66": "Supprimé lorsque vous vous déconnectez de Melon Connect ou changez de compte.",
   "5a6ecd53c23f1ef1": [["address"], " · associé directement"],
   "d26940b4c84bc412": "Impossible d’associer directement",
   "cf60d69dc03bf548": "Cette route a été modifiée ou supprimée pendant l’association.",
-  "20102b1884591f73": "Pas encore d’agent",
   "c3a48b9bbe9004ae": "Afficher la consommation",
   "9fb5b0ab2b41bf4d": "Remplir les barres de limites de 0 % à 100 % utilisés au lieu de vider le quota restant.",
   "e888395725d21116": [
@@ -14216,6 +14366,7 @@
       }
     ]
   ],
+  "ceff0d986fcd1e70": "Pas encore d’servant",
   "bbf04c5214fca9bb": "Envoi",
   "cb6e80b32c4159b4": "File d’attente",
   "a49146194dd37d55": "Attend la fin du tour en cours, puis démarre un nouveau tour.",
@@ -14233,8 +14384,8 @@
   "36f90da0385c22bf": ["Connexion à ", ["target"], "…"],
   "a225a064cdcfc41a": [["target"], " n’a pas encore approuvé cet appareil."],
   "9a0dec0467a9d35e": ["Impossible de se connecter à ", ["target"], "."],
-  "308d0f4d21435be5": [["target"], " n’est pas en ligne dans T3 Code."],
-  "8b02d3cdb4d6ac64": "Lancez T3 Code dessus, puis reconnectez-vous pour associer sans code d’appairage.",
+  "084f3251cde3e7b6": [["target"], " n’est pas en ligne dans MelonBrew."],
+  "5938e020d4b1c0e3": "Lancez MelonBrew dessus, puis reconnectez-vous pour associer sans code d’appairage.",
   "652e3e4292197762": "Seulement quand un fil a besoin de vous",
   "c484a6192b725afd": "Approbations, questions et échecs. Les tours terminés restent silencieux.",
   "733b1f24386eec96": "Impossible de mettre à jour les notifications",
@@ -14244,8 +14395,7 @@
     ". Il sera appliqué à la prochaine ouverture de l’app."
   ],
   "c582e63ceef6b938": "Script de contrôle (facultatif)",
-  "88ce790ab2ad728f": "S'exécute avant chaque exécution planifiée. L'agent ne démarre que si le script se termine avec 0.",
-  "b751a2090c6d9411": "S'exécute avant chaque exécution planifiée. L'agent ne démarre que si le script se termine avec 0.",
+  "867bd648187309cd": "S'exécute avant chaque exécution planifiée. L'servant ne démarre que si le script se termine avec 0.",
   "41c31c6ea26aba37": "Organiser",
   "cdba86ce40c29852": "Transférer",
   "1957ad8996a70911": [
@@ -14292,79 +14442,9 @@
   "025dcc42eb22e58a": "Ouvrir les fils à votre dernier message",
   "3b2d9ef9d4799c03": "Ouverture des fils",
   "a4b4399b75cd2179": "Affiche votre dernier message en haut avec la réponse en dessous, au lieu d’aller directement à la fin.",
-  "d181b3bad4079daa": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " rapport de retour T3 rédigé"],
-        "other": [["count"], " rapports de retour T3 rédigés"]
-      }
-    ]
-  ],
-  "e7c9da1231bedb7a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tentative de rédaction de ", ["count"], " rapport de retour T3"],
-        "other": ["Tentative de rédaction de ", ["count"], " rapports de retour T3"]
-      }
-    ]
-  ],
-  "99d5c1ebf7b55fa5": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Retour T3 rédigé",
-        "declined": "Refus de rédiger un retour T3",
-        "failed": "Impossible de rédiger un retour T3",
-        "inProgress": "Rédaction d’un retour T3",
-        "other": "Rédaction d’un retour T3",
-        "stopped": "Arrêt de la rédaction d’un retour T3"
-      }
-    ]
-  ],
-  "7691b8f075264bbf": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Outils T3 recherchés ", ["count"], " fois"],
-        "other": ["Outils T3 recherchés ", ["count"], " fois"]
-      }
-    ]
-  ],
-  "8da6d26f2524bdc3": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tentative de recherche d’outils T3 ", ["count"], " fois"],
-        "other": ["Tentative de recherche d’outils T3 ", ["count"], " fois"]
-      }
-    ]
-  ],
-  "0bbbf11cb77ddc50": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Outils T3 recherchés",
-        "declined": "Refus de rechercher des outils T3",
-        "failed": "Impossible de rechercher des outils T3",
-        "inProgress": "Recherche d’outils T3",
-        "other": "Recherche d’outils T3",
-        "stopped": "Arrêt de la recherche d’outils T3"
-      }
-    ]
-  ],
-  "5743338afcf5b9ca": "Demandez à un agent dans T3 Code de créer un widget",
   "16c8e9fab922a117": "Ce widget a été supprimé",
   "78ec8705c8d14b46": "Mis à jour {time}",
   "90edb9eecfedfd91": "Widgets de l’écran d’accueil",
-  "ae51556a21bc11d2": "Demandez un widget à un agent, par exemple « un widget avec mes PR ouvertes ». Ajoutez ensuite le widget T3 Code à votre écran d’accueil et sélectionnez-le.",
   "c543325e531ea56f": "La connexion a été interrompue avant le chargement des widgets.",
   "4d7489f5c0d58939": "Le serveur de cet environnement ne prend pas encore en charge les widgets de l’écran d’accueil.",
   "1a6d5148c6afc7b2": "Chargement des widgets…",
@@ -14436,6 +14516,7 @@
   "25bccb6a4e3571f5": "Ce fil n'a pas été chargé. Vérifiez que son environnement est connecté.",
   "159da61a487ae4d0": ["Envoyé à ", ["title"], "."],
   "200b4b8a0e780bff": "Ce projet n'a pas été chargé. Vérifiez que son environnement est connecté.",
+  "117ac6bbba741e43": "MelonBrew couldn't read the project's branches. Try again.",
   "bde35a67a94a3e42": [
     "Discussion enregistrée dans ",
     ["project"],
@@ -14443,26 +14524,24 @@
   ],
   "6310de4b0aa9e385": ["Discussion démarrée dans ", ["project"], "."],
   "af14d98ea14638ce": [["title"], ": démarré."],
-  "96443cf98fb8d972": "T3 Code n'a pas pu le faire.",
-  "d1ff4e050cceab22": "Cela a pris trop de temps, donc T3 Code ne l’a pas fait. Réessayez.",
-  "62fbb03140bb2a52": "T3 Code n’a pas pu lire les branches du projet. Réessayez.",
+  "d1af49688b04ba1a": "MelonBrew couldn't do that.",
   "f4b11cba3f95acdb": "Widget de l’écran d’accueil",
   "3de27c47288a73e8": "Chargement du widget…",
   "79660b93d914e497": "Ce widget a été supprimé.",
   "c9dfe145a351c5d0": "Widget de l’écran d’accueil",
   "2c8c9a369371dbc7": "Les widgets de l’écran d’accueil ne sont pas pris en charge dans cette app.",
   "6759f4c70136add9": "Ajouter à l’écran d’accueil",
-  "24efeff49e81ac53": [
-    "Maintenez le doigt sur un espace vide de l’écran d’accueil, touchez Modifier, puis Ajouter un widget. Recherchez T3 Code et ajoutez Custom Widget. Maintenez ensuite le doigt dessus, touchez Modifier le widget et choisissez « ",
+  "d07496cc07bec88c": [
+    "Touch and hold an empty spot on your Home Screen, tap Widgets, and add Custom Widget from MelonBrew. Then choose “",
     ["title"],
-    " »."
+    "”."
+  ],
+  "c0af7c72546bebcf": [
+    "Touch and hold an empty spot on your Home Screen, tap Edit, then Add Widget. Search for MelonBrew and add Custom Widget. Then touch and hold it, tap Edit Widget, and choose “",
+    ["title"],
+    "”."
   ],
   "4db0f99622091c2c": "Impossible de charger ce widget. Vérifiez que son environnement est connecté.",
-  "443675ffe9650859": [
-    "Maintenez le doigt sur un espace vide de l’écran d’accueil, touchez Widgets et ajoutez Custom Widget de T3 Code. Choisissez ensuite « ",
-    ["title"],
-    " »."
-  ],
   "1d39176684bf17b3": "Impossible d'insérer les instructions de la compétence. Choisissez un fichier de compétence local complet et lisible.",
   "184a922d82984a2b": "Ces instructions de la compétence rendraient le message trop long pour être envoyé. Raccourcissez le brouillon ou choisissez une compétence plus courte.",
   "0a0aefcbfebac904": [["hop"], " · Échec"],

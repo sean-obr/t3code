@@ -101,12 +101,12 @@ export function UsageAccessCard({ prompts }: { readonly prompts: readonly UsageA
     <View>
       <EmptyState
         variant="plain"
-        title={gt`Show agent usage?`}
-        detail={gt`T3 Code reads these from each agent, system-wide. Pick which agents to allow.`}
+        title={gt`Show servant usage?`}
+        detail={gt`MelonBrew reads these from each servant, system-wide. Pick which servants to allow.`}
       />
       <View className="gap-5">
         <SettingsSection
-          footer={gt`You can change this for each agent in web or desktop Settings → Providers.`}
+          footer={gt`You can change this for each servant in web or desktop Settings → Providers.`}
         >
           {prompts.map((prompt) => {
             const key = promptKey(prompt);

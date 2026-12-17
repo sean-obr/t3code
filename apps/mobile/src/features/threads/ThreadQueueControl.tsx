@@ -113,10 +113,10 @@ function QueuedRunSender(props: {
       : attribution === "agent"
         ? {
             icon: "bubble.left.and.bubble.right" as const,
-            label: senderShell?.title.trim() || linkedSender?.title.trim() || gt`Agent`,
+            label: senderShell?.title.trim() || linkedSender?.title.trim() || gt`Servant`,
           }
         : attribution === "t3code"
-          ? { icon: null, label: gt`Sent by T3 Code` }
+          ? { icon: null, label: gt`Sent by MelonBrew` }
           : null;
   if (sender === null) return null;
   return (
@@ -301,7 +301,7 @@ export function ThreadQueueSheet({ route }: StaticScreenProps<QueueTarget>) {
                 threadTitle: threadShell?.title ?? "",
                 projectTitle:
                   appAtomRegistry.get(environmentServerConfigsAtom).get(target.environmentId)
-                    ?.environment.label ?? "T3 Code",
+                    ?.environment.label ?? "MelonBrew",
               });
             }}
           />

@@ -1062,7 +1062,7 @@ export function WorkflowInbox({
           title={gt`No workflow runs yet`}
           description={
             <T>
-              A workflow ties agents, code, schedules and questions to you into one run that
+              A workflow ties servants, code, schedules and questions to you into one run that
               survives restarts. Write one under{" "}
               <button
                 type="button"
@@ -1071,7 +1071,7 @@ export function WorkflowInbox({
               >
                 Definitions
               </button>
-              , or ask an agent to.{" "}
+              , or ask an servant to.{" "}
               <a
                 href={WORKFLOWS_GUIDE_URL}
                 target="_blank"

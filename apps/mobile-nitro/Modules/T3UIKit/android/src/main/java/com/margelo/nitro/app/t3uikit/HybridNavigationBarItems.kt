@@ -301,32 +301,24 @@ private constructor(
       tag = CUSTOM_TITLE_TAG
       orientation = LinearLayout.HORIZONTAL
       gravity = Gravity.CENTER_VERTICAL
-      contentDescription = "T3 Code"
+      contentDescription = "MelonBrew"
     }
-    val wordmarkId = context.resources.getIdentifier("ic_t3_wordmark", "drawable", context.packageName)
-    if (wordmarkId != 0) {
-      val mark = ImageView(context).apply {
-        setImageResource(wordmarkId)
-        setColorFilter(palette.headerFg)
-        scaleType = ImageView.ScaleType.FIT_CENTER
-      }
-      row.addView(mark, LinearLayout.LayoutParams(dp(context, 25f), dp(context, 15f)))
-    }
-    val codeLabel = TextView(context).apply {
-      text = "Code"
-      setTextColor(palette.headerMuted)
-      setTextSize(TypedValue.COMPLEX_UNIT_SP, 21f)
-      typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
-      letterSpacing = -0.024f
+    val melonLabel = TextView(context).apply {
+      text = "Melon"
+      setTextColor(android.graphics.Color.rgb(232, 136, 109))
+      setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
+      typeface = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
       maxLines = 1
     }
-    row.addView(
-      codeLabel,
-      LinearLayout.LayoutParams(
-        ViewGroup.LayoutParams.WRAP_CONTENT,
-        ViewGroup.LayoutParams.WRAP_CONTENT,
-      ).apply { marginStart = dp(context, 5.25f) },
-    )
+    row.addView(melonLabel)
+    val brewLabel = TextView(context).apply {
+      text = "Brew"
+      setTextColor(android.graphics.Color.rgb(190, 159, 105))
+      setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
+      typeface = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
+      maxLines = 1
+    }
+    row.addView(brewLabel)
     val badge = TextView(context).apply {
       text = "BETA"
       setTextColor(palette.headerMuted)

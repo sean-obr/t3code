@@ -431,7 +431,7 @@ function NameForm({
         <T context="verb, join a shared thread">Join</T>
       </Button>
       <p className="text-xs text-muted-foreground">
-        <T>The owner sees your name and approves each message before the agent gets it.</T>
+        <T>The owner sees your name and approves each message before the servant gets it.</T>
       </p>
     </form>
   );

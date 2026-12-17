@@ -163,7 +163,7 @@ export function ThreadWorkflowGroup(props: {
               paddingBottom: 12,
             }}
           >
-            {m(msg("No agents yet"))}
+            {m(msg("No servants yet"))}
           </Text>
         </View>
       ) : (

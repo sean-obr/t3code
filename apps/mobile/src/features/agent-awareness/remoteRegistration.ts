@@ -547,8 +547,8 @@ async function armAgentAwarenessLiveActivityForLocalWorkNow(input: {
     const activity = startAgentLiveActivity(
       {
         text: agentActivityText(1, m),
-        title: "T3 Code",
-        subtitle: m(msg("Agent work in progress")),
+        title: "MelonBrew",
+        subtitle: m(msg("Servant work in progress")),
         activeCount: 1,
         updatedAt: nowIso,
         activities: [

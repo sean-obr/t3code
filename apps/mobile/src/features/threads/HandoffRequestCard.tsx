@@ -225,7 +225,7 @@ function PendingHandoffRequest(props: {
         </Text>
       ) : !canMove ? (
         <Text className="font-sans text-xs text-foreground-muted">
-          <T>Only someone who can run agents on this machine can move it or decline.</T>
+          <T>Only someone who can run servants on this machine can move it or decline.</T>
         </Text>
       ) : null}
       {options.length > 0 || linkable.length > 0 ? (
@@ -266,9 +266,9 @@ function PendingHandoffRequest(props: {
       {toLink !== undefined ? (
         <>
           <Text className="font-sans text-xs text-foreground-muted">
-            {gt`This machine is not linked to ${{ machine: toLink.label }} yet. Moving the thread links them first, with a code this device creates there. Choose what agents here may do there.`}
+            {gt`This machine is not linked to ${{ machine: toLink.label }} yet. Moving the thread links them first, with a code this device creates there. Choose what servants here may do there.`}
           </Text>
-          <SettingsSection title={gt`What agents here may do there`}>
+          <SettingsSection title={gt`What servants here may do there`}>
             {/* A thread cannot be moved over a read-only link. */}
             {LINK_ACCESS_CHOICES.filter((choice) => choice.access !== "read-only").map(
               (choice, index) => (

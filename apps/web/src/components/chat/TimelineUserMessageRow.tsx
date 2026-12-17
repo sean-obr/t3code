@@ -683,7 +683,7 @@ function UserTimelineRow({
   const senderShellTitle = useQuietThreadShellSelector(folded ? senderRef : null, selectShellTitle);
   const senderTitle = senderShellTitle || row.message.linkedSender?.title.trim();
   const senderLabel =
-    senderTitle || gt({ context: "sender of a message from another agent" })`Agent`;
+    senderTitle || gt({ context: "sender of a message from another agent" })`Servant`;
   // Only an environment this client is connected to can open the sender's thread there.
   const linkedSenderEnvironment = useEnvironment(row.message.linkedSender?.environmentId ?? null);
   const canOpenSender =
@@ -1134,7 +1134,7 @@ function UserTimelineRow({
           className="me-1 text-2xs text-muted-foreground/70"
           data-user-message-attribution="t3code"
         >
-          <T>Sent by T3 Code</T>
+          <T>Sent by melonbrew</T>
         </p>
       ) : null}
       {/* The row's heading already names the guest for screen readers. */}
@@ -1404,7 +1404,7 @@ function UserMessageIntentMarker({
       }
       label={
         unread
-          ? gt`Waiting for the agent to read this. It reads steers between steps, after a running command finishes.`
+          ? gt`Waiting for the servant to read this. It reads steers between steps, after a running command finishes.`
           : intent === "promoted_queued_to_steer"
             ? gt`Originally queued, then promoted to steer the active turn`
             : gt`Steered the active turn`

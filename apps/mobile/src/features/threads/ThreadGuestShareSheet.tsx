@@ -187,7 +187,7 @@ export function ThreadGuestShareSheet({ route }: StaticScreenProps<GuestShareTar
             </View>
             <Text className="min-w-0 flex-1 text-sm leading-normal text-foreground-secondary">
               <T>
-                The guest sees the thread as you do, including command output and the agent's
+                The guest sees the thread as you do, including command output and the servant's
                 reasoning. Each message they send waits for you.
               </T>
             </Text>

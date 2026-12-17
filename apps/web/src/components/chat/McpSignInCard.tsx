@@ -74,7 +74,7 @@ export function McpSignInCard({
             <span className="truncate">
               {signedIn
                 ? gt`Signed in to ${{ server }}`
-                : gt`${{ server }} needs a sign-in in T3 Code`}
+                : gt`${{ server }} needs a sign-in in melonbrew`}
             </span>
             {signedIn ? (
               <CheckIcon aria-hidden className="size-3.5 shrink-0 text-success-foreground" />
@@ -109,7 +109,7 @@ export function McpSignInCard({
         </Button>
       </div>
       <p className="text-sm text-muted-foreground">
-        <T>The agent needs this sign-in to use the server. You'll finish it in your browser.</T>
+        <T>The servant needs this sign-in to use the server. You'll finish it in your browser.</T>
       </p>
       {dialog}
     </div>

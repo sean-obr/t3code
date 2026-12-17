@@ -333,7 +333,13 @@ export function createPhoneViewer(options: {
     event.preventDefault();
     options.onUnavailable();
   };
+  const contextRestored = () => {
+    if (disposed) return;
+    texture.needsUpdate = true;
+    scheduler.invalidate();
+  };
   options.canvas.addEventListener("webglcontextlost", contextLost);
+  options.canvas.addEventListener("webglcontextrestored", contextRestored);
   applyPose();
   modelSlot.set(options.model ?? null);
   setAccessory(options.accessory ?? null);
@@ -427,6 +433,7 @@ export function createPhoneViewer(options: {
       accessorySlot.dispose();
       modelSlot.dispose();
       options.canvas.removeEventListener("webglcontextlost", contextLost);
+      options.canvas.removeEventListener("webglcontextrestored", contextRestored);
       scene.remove(phone.root);
       if (!hadImported) phone.dispose();
       texture.dispose();

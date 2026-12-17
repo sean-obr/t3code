@@ -629,7 +629,7 @@ function QueuedMessage(props: {
             icon: MessagesSquareIcon,
             label:
               senderTitle ||
-              gt({ context: "fallback name of the agent that sent a message" })`Agent`,
+              gt({ context: "fallback name of the agent that sent a message" })`Servant`,
             fitLabel: !senderTitle,
             summary: summaryText.split(/\r?\n/).find((line) => line.trim()) ?? "",
           }
@@ -640,7 +640,7 @@ function QueuedMessage(props: {
     <>
       {attribution === "t3code" ? (
         <p className="me-1 text-2xs text-muted-foreground/70">
-          <T>Sent by T3 Code</T>
+          <T>Sent by melonbrew</T>
         </p>
       ) : null}
       {presentation?.guestName === undefined ? null : (

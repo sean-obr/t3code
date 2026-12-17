@@ -1273,7 +1273,7 @@ export const Composer = memo(function Composer(props: {
   const placeholder = redirectsApproval
     ? props.run?.approvals[0]?.supportsFeedback
       ? m(msg("Send feedback to decline this request"))
-      : m(msg("Send a message to decline and redirect the agent"))
+      : m(msg("Send a message to decline and redirect the servant"))
     : (props.placeholder ?? m(msg("Ask anything")));
   const message = error ?? attachmentBlock;
   const compatibility = local.provider?.compatibilityAdvisory;

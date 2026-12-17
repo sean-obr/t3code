@@ -147,7 +147,7 @@ function useCopyMcpUrl() {
       toastManager.add({
         type: "success",
         title: gt`MCP URL copied`,
-        description: gt`Add it to an agent, e.g. claude mcp add --transport http t3 ${{ url }}`,
+        description: gt`Add it to an servant, e.g. claude mcp add --transport http t3 ${{ url }}`,
       });
     },
     onError: (error) => {
@@ -409,7 +409,7 @@ export function SavedBackendListRow({
         <OutdatedServerUpdateAction
           environmentId={environmentId}
           serverLabel={gt({
-            context: "names a T3 server inside sentences such as {serverLabel} updated",
+            context: "names a Melon server inside sentences such as {serverLabel} updated",
           })`${{ label: environment.label }} server`}
           fromVersion={lastDescriptor?.serverVersion}
           targetVersion={APP_VERSION}
@@ -421,7 +421,7 @@ export function SavedBackendListRow({
         <ServerUpdateAction
           environmentId={environmentId}
           serverLabel={gt({
-            context: "names a T3 server inside sentences such as {serverLabel} updated",
+            context: "names a Melon server inside sentences such as {serverLabel} updated",
           })`${{ label: environment.label }} server`}
           selfUpdate={resolveServerSelfUpdateCapability(environment.serverConfig)}
           installation={environment.serverConfig?.environment.capabilities.serverInstallation}
@@ -563,14 +563,14 @@ export function LocalEnvironmentMcpUrlRow({ entry }: { readonly entry: Connectio
       {...setting("mcp-url")}
       description={
         tunnelReachability?.status === "reachable"
-          ? gt`Tunnel connected. Give this URL to a hosted agent, such as ChatGPT: ${{ url: mcpUrl }}`
+          ? gt`Tunnel connected. Give this URL to a hosted servant, such as ChatGPT: ${{ url: mcpUrl }}`
           : tunnelReachability?.status === "unreachable"
-            ? gt`T3 Connect is unreachable right now, so a hosted agent can use this URL after the tunnel recovers: ${{ url: mcpUrl }}`
+            ? gt`Melon Connect is unreachable right now, so a hosted servant can use this URL after the tunnel recovers: ${{ url: mcpUrl }}`
             : tunnelAvailable
-              ? gt`Give this URL to a hosted agent, such as ChatGPT: ${{ url: mcpUrl }}`
+              ? gt`Give this URL to a hosted servant, such as ChatGPT: ${{ url: mcpUrl }}`
               : loopback
-                ? gt`Give this URL to an agent running on this machine: ${{ url: mcpUrl }}`
-                : gt`Give this URL to an agent that can reach this environment: ${{ url: mcpUrl }}`
+                ? gt`Give this URL to an servant running on this machine: ${{ url: mcpUrl }}`
+                : gt`Give this URL to an servant that can reach this environment: ${{ url: mcpUrl }}`
       }
       control={
         <Button size="sm" variant="outline" onClick={() => copyMcpUrl(mcpUrl, { url: mcpUrl })}>
@@ -597,7 +597,7 @@ function CloudLinkSwitch({
   const gt = useGT();
   const control = (
     <Switch
-      aria-label={ariaLabel ?? gt`Enable T3 Connect`}
+      aria-label={ariaLabel ?? gt`Enable Melon Connect`}
       checked={checked}
       disabled={disabled}
       {...(onCheckedChange ? { onCheckedChange } : {})}
@@ -712,7 +712,7 @@ function ConfiguredCloudLinkRow({
 
   const disabledReason = canManageRelay
     ? null
-    : gt`Your session does not have permission to manage T3 Connect access.`;
+    : gt`Your session does not have permission to manage Melon Connect access.`;
   const isBusy = isUpdating || isUpdatingPreference;
   const switchDisabled =
     !canManageRelay ||
@@ -720,7 +720,7 @@ function ConfiguredCloudLinkRow({
     cloudLinkState.data === null ||
     cloudLinkState.isPending ||
     isBusy;
-  const configureReason = gt`This connection needs the relay configuration permission to configure T3 Connect.`;
+  const configureReason = gt`This connection needs the relay configuration permission to configure Melon Connect.`;
   const tunnelNeedsConfigure = needsRelayConfiguration({
     managedTunnel: !managedTunnelActive,
     publish: publishAgentActivity,
@@ -780,15 +780,15 @@ function ConfiguredCloudLinkRow({
       toastManager.add({
         type: "success",
         title: enabled
-          ? gt`T3 Connect linked`
+          ? gt`Melon Connect linked`
           : publishAgentActivity
-            ? gt`T3 Connect tunnel disabled`
-            : gt`T3 Connect unlinked`,
+            ? gt`Melon Connect tunnel disabled`
+            : gt`Melon Connect unlinked`,
         description: enabled
-          ? gt`This environment is available through T3 Connect.`
+          ? gt`This environment is available through Melon Connect.`
           : publishAgentActivity
-            ? gt`The managed tunnel was removed. Agent activity publishing stays on.`
-            : gt`This environment is no longer available through T3 Connect.`,
+            ? gt`The managed tunnel was removed. Servant activity publishing stays on.`
+            : gt`This environment is no longer available through Melon Connect.`,
       });
     }
     setIsUpdating(false);
@@ -801,10 +801,10 @@ function ConfiguredCloudLinkRow({
     if (ok) {
       toastManager.add({
         type: "success",
-        title: enabled ? gt`Agent activity enabled` : gt`Agent activity disabled`,
+        title: enabled ? gt`Servant activity enabled` : gt`Servant activity disabled`,
         description: enabled
-          ? gt`This environment publishes agent activity to your mobile clients.`
-          : gt`This environment will stop publishing agent activity.`,
+          ? gt`This environment publishes servant activity to your mobile clients.`
+          : gt`This environment will stop publishing servant activity.`,
       });
     }
     setIsUpdatingPreference(false);
@@ -822,7 +822,7 @@ function ConfiguredCloudLinkRow({
         type: "success",
         title: enabled ? gt`Webhooks held while offline` : gt`Webhooks no longer held`,
         description: enabled
-          ? gt`T3 Connect keeps webhook requests for up to 24 hours while this environment is offline.`
+          ? gt`Melon Connect keeps webhook requests for up to 24 hours while this environment is offline.`
           : gt`Requests to an offline environment now fail. Anything already held is still delivered.`,
       });
     }
@@ -838,18 +838,18 @@ function ConfiguredCloudLinkRow({
             connectDenial !== undefined && !managedTunnelActive
               ? connectDenial
               : signedOut
-                ? gt`Sign in to make this environment available to your other devices through T3 Connect.`
+                ? gt`Sign in to make this environment available to your other devices through Melon Connect.`
                 : linkRevoked
-                  ? gt`This environment was removed from T3 Connect. Turn it on to link it again.`
+                  ? gt`This environment was removed from Melon Connect. Turn it on to link it again.`
                   : managedTunnelActive
                     ? reachability?.status === "unreachable"
-                      ? gt`T3 Connect is on, but other devices cannot reach this environment.`
+                      ? gt`Melon Connect is on, but other devices cannot reach this environment.`
                       : reachability?.status === "reachable"
-                        ? gt`This environment is available to your other devices through T3 Connect.`
-                        : gt`T3 Connect is on. Reachability has not been checked yet.`
+                        ? gt`This environment is available to your other devices through Melon Connect.`
+                        : gt`Melon Connect is on. Reachability has not been checked yet.`
                     : managedTunnelOutOfSync
-                      ? gt`T3 Connect is out of sync. This environment is linked only to publish agent activity, so other devices cannot connect. Turn T3 Connect on to repair it.`
-                      : gt`Make this environment available to your other devices through T3 Connect.`
+                      ? gt`Melon Connect is out of sync. This environment is linked only to publish servant activity, so other devices cannot connect. Turn Melon Connect on to repair it.`
+                      : gt`Make this environment available to your other devices through Melon Connect.`
           }
           status={operationError ?? cloudLinkState.error ?? reachabilityStatus}
           managed={managedTunnelActive ? undefined : connectDenial}
@@ -873,12 +873,12 @@ function ConfiguredCloudLinkRow({
       ) : linkRevoked ? (
         <SettingsRow
           title={setting("t3-connect").title}
-          description={gt`This environment was removed from T3 Connect. Run \`t3 connect link\` on the host to link it again.`}
+          description={gt`This environment was removed from Melon Connect. Run \`t3 connect link\` on the host to link it again.`}
         />
       ) : (
         <SettingsRow
           title={setting("t3-connect").title}
-          description={gt`Run \`t3 connect link\` on the host, then restart T3 Code there.`}
+          description={gt`Run \`t3 connect link\` on the host, then restart melonbrew there.`}
         />
       )}
       {signedOut && showSwitch ? null : (
@@ -887,7 +887,7 @@ function ConfiguredCloudLinkRow({
           description={
             signedOut
               ? gt`Sign in to send activity to mobile notifications and Live Activities.`
-              : gt`Send activity to mobile notifications and Live Activities without T3 Connect.`
+              : gt`Send activity to mobile notifications and Live Activities without Melon Connect.`
           }
           managed={connectDenial}
           control={
@@ -895,7 +895,7 @@ function ConfiguredCloudLinkRow({
               signInButton
             ) : (
               <CloudLinkSwitch
-                ariaLabel={gt`Publish agent activity to mobile clients`}
+                ariaLabel={gt`Publish servant activity to mobile clients`}
                 checked={publishAgentActivity}
                 disabled={switchDisabled || publishNeedsConfigure}
                 disabledReason={disabledReason ?? (publishNeedsConfigure ? configureReason : null)}
@@ -908,7 +908,7 @@ function ConfiguredCloudLinkRow({
       {managedTunnelActive && !signedOut ? (
         <SettingsRow
           title={setting("hold-webhooks-while-offline").title}
-          description={gt`Keep webhook requests for up to 24 hours while this environment is offline, then deliver them. Off: T3 Connect only forwards requests and stores nothing.`}
+          description={gt`Keep webhook requests for up to 24 hours while this environment is offline, then deliver them. Off: Melon Connect only forwards requests and stores nothing.`}
           managed={connectDenial}
           control={
             <CloudLinkSwitch
@@ -924,11 +924,11 @@ function ConfiguredCloudLinkRow({
       {managedTunnelActive && connectDeviceApproval ? (
         <SettingsRow
           title={setting("connect-device-approval").title}
-          description={gt`Devices that sign in to your T3 Connect account wait until someone already connected here approves them.`}
+          description={gt`Devices that sign in to your Melon Connect account wait until someone already connected here approves them.`}
           managed={connectDenial}
           control={
             <CloudLinkSwitch
-              ariaLabel={gt`Require approval for new T3 Connect devices`}
+              ariaLabel={gt`Require approval for new Melon Connect devices`}
               checked={connectDeviceApproval.required}
               disabled={!connectDeviceApproval.canManage}
               disabledReason={
@@ -969,7 +969,7 @@ export function CloudLinkRow({
   if (!canReadRelay) {
     return (
       <SettingsRow
-        title={gt`T3 Connect`}
+        title={gt`Melon Connect`}
         description={gt`To edit these settings, pair this connection with both View relay and Manage relay permissions.`}
       />
     );
@@ -996,7 +996,7 @@ function EmptyRemoteEnvironments({ cloudEnabled = true }: { readonly cloudEnable
         </EmptyTitle>
         <EmptyDescription>
           {cloudEnabled
-            ? gt`Click “Add environment” to pair another environment, or connect one from T3 Connect.`
+            ? gt`Click “Add environment” to pair another environment, or connect one from Melon Connect.`
             : gt`Click “Add environment” to pair another environment.`}
         </EmptyDescription>
       </EmptyHeader>

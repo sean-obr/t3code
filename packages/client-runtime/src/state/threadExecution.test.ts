@@ -188,6 +188,10 @@ describe("thread execution presentation", () => {
       ],
     } as unknown as typeof v2Projection;
     expect(deriveResumableRunId(projection, null)).toBe(resumes ? stopped.id : null);
+    // A handoff to another provider carries the history, so it resumes either way.
+    expect(deriveResumableRunId(projection, null, ProviderInstanceId.make("other-provider"))).toBe(
+      stopped.id,
+    );
   });
 
   it("keeps a subscription limit visible while later messages stay queued", () => {

@@ -504,7 +504,7 @@ function LinkRequestSheet(props: {
       {useExisting ? (
         <Text fontSize={14} lineHeight={20} color={theme.muted}>
           {m(
-            msg`This environment is already linked to ${{ targetName }}. The agent can use that link as it is; change its access in Settings → Environments.`,
+            msg`This environment is already linked to ${{ targetName }}. The servant can use that link as it is; change its access in Settings → Environments.`,
           )}
         </Text>
       ) : target.kind === "none" ? null : (
@@ -546,7 +546,7 @@ function LinkRequestSheet(props: {
               </RequestNote>
             </View>
           )}
-          <GroupedSection title={m(msg("What agents here may do there"))}>
+          <GroupedSection title={m(msg("What servants here may do there"))}>
             {LINK_ACCESS_CHOICES.map((option) => (
               <ChoiceRow
                 key={option.access}
@@ -713,7 +713,7 @@ function MachineRow(props: {
     : machine.connected
       ? undefined
       : machine.connectOnly
-        ? "T3 Connect"
+        ? "Melon Connect"
         : m(msg("Not connected"));
   return (
     <ChoiceRow

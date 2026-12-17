@@ -86,10 +86,10 @@ export function ThreadSubagentGroup(props: {
             accessibilityRole={target === null ? undefined : "link"}
             accessibilityHint={
               target === null
-                ? gt`Provider-managed agent`
+                ? gt`Provider-managed servant`
                 : target.linked === undefined
-                  ? gt`Opens this agent's thread`
-                  : gt`Opens a read-only view of this agent's thread on ${{ label: target.linked.label }}`
+                  ? gt`Opens this servant's thread`
+                  : gt`Opens a read-only view of this servant's thread on ${{ label: target.linked.label }}`
             }
             disabled={target === null}
             onPress={() => {

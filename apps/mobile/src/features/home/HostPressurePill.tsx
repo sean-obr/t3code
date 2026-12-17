@@ -224,15 +224,15 @@ function kindTitle(gt: GT, kind: HostPressureKind, name: string | null): string 
 function kindExplanation(gt: GT, kind: HostPressureKind, pressure: HostPressure | null): string {
   switch (kind) {
     case "memory":
-      return gt`Agents keep waiting while the system frees up memory, so they may stop responding. Stopping the largest agent helps the rest.`;
+      return gt`Servants keep waiting while the system frees up memory, so they may stop responding. Stopping the largest servant helps the rest.`;
     case "disk":
       return pressure === null || pressure.diskFreeBytes === null
-        ? gt`Agents fail once the disk is full. Remove worktrees you no longer need.`
-        : gt`${{ free: formatBytes(pressure.diskFreeBytes) }} left where T3 Code keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need.`;
+        ? gt`Servants fail once the disk is full. Remove worktrees you no longer need.`
+        : gt`${{ free: formatBytes(pressure.diskFreeBytes) }} left where MelonBrew keeps its data and worktrees. Servants fail once it is full. Remove worktrees you no longer need.`;
     case "cpu":
-      return gt`Work waits for a free CPU most of the time, so agents and builds run slowly.`;
+      return gt`Work waits for a free CPU most of the time, so servants and builds run slowly.`;
     case "io":
-      return gt`Work waits on disk reads and writes most of the time, so agents run slowly.`;
+      return gt`Work waits on disk reads and writes most of the time, so servants run slowly.`;
   }
 }
 
@@ -358,7 +358,7 @@ function HostPressureAgentRow(props: {
     });
     setStopping(false);
     if (result._tag === "Failure" && !isAtomCommandInterrupted(result)) {
-      Dialog.alert(gt`Could not force stop the agent`);
+      Dialog.alert(gt`Could not force stop the servant`);
     }
   };
   return (
@@ -394,7 +394,7 @@ function HostPressureAgentRow(props: {
             const runId =
               latestRun !== null && latestRun.status !== "queued" ? latestRun.runId : null;
             Dialog.confirm({
-              title: gt`Force stop the agent?`,
+              title: gt`Force stop the servant?`,
               message: gt`Force stop kills ${{ name }}'s processes and ends its turn.`,
               confirmText: gt`Force stop`,
               destructive: true,

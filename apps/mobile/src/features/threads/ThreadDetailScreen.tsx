@@ -8,6 +8,9 @@ import {
   settlePromise,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
+import { gitTreeDirtyCount } from "@t3tools/client-runtime/state/gitTree";
+import { hasUnityProjectOrRuntime } from "@t3tools/client-runtime/state/unity";
+import { gitTreeQuery, unityStatusQuery } from "../../state/projects";
 import { AsyncResult, Atom } from "effect/reactivity";
 import * as Dialog from "../../components/ui/Dialog";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
@@ -734,16 +737,16 @@ function ThreadDetailBody(
     });
     setForceStoppingKey((current) => (current === threadKey ? null : current));
     if (result._tag === "Failure") {
-      if (!isAtomCommandInterrupted(result)) Dialog.alert(gt`Could not force stop the agent`);
+      if (!isAtomCommandInterrupted(result)) Dialog.alert(gt`Could not force stop the servant`);
       return;
     }
     const others = result.value.sharedWithThreadIds.length;
     if (result.value.outcome === "releasing") {
-      Dialog.alert(gt`Turn stopped; the agent is still shutting down`);
+      Dialog.alert(gt`Turn stopped; the servant is still shutting down`);
     }
     if (result.value.outcome === "shared") {
       Dialog.alert(
-        gt`Turn stopped; the agent process kept running`,
+        gt`Turn stopped; the servant process kept running`,
         gt`${plural(
           { count: others },
           {
@@ -945,7 +948,67 @@ function ThreadDetailBody(
       },
     };
   })();
-  const statusLines = [userActionLine, lifecycleLine].filter((line) => line !== null);
+  const unityStatusResult = useAtomValue(
+    unityStatusQuery({
+      environmentId: props.environmentId,
+      input: {
+        ...(props.threadCwd ? { projectCwd: props.threadCwd } : {}),
+        ...(props.selectedThread.projectId ? { projectId: props.selectedThread.projectId } : {}),
+      },
+    }),
+  );
+  const unityStatus = AsyncResult.isSuccess(unityStatusResult) ? unityStatusResult.value : null;
+  const unityLine: ThreadStatusLineModel | null = hasUnityProjectOrRuntime(unityStatus)
+    ? {
+        key: "unity",
+        icon: "cube",
+        label:
+          unityStatus!.editors.length > 0
+            ? gt`Unity Editor running`
+            : (unityStatus!.project?.projectName ?? gt`Unity project`),
+        accessibilityLabel: gt`Open Unity status`,
+        onOpen: () => {
+          Keyboard.dismiss();
+          navigation.navigate("ThreadUnity", {
+            environmentId: props.environmentId,
+            threadId: props.selectedThread.id,
+          });
+        },
+      }
+    : null;
+  const gitTreeResult = useAtomValue(
+    gitTreeQuery({
+      environmentId: props.environmentId,
+      input: {
+        ...(props.threadCwd ? { projectCwd: props.threadCwd } : {}),
+        ...(props.selectedThread.projectId ? { projectId: props.selectedThread.projectId } : {}),
+        limit: 20,
+      },
+    }),
+  );
+  const gitTreeStatus = AsyncResult.isSuccess(gitTreeResult) ? gitTreeResult.value : null;
+  const gitTreeLine: ThreadStatusLineModel | null =
+    gitTreeStatus?.isGitRepo === true
+      ? {
+          key: "git-tree",
+          icon: "arrow.triangle.branch",
+          label:
+            gitTreeDirtyCount(gitTreeStatus) > 0
+              ? gt`${{ branch: gitTreeStatus.currentBranch ?? gt`HEAD` }} (${{ count: gitTreeDirtyCount(gitTreeStatus) }})`
+              : (gitTreeStatus.currentBranch ?? gt`Git tree`),
+          accessibilityLabel: gt`Open Git tree`,
+          onOpen: () => {
+            Keyboard.dismiss();
+            navigation.navigate("ThreadGitTree", {
+              environmentId: props.environmentId,
+              threadId: props.selectedThread.id,
+            });
+          },
+        }
+      : null;
+  const statusLines = [userActionLine, lifecycleLine, unityLine, gitTreeLine].filter(
+    (line) => line !== null,
+  );
   const goalPresentation =
     props.selectedThread.goal !== null && contentPresentationKind === "ready"
       ? presentProviderGoal(props.selectedThread.goal, props.activeThreadBusy, messages)
@@ -995,12 +1058,12 @@ function ThreadDetailBody(
             ? {
                 label:
                   forceStoppingKey === selectedThreadKey ? gt`Force stopping...` : gt`Force stop`,
-                accessibilityLabel: gt`Force stop the agent`,
+                accessibilityLabel: gt`Force stop the servant`,
                 disabled: forceStoppingKey === selectedThreadKey,
                 onPress: () =>
                   Dialog.confirm({
-                    title: gt`Force stop the agent?`,
-                    message: gt`It has not answered Stop. Force stop ends the turn and kills the agent's processes, unless other working threads share them.`,
+                    title: gt`Force stop the servant?`,
+                    message: gt`It has not answered Stop. Force stop ends the turn and kills the servant's processes, unless other working threads share them.`,
                     confirmText: gt`Force stop`,
                     destructive: true,
                     onConfirm: () => void forceStop(runStop.runId),
@@ -2229,7 +2292,7 @@ function ThreadDetailBody(
                           props.activePendingApproval
                             ? props.activePendingApproval.supportsFeedback
                               ? gt`Send feedback to decline this request`
-                              : gt`Send a message to decline and redirect the agent`
+                              : gt`Send a message to decline and redirect the servant`
                             : gt`Ask anything`
                         }
                         contentMaxWidth={contentMaxWidth}

@@ -31,7 +31,9 @@ const FOLLOW_UP_OPTIONS: ReadonlyArray<{
   {
     behavior: "steer",
     label: msg({ context: "verb, follow-up behavior" })`Steer`,
-    description: msg("Your message reaches the agent right away, changing what it is working on."),
+    description: msg(
+      "Your message reaches the servant right away, changing what it is working on.",
+    ),
   },
 ];
 
@@ -64,7 +66,7 @@ export function SettingsFollowUpRouteScreen() {
       contentContainerStyle={{ paddingBottom: Math.max(insets.bottom, 18) + 18 }}
     >
       <View className="gap-3">
-        <SettingsSection title={gt`While the agent is running`}>
+        <SettingsSection title={gt`While the servant is running`}>
           {FOLLOW_UP_OPTIONS.map((option, index) => (
             <SettingsChoiceRow
               key={option.behavior}

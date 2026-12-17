@@ -219,7 +219,7 @@ export function useComposerStash(input: {
   const refuseRestoreDuringQuestion = useStableCallback((menuEntry: PromptStashEntry) => {
     if (pendingUserInputs.length === 0 && activePendingProgress === null) return false;
     const restoreAfterQuestion = m(
-      msg("Restore this prompt after the agent's question is answered."),
+      msg("Restore this prompt after the servant's question is answered."),
     );
     if (menuEntry.records?.some((record) => record.kind === "environment")) {
       toastManager.add({

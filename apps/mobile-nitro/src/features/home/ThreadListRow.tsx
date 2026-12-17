@@ -668,7 +668,7 @@ function SearchMatchExcerpt(props: {
       >
         {isUser
           ? m(msg({ context: "label before a search snippet the user wrote" })`You:`)
-          : m(msg({ context: "label before a search snippet the agent wrote" })`Agent:`)}{" "}
+          : m(msg({ context: "label before a search snippet the agent wrote" })`Servant:`)}{" "}
       </Text>
       {parts.map((part) => (
         <Text

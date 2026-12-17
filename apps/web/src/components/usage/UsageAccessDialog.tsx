@@ -193,11 +193,11 @@ function UsageAccessRows({
 }
 
 function UsageAccessTitle() {
-  return <T>Show agent usage?</T>;
+  return <T>Show servant usage?</T>;
 }
 
 function UsageAccessIntro() {
-  return <T>T3 Code reads these from each agent, system-wide. Pick which agents to allow.</T>;
+  return <T>melonbrew reads these from each servant, system-wide. Pick which servants to allow.</T>;
 }
 
 function UsageAccessActions({ choices }: { readonly choices: UsageAccessChoices }) {

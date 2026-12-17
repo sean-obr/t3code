@@ -353,7 +353,7 @@ function LinkRequestDialog(props: {
       <WizardPopup>
         <WizardHeader
           title={pickMachine || unnamed ? gt`Link a machine` : gt`Link ${{ targetName }}`}
-          description={gt`Agents here can then launch, message and wait on threads there. Revoke it in that machine's Sharing & access.`}
+          description={gt`Servants here can then launch, message and wait on threads there. Revoke it in that machine's Sharing & access.`}
         >
           {steps.length > 1 && !useExisting ? (
             <WizardSteps
@@ -492,7 +492,7 @@ function LinkRequestDialog(props: {
             {useExisting ? (
               <p className="text-xs text-muted-foreground">
                 <T>
-                  This environment is already linked to <Var>{targetName}</Var>. The agent can use
+                  This environment is already linked to <Var>{targetName}</Var>. The servant can use
                   that link as it is; change its access in Settings → Environments.
                 </T>
               </p>

@@ -1,5 +1,5 @@
 import { useGT } from "gt-react";
-import { HistoryIcon, SearchIcon, SquarePenIcon, XIcon } from "lucide-react";
+import { Columns3Icon, HistoryIcon, SearchIcon, SquarePenIcon, XIcon } from "lucide-react";
 import {
   type ComponentProps,
   type KeyboardEvent as ReactKeyboardEvent,
@@ -32,6 +32,8 @@ export interface SidebarThreadHeaderProps {
   searchResultCount: number;
   activeSearchResultIndex: number;
   onClearSearch: () => void;
+  kanbanExpanded?: boolean;
+  onToggleKanban?: () => void;
 }
 
 export function SidebarThreadHeader({
@@ -50,6 +52,8 @@ export function SidebarThreadHeader({
   searchResultCount,
   activeSearchResultIndex,
   onClearSearch,
+  kanbanExpanded = false,
+  onToggleKanban,
 }: SidebarThreadHeaderProps) {
   const gt = useGT();
   const history = useSearchQueryHistoryStore();
@@ -129,6 +133,16 @@ export function SidebarThreadHeader({
         ) : null}
       </div>
       <div className="flex shrink-0 items-center">
+        {onToggleKanban ? (
+          <SidebarHeaderIconButton
+            label={kanbanExpanded ? gt`Collapse Kanban view` : gt`Expand Kanban view`}
+            aria-pressed={kanbanExpanded}
+            data-testid="sidebar-kanban-toggle"
+            onClick={onToggleKanban}
+          >
+            <Columns3Icon />
+          </SidebarHeaderIconButton>
+        ) : null}
         {hasProjects ? projectScope : null}
         <SidebarHeaderIconButton
           label={gt`New thread`}

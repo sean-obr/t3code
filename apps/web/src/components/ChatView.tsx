@@ -1094,13 +1094,6 @@ export default function ChatView(props: ChatViewProps) {
     isServerThread &&
     serverProjection?.runs.some((run) => run.status === "queued" && run.queueHeld === true) ===
       true;
-  const resumableRunId =
-    !isServerThread || serverProjection === null
-      ? null
-      : deriveResumableRunId(serverProjection, serverRuntime);
-  const canResume =
-    serverProjection !== null &&
-    canResumeThread(serverProjection, resumableRunId, hasHeldQueuedRuns);
   const parentSubagentThreadId =
     activeThread?.lineage.relationshipToParent === "subagent"
       ? activeThread.lineage.parentThreadId
@@ -3022,6 +3015,13 @@ export default function ChatView(props: ChatViewProps) {
   const pendingHandoffSelection =
     (composerModelSelectionApplies ? composerSelectedModelSelection : null) ??
     composerThreadModelSelection;
+  const resumableRunId =
+    !isServerThread || serverProjection === null
+      ? null
+      : deriveResumableRunId(serverProjection, serverRuntime, pendingHandoffSelection?.instanceId);
+  const canResume =
+    serverProjection !== null &&
+    canResumeThread(serverProjection, resumableRunId, hasHeldQueuedRuns);
   const pendingHandoffSelectionUsable = providerInstanceEntries.some(
     (entry) =>
       entry.instanceId === pendingHandoffSelection?.instanceId &&
@@ -3488,7 +3488,7 @@ export default function ChatView(props: ChatViewProps) {
         : serverConfig === null
           ? gt`Side chats are not ready yet. Try again in a moment.`
           : serverConfig.environment.capabilities.sideChats !== true
-            ? gt`Update this environment's T3 Code server to use side chats.`
+            ? gt`Update this environment's melonbrew server to use side chats.`
             : poppedOut
               ? gt`Return to the main window to start a side chat.`
               : sideChatsOffered && !isServerThread
@@ -4030,6 +4030,22 @@ export default function ChatView(props: ChatViewProps) {
     />
   ) : null;
   const panelToggleControlProps = {
+    unityEnvironmentId: activeProject?.environmentId ?? null,
+    unityProjectId: activeProject?.id ?? null,
+    unityProjectCwd: workspacePath ?? null,
+    onOpenUnityPanel: activeThreadRef
+      ? () => {
+          useRightPanelStore.getState().open(activeThreadRef, "unity");
+        }
+      : undefined,
+    gitEnvironmentId: activeProject?.environmentId ?? null,
+    gitProjectId: activeProject?.id ?? null,
+    gitProjectCwd: workspacePath ?? null,
+    onOpenGitPanel: activeThreadRef
+      ? () => {
+          useRightPanelStore.getState().open(activeThreadRef, "git");
+        }
+      : undefined,
     terminalAvailable: activeProject !== null,
     terminalOpen: terminalUiState.terminalOpen,
     terminalShortcutLabel: shortcutLabelForCommand(keybindings, "terminal.toggle"),

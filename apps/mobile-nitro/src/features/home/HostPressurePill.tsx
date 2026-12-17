@@ -307,17 +307,17 @@ function kindExplanation(
       );
     case "disk":
       return pressure === null || pressure.diskFreeBytes === null
-        ? resolve(msg("Agents fail once the disk is full. Remove worktrees you no longer need."))
+        ? resolve(msg("Servants fail once the disk is full. Remove worktrees you no longer need."))
         : resolve(
-            msg`${{ free: formatBytes(pressure.diskFreeBytes) }} left where T3 Code keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need.`,
+            msg`${{ free: formatBytes(pressure.diskFreeBytes) }} left where MelonBrew keeps its data and worktrees. Servants fail once it is full. Remove worktrees you no longer need.`,
           );
     case "cpu":
       return resolve(
-        msg("Work waits for a free CPU most of the time, so agents and builds run slowly."),
+        msg("Work waits for a free CPU most of the time, so servants and builds run slowly."),
       );
     case "io":
       return resolve(
-        msg("Work waits on disk reads and writes most of the time, so agents run slowly."),
+        msg("Work waits on disk reads and writes most of the time, so servants run slowly."),
       );
   }
 }
@@ -454,7 +454,7 @@ function HostPressureAgentRow(props: {
     );
     setStopping(false);
     if (result._tag === "Failure" && !isAtomCommandInterrupted(result)) {
-      alert(mNow(msg("Could not force stop the agent")), "");
+      alert(mNow(msg("Could not force stop the servant")), "");
     }
   };
 
@@ -487,7 +487,7 @@ function HostPressureAgentRow(props: {
             const runId =
               latestRun !== null && latestRun.status !== "queued" ? latestRun.runId : null;
             void confirm({
-              title: m(msg("Force stop the agent?")),
+              title: m(msg("Force stop the servant?")),
               message: m(msg`Force stop kills ${{ name }}'s processes and ends its turn.`),
               confirmText: m(msg("Force stop")),
               destructive: true,

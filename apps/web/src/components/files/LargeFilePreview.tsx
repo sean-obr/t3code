@@ -45,10 +45,17 @@ export default function LargeFilePreview(props: {
 // Pierre keeps every token of a highlighted file in memory: a 320k-line log took about 280 MB.
 const HIGHLIGHT_MAX_LINES = DEFAULT_TOKENIZE_MAX_LENGTH;
 
+let cachedEstimate: { preview: string; sizeBytes: number; lines: number } | null = null;
+
 /** Estimates the whole file's lines from the preview, so highlighting is decided once. */
 function estimatedLines(preview: string, sizeBytes: number): number {
+  if (cachedEstimate?.preview === preview && cachedEstimate.sizeBytes === sizeBytes) {
+    return cachedEstimate.lines;
+  }
   const lines = 1 + countLineBreaks(preview);
-  return (lines / Math.max(1, new TextEncoder().encode(preview).length)) * sizeBytes;
+  const estimated = (lines / Math.max(1, new TextEncoder().encode(preview).length)) * sizeBytes;
+  cachedEstimate = { preview, sizeBytes, lines: estimated };
+  return estimated;
 }
 
 function FullTextPreview(props: Parameters<typeof LargeFilePreview>[0]) {

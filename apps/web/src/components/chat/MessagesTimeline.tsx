@@ -1871,6 +1871,7 @@ const ConversationTimeline = memo(function ConversationTimeline({
         {activityAnnouncer}
         <div
           className="relative flex h-full min-h-0 items-center justify-center ps-(--chat-lane-inset-start) pe-(--chat-lane-inset-end)"
+          data-servant-view="true"
           data-timeline-loading={hideEmptyPlaceholder ? "true" : undefined}
           style={{ paddingBottom: hideEmptyPlaceholder ? undefined : emptyPlaceholderInset }}
         >
@@ -1907,6 +1908,7 @@ const ConversationTimeline = memo(function ConversationTimeline({
         <TimelineRowActivityCtx value={activityState}>
           <TooltipScrollDismissArea
             ref={attachTimelineViewportElement}
+            data-servant-view="true"
             className="relative h-full min-h-0"
             data-assistant-citation-viewport="true"
             data-thread-find-key={listIdentityKey}

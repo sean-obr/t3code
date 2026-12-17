@@ -119,16 +119,16 @@ function enrichedStyle(
       padding: 12,
       syntaxColors: dark
         ? {
-            keyword: "#ff7b72",
-            string: "#a5d6ff",
-            number: "#79c0ff",
-            constant: "#79c0ff",
-            comment: "#8b949e",
-            function: "#d2a8ff",
-            type: "#ffa657",
-            property: "#79c0ff",
-            tag: "#7ee787",
-            attribute: "#79c0ff",
+            keyword: "#e8e8e8",
+            string: "#00d5d5",
+            number: "#54ffda",
+            constant: "#be9f69",
+            comment: "#18c01b",
+            function: "#8de4ef",
+            type: "#6fde71",
+            property: "#bda479",
+            tag: "#a07cf1",
+            attribute: "#50cae5",
           }
         : {
             keyword: "#cf222e",

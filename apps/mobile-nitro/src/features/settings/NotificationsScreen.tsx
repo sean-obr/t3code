@@ -89,9 +89,9 @@ export function NotificationsScreen() {
 
   const promptSignInForLiveActivities = async () => {
     const choice = await showAlert(
-      mNow(msg`Sign in to ${{ product: "T3 Connect" }}`),
+      mNow(msg`Sign in to ${{ product: "Melon Connect" }}`),
       mNow(
-        msg`Live Activity updates require ${{ product: "T3 Connect" }} so relay can deliver updates to this device.`,
+        msg`Live Activity updates require ${{ product: "Melon Connect" }} so relay can deliver updates to this device.`,
       ),
       [{ title: mNow(msg("Cancel")), style: "cancel" }, { title: mNow(msg("Continue")) }],
     );
@@ -101,9 +101,9 @@ export function NotificationsScreen() {
   const enableNotifications = async () => {
     if (!isSignedIn) {
       const choice = await showAlert(
-        mNow(msg`Sign in to ${{ product: "T3 Connect" }}`),
+        mNow(msg`Sign in to ${{ product: "Melon Connect" }}`),
         mNow(
-          msg`Notifications require ${{ product: "T3 Connect" }} so the relay can deliver them to this device.`,
+          msg`Notifications require ${{ product: "Melon Connect" }} so the relay can deliver them to this device.`,
         ),
         [{ title: mNow(msg("Cancel")), style: "cancel" }, { title: mNow(msg("Continue")) }],
       );
@@ -140,7 +140,7 @@ export function NotificationsScreen() {
       void showAlert(
         mNow(msg("Couldn't finish enabling notifications")),
         mNow(
-          msg`Notification access was granted, but this device could not be registered with ${{ product: "T3 Connect" }}. Notifications will start once registration succeeds.`,
+          msg`Notification access was granted, but this device could not be registered with ${{ product: "Melon Connect" }}. Notifications will start once registration succeeds.`,
         ),
       );
     }
@@ -153,7 +153,7 @@ export function NotificationsScreen() {
     }
     void alertOpenSettings(
       mNow(msg("Disable notifications")),
-      mNow(msg`Open system Settings to disable notifications for ${{ product: "T3 Code" }}.`),
+      mNow(msg`Open system Settings to disable notifications for ${{ product: "MelonBrew" }}.`),
     );
   };
 
@@ -166,7 +166,7 @@ export function NotificationsScreen() {
         void showAlert(
           mNow(msg("Couldn't update notifications")),
           mNow(
-            msg`Your choice is saved, but this device could not reach ${{ product: "T3 Connect" }}. It will apply the next time you open the app.`,
+            msg`Your choice is saved, but this device could not reach ${{ product: "Melon Connect" }}. It will apply the next time you open the app.`,
           ),
         );
       }
@@ -190,7 +190,7 @@ export function NotificationsScreen() {
         if (nextPerm === null) {
           void showAlert(
             mNow(msg("Ongoing activity unavailable")),
-            mNow(msg("Could not enable agent notifications.")),
+            mNow(msg("Could not enable servant notifications.")),
           );
           return;
         }
@@ -198,7 +198,7 @@ export function NotificationsScreen() {
         if (nextPerm !== "granted") {
           await alertOpenSettings(
             mNow(msg("Notification permission needed")),
-            mNow(msg("Enable notifications in system Settings to show ongoing agent activity.")),
+            mNow(msg("Enable notifications in system Settings to show ongoing servant activity.")),
           );
           return;
         }
@@ -232,7 +232,7 @@ export function NotificationsScreen() {
               ? mNow(msg("Ongoing activity enabled"))
               : mNow(msg("Live Activities enabled")),
             environmentCount > 0
-              ? mNow(msg("Agent activity updates are enabled for eligible environments."))
+              ? mNow(msg("Servant activity updates are enabled for eligible environments."))
               : mNow(
                   msg(
                     "Agent activity updates are enabled. Add an environment to start receiving updates.",
@@ -243,7 +243,7 @@ export function NotificationsScreen() {
           void showAlert(
             mNow(msg("Couldn't finish enabling activity updates")),
             mNow(
-              msg`This device could not be registered with ${{ product: "T3 Connect" }}, so activity updates won't appear yet. They'll start once registration succeeds.`,
+              msg`This device could not be registered with ${{ product: "Melon Connect" }}, so activity updates won't appear yet. They'll start once registration succeeds.`,
             ),
           );
         }
@@ -263,7 +263,7 @@ export function NotificationsScreen() {
             : mNow(msg("Live Activities unavailable")),
           error instanceof Error
             ? (errorDisplayMessage(error, mNow) ?? error.message)
-            : mNow(msg("Could not enable agent activity updates.")),
+            : mNow(msg("Could not enable servant activity updates.")),
         );
       }
     } finally {
@@ -276,12 +276,12 @@ export function NotificationsScreen() {
   const deviceRegistered = registration.status === "registered";
   const liveActivityTitle = isAndroid
     ? supportsAndroidLiveUpdateSettings
-      ? m(msg("Agent Live Updates"))
-      : m(msg("Ongoing Agent Activity"))
+      ? m(msg("Servant Live Updates"))
+      : m(msg("Ongoing Servant Activity"))
     : m(msg("Live Activity Updates"));
   const liveActivityDescription = isAndroid
-    ? m(msg("Show running agents and pending approvals in an ongoing notification"))
-    : m(msg("Show running agents and pending approvals on the Lock Screen and Dynamic Island"));
+    ? m(msg("Show running servants and pending approvals in an ongoing notification"))
+    : m(msg("Show running servants and pending approvals on the Lock Screen and Dynamic Island"));
   const liveActivityChecked =
     !accountLoaded || !preferencesLoaded
       ? null
@@ -291,7 +291,7 @@ export function NotificationsScreen() {
 
   return (
     <SettingsPage>
-      <GroupedSection title={m(msg("Agent activity"))}>
+      <GroupedSection title={m(msg("Servant activity"))}>
         <ToggleRow
           title={m(msg("Device Notifications"))}
           description={m(
@@ -336,7 +336,7 @@ export function NotificationsScreen() {
                 void showAlert(
                   mNow(msg("Couldn't open Settings")),
                   mNow(
-                    msg`Open Android Settings, select ${{ product: "T3 Code" }}, then enable Live Updates in Notifications.`,
+                    msg`Open Android Settings, select ${{ product: "MelonBrew" }}, then enable Live Updates in Notifications.`,
                   ),
                 );
               }
@@ -346,7 +346,9 @@ export function NotificationsScreen() {
       </GroupedSection>
       {!isSignedIn && accountLoaded ? (
         <Note>
-          {m(msg`Sign in to ${{ product: "T3 Connect" }} to receive notifications on this device.`)}
+          {m(
+            msg`Sign in to ${{ product: "Melon Connect" }} to receive notifications on this device.`,
+          )}
         </Note>
       ) : null}
     </SettingsPage>

@@ -175,6 +175,7 @@ export interface ThreadTerminalMenuInput {
   readonly terminalSessions: ReadonlyArray<TerminalMenuSession>;
   readonly onOpenTerminal: (terminalId?: string | null) => void;
   readonly onOpenNewTerminal: () => void;
+  readonly onOpenSshConsole?: () => void;
   readonly onRunProjectScript: (script: ProjectScript) => Promise<void>;
 }
 
@@ -210,6 +211,18 @@ export function buildThreadTerminalMenu(
       disabled: !props.canOperateTerminal,
       onPress: props.onOpenNewTerminal,
     },
+    ...(props.onOpenSshConsole
+      ? [
+          {
+            id: "terminal-ssh",
+            title: resolve(msg("Open SSH console")),
+            icon: "network",
+            subtitle: resolve(msg("Connect to a remote host via SSH")),
+            disabled: !props.canOperateTerminal,
+            onPress: props.onOpenSshConsole,
+          } satisfies AppBarMenuItem,
+        ]
+      : []),
   ];
   const scriptItems: AppBarMenuItem[] =
     props.projectScripts.length > 0

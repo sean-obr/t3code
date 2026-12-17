@@ -617,7 +617,7 @@ function ScheduledTaskEditor(props: {
       void showAlert(
         m(msg("Once is not available here")),
         m(
-          msg`This environment runs an older ${{ product: "T3 Code" }}. Update it to schedule a one-time task, or pick another schedule.`,
+          msg`This environment runs an older ${{ product: "MelonBrew" }}. Update it to schedule a one-time task, or pick another schedule.`,
         ),
       );
       return;
@@ -800,7 +800,7 @@ function ScheduledTaskEditor(props: {
         <FormField
           key={`prompt:${promptRevision}:${base.prompt}`}
           label={m(msg("Prompt"))}
-          placeholder={m(msg("What should the agent do each time?"))}
+          placeholder={m(msg("What should the servant do each time?"))}
           defaultValue={draft.prompt}
           disabled={disabled}
           multiline
@@ -1275,7 +1275,7 @@ function ScheduledTaskEditor(props: {
               onChange={(gateScript) => updateDraft((current) => ({ ...current, gateScript }))}
             />
             <Caption>
-              {m(msg("Runs before each scheduled run. The agent starts only if it exits 0."))}
+              {m(msg("Runs before each scheduled run. The servant starts only if it exits 0."))}
             </Caption>
           </View>
         ) : null}
@@ -1360,7 +1360,7 @@ function WebhookScheduleDetails(props: {
     <View layout={{ gap: 8, paddingLeft: 18, paddingRight: 18, paddingTop: 12, paddingBottom: 12 }}>
       <Text fontSize={14} color={theme.secondary} numberOfLines={0}>
         {m(
-          msg`The prompt can use ${{ body: "{{body.a.b}}" }}, ${{ headers: "{{headers.name}}" }}, ${{ query: "{{query.name}}" }}, ${{ wholeBody: "{{body}}" }} and ${{ request: "{{request}}" }}. The filled-in prompt is all the agent sees.`,
+          msg`The prompt can use ${{ body: "{{body.a.b}}" }}, ${{ headers: "{{headers.name}}" }}, ${{ query: "{{query.name}}" }}, ${{ wholeBody: "{{body}}" }} and ${{ request: "{{request}}" }}. The filled-in prompt is all the servant sees.`,
         )}
       </Text>
       {task === null || resolved === null ? (

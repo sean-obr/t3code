@@ -198,7 +198,9 @@ const FOLLOW_UP_OPTIONS: ReadonlyArray<{
   {
     behavior: "steer",
     title: msg({ context: "verb, follow-up behavior" })`Steer`,
-    description: msg("Your message reaches the agent right away, changing what it is working on."),
+    description: msg(
+      "Your message reaches the servant right away, changing what it is working on.",
+    ),
   },
 ];
 
@@ -208,7 +210,7 @@ export function ChatScreen() {
   const preferencesLoaded = useAtomValue(preferencesLoadedAtom);
   return (
     <SettingsPage>
-      <GroupedSection title={m(msg("While the agent is running"))}>
+      <GroupedSection title={m(msg("While the servant is running"))}>
         {FOLLOW_UP_OPTIONS.map((option) => (
           <ChoiceRow
             key={option.behavior}

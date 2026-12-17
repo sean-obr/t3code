@@ -217,7 +217,7 @@ export function LinkSeveralEnvironmentsDialog({
           </DialogTitle>
           <DialogDescription>
             <T>
-              Agents here can then launch, message and wait on threads on each machine you pick.
+              Servants here can then launch, message and wait on threads on each machine you pick.
               Each appears under Authorized clients in that machine's Sharing & access, where it can
               be revoked.
             </T>
@@ -403,7 +403,7 @@ export function LinkSeveralEnvironmentsDialog({
                     {gt`Also link each machine back to ${{ source: sourceLabel }}`}
                   </span>
                   <span className="block text-xs text-muted-foreground">
-                    {gt`Agents there can then work on ${{ source: sourceLabel }} too.`}
+                    {gt`Servants there can then work on ${{ source: sourceLabel }} too.`}
                     {alsoLinkBack && oneWayOnly > 0
                       ? ` ${gt`${plural(
                           { count: oneWayOnly },

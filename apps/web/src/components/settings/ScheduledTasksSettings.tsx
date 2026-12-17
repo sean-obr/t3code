@@ -1199,7 +1199,7 @@ function WebhookDeliveriesDialog({
                 </p>
               ) : null}
               <DeliveryBlock
-                title={selected.pendingWindow ? gt`Scheduled run` : gt`Prompt sent to the agent`}
+                title={selected.pendingWindow ? gt`Scheduled run` : gt`Prompt sent to the servant`}
               >
                 {selected.renderedPrompt ??
                   (selected.pendingWindow
@@ -1831,7 +1831,7 @@ function ScheduledTaskEditorForm({
     if (schedule.type === "once" && !offersOnce) {
       reportFailure(
         gt`Once is not available here`,
-        gt`This environment runs an older T3 Code. Update it to schedule a one-time task, or pick another schedule.`,
+        gt`This environment runs an older melonbrew. Update it to schedule a one-time task, or pick another schedule.`,
       );
       return;
     }
@@ -2150,7 +2150,7 @@ function ScheduledTaskEditorForm({
             <Textarea
               id="scheduled-task-prompt"
               className="max-h-64 overflow-y-auto"
-              placeholder={gt`What should the agent do each time this runs?`}
+              placeholder={gt`What should the servant do each time this runs?`}
               dir={markdownProseDirection(draft.prompt)}
               value={draft.prompt}
               onChange={(event) =>
@@ -2568,7 +2568,7 @@ function ScheduledTaskEditorForm({
                 />
               </Field>
               <p className="text-xs text-muted-foreground">
-                <T>Runs before each scheduled run. The agent starts only if it exits 0.</T>
+                <T>Runs before each scheduled run. The servant starts only if it exits 0.</T>
               </p>
             </div>
           ) : null}

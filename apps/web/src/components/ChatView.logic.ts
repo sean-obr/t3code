@@ -151,7 +151,7 @@ export function agentControlledBrowserCloseConfirmation(
   if (activeBrowserCount === 0) return null;
   if (activeBrowserCount === 1) {
     return [
-      resolve(msg("Close browser while the agent is using it?")),
+      resolve(msg("Close browser while the servant is using it?")),
       resolve(
         msg(
           "The agent is actively controlling this browser. Closing it may interrupt the current browser action.",

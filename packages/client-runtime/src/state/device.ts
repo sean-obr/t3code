@@ -104,7 +104,7 @@ export function deviceToolVersionLabels(
   return (
     [
       [resolve(msg("Device hub")), tools.hub],
-      [resolve(msg("Agent tools")), tools.agent],
+      [resolve(msg("Servant tools")), tools.agent],
     ] as const
   ).map(([name, tool]) => {
     const installed = tool.installedVersions.length
@@ -143,5 +143,5 @@ export function deviceToolUpdatePolicy(
       );
 }
 export const deviceToolUpdateOwnership = msg(
-  "This environment's T3 server chooses device tool versions for itself and its SSH hosts. Update that server to receive newer tool versions; updating only your browser or mobile app does not update a remote server.",
+  "This environment's Melon server chooses device tool versions for itself and its SSH hosts. Update that server to receive newer tool versions; updating only your browser or mobile app does not update a remote server.",
 );

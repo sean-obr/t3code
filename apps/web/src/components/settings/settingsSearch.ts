@@ -157,7 +157,7 @@ const ALL_SETTINGS_NAV_GROUPS: ReadonlyArray<SettingsNavGroup> = [
     ],
   },
   {
-    heading: msg("Agents"),
+    heading: msg("Servants"),
     paths: [
       "/settings/providers",
       "/settings/tools",
@@ -359,7 +359,7 @@ const SETTINGS_SEARCH_ITEMS = [
     title: msg("Fallback model"),
     to: "/settings/threads",
     scope: "environment-defaults",
-    searchTerms: [msg("fallback agent provider out of usage new threads")],
+    searchTerms: [msg("fallback servant provider out of usage new threads")],
     environmentOnly: true,
   },
   {
@@ -634,7 +634,7 @@ const SETTINGS_SEARCH_ITEMS = [
     title: msg("Guest links"),
     to: "/settings/labs",
     scope: "environment-defaults",
-    searchTerms: [msg("beta share guest invite link teammate watch t3 connect tunnel")],
+    searchTerms: [msg("beta share guest invite link teammate watch melon connect tunnel")],
   },
   {
     id: "workflows-beta",
@@ -995,7 +995,7 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "keep-awake-while-agents-work",
-    title: msg("Keep awake while agents work"),
+    title: msg("Keep awake while servants work"),
     to: "/settings/maintenance",
     scope: "environment-defaults",
     searchTerms: [msg("caffeinate sleep prevent stay awake power laptop lid inhibit")],
@@ -1145,7 +1145,7 @@ const SETTINGS_SEARCH_ITEMS = [
     title: msg("Welcome page"),
     to: "/settings/about",
     primaryEnvironmentOnly: true,
-    searchTerms: [msg("onboarding setup first run getting started agents import projects")],
+    searchTerms: [msg("onboarding setup first run getting started servants import projects")],
   },
   {
     id: "privacy-policy",
@@ -1181,12 +1181,12 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "agent-feedback",
-    title: msg("Agent feedback"),
+    title: msg("Servant feedback"),
     to: "/settings/labs",
     scope: "environment-defaults",
     agentFeedbackOnly: true,
     searchTerms: [
-      msg("report bug problem t3 team send feedback agents tools automatic when i ask"),
+      msg("report bug problem melon team send feedback servants tools automatic when i ask"),
     ],
   },
   {
@@ -1214,7 +1214,7 @@ const SETTINGS_SEARCH_ITEMS = [
     to: "/settings/snap-shot",
     targetId: "snap-shot-enabled",
     searchTerms: [
-      msg("capture accessibility data text UI structure elements privacy omit agent context"),
+      msg("capture accessibility data text UI structure elements privacy omit servant context"),
     ],
   },
   {
@@ -1309,7 +1309,7 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "agent-browser-access",
-    title: msg("Agent browser access"),
+    title: msg("Servant browser access"),
     to: "/settings/browser",
     scope: "project-defaults",
     searchTerms: [msg("allow disable enable open drive preview tools sessions project override")],
@@ -1326,7 +1326,7 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "agent-device-access",
-    title: msg("Agents can use devices"),
+    title: msg("Servants can use devices"),
     to: "/settings/devices",
     targetId: "devices",
     searchTerms: [msg("allow simulator emulator ios android drive tools sessions")],
@@ -1407,7 +1407,7 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "pull-request-links-open-in-app",
-    title: msg("Open pull requests in T3 Code"),
+    title: msg("Open pull requests in melonbrew"),
     to: "/settings/diffs",
     searchTerms: [
       `pr commit links ${SOURCE_CONTROL_HOST_LABELS} browser external click default pull request view panel`,
@@ -1417,7 +1417,7 @@ const SETTINGS_SEARCH_ITEMS = [
     id: "browser-auto-show-floating-preview",
     title: msg("Auto-show floating preview"),
     to: "/settings/browser",
-    searchTerms: [msg("agent opens browser device simulator pop into view hide")],
+    searchTerms: [msg("servant opens browser device simulator pop into view hide")],
   },
   {
     id: "automatic-pull",
@@ -1428,7 +1428,7 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "remove-agent-credits-on-merge",
-    title: msg("Remove agent credits when merging"),
+    title: msg("Remove servant credits when merging"),
     to: "/settings/source-control",
     scope: "project-defaults",
     searchTerms: [
@@ -1571,7 +1571,7 @@ const SETTINGS_SEARCH_ITEMS = [
     id: "local-environment",
     title: msg("Local environment"),
     to: "/settings/connections",
-    searchTerms: [msg("turn off on disable enable local server agents remote only restart")],
+    searchTerms: [msg("turn off on disable enable local server servants remote only restart")],
     desktopOnly: true,
   },
   {
@@ -1608,10 +1608,10 @@ const SETTINGS_SEARCH_ITEMS = [
   {
     id: "t3-connect",
     localEnvironmentOnly: true,
-    title: msg("T3 Connect"),
+    title: msg("Melon Connect"),
     to: "/settings/access",
     targetId: "connections-environment",
-    searchTerms: [msg("managed tunnel cloud other devices remote tunnels limit t3 chat")],
+    searchTerms: [msg("managed tunnel cloud other devices remote tunnels limit melon chat")],
     desktopOnly: true,
     cloudOnly: true,
   },
@@ -1621,7 +1621,9 @@ const SETTINGS_SEARCH_ITEMS = [
     title: msg("MCP URL"),
     to: "/settings/access",
     targetId: "connections-environment",
-    searchTerms: [msg("outside agents chatgpt claude codex hosted bot oauth server address copy")],
+    searchTerms: [
+      msg("outside servants chatgpt claude codex hosted bot oauth server address copy"),
+    ],
   },
   {
     id: "connect-device-approval",
@@ -1629,7 +1631,7 @@ const SETTINGS_SEARCH_ITEMS = [
     to: "/settings/access",
     targetId: "connections-environment",
     searchTerms: [
-      msg("t3 connect devices approve deny trust revoke pairing code security account"),
+      msg("melon connect devices approve deny trust revoke pairing code security account"),
     ],
     cloudOnly: true,
     managedTunnelOnly: true,
@@ -1640,14 +1642,14 @@ const SETTINGS_SEARCH_ITEMS = [
     title: msg("Hold webhooks while offline"),
     to: "/settings/access",
     targetId: "connections-environment",
-    searchTerms: [msg("webhook automations offline queue mailbox t3 connect")],
+    searchTerms: [msg("webhook automations offline queue mailbox melon connect")],
     cloudOnly: true,
     managedTunnelOnly: true,
   },
   {
     id: "publish-agent-activity",
     localEnvironmentOnly: true,
-    title: msg("Publish agent activity"),
+    title: msg("Publish servant activity"),
     to: "/settings/access",
     targetId: "connections-environment",
     searchTerms: [msg("mobile push notifications live activities cloud tunnel")],
@@ -1678,13 +1680,13 @@ const SETTINGS_SEARCH_ITEMS = [
     title: msg("Linked environments"),
     to: "/settings/connections",
     targetId: "linked-environments",
-    searchTerms: [msg("link peer another machine vps agents work there handoff pairing code")],
+    searchTerms: [msg("link peer another machine vps servants work there handoff pairing code")],
   },
   {
     id: "remote-environments",
     title: msg("Environments"),
     to: "/settings/connections",
-    searchTerms: [msg("add pair backend host code ssh config agent tunnel saved t3 connect")],
+    searchTerms: [msg("add pair backend host code ssh config servant tunnel saved melon connect")],
   },
   {
     id: "load-balancing",

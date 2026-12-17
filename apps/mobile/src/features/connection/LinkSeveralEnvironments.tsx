@@ -165,9 +165,9 @@ function LinkSeveralSheet(props: {
       >
         <Text className="font-sans text-sm leading-5 text-foreground-muted">
           <T>
-            Agents here can then launch, message and wait on threads on each machine you pick. Each
-            appears under Authorized clients in that machine's Sharing & access, where it can be
-            revoked.
+            Servants here can then launch, message and wait on threads on each machine you pick.
+            Each appears under Authorized clients in that machine's Sharing & access, where it can
+            be revoked.
           </T>
         </Text>
         {candidates.length === 0 ? (
@@ -285,7 +285,7 @@ function LinkSeveralSheet(props: {
             />
           </>
         )}
-        <SettingsSection title={gt`What agents here may do there`}>
+        <SettingsSection title={gt`What servants here may do there`}>
           {LINK_ACCESS_CHOICES.map((choice, index) => (
             <ListChoiceRow
               key={choice.access}

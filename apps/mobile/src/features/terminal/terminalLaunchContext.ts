@@ -1,4 +1,4 @@
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts";
+import type { EnvironmentId, TerminalSshTarget, ThreadId } from "@t3tools/contracts";
 import { useState } from "react";
 
 interface TerminalLocationLike {
@@ -18,6 +18,7 @@ export interface PendingTerminalLaunch {
   readonly env?: Record<string, string>;
   readonly initialInput?: string;
   readonly stopOnSettle?: boolean;
+  readonly sshTarget?: TerminalSshTarget;
 }
 
 const pendingTerminalLaunches = new Map<string, PendingTerminalLaunch>();
@@ -36,6 +37,7 @@ export function stagePendingTerminalLaunch(input: {
     env: input.launch.env ? { ...input.launch.env } : undefined,
     initialInput: input.launch.initialInput,
     stopOnSettle: input.launch.stopOnSettle,
+    ...(input.launch.sshTarget ? { sshTarget: input.launch.sshTarget } : {}),
   });
 }
 

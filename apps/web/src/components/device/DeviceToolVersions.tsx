@@ -27,7 +27,7 @@ export function DeviceToolVersions({
           .at(-1));
   const gt = useGT();
   const m = useMessages();
-  const label = kind === "hub" ? msg("Device hub") : msg("Agent device");
+  const label = kind === "hub" ? msg("Device hub") : msg("Servant device");
   return (
     <Popover>
       <PopoverTrigger
@@ -59,7 +59,7 @@ export function DeviceToolVersions({
             {(
               [
                 [msg("Device hub"), tools.hub],
-                [msg("Agent device"), tools.agent],
+                [msg("Servant device"), tools.agent],
               ] as const
             )
               .filter(([name]) => !kind || name === label)

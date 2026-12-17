@@ -221,7 +221,7 @@ function ProviderLastChecked({ environmentId }: { environmentId: EnvironmentId }
   );
 }
 
-const T3_CONNECT_NAME = "T3 Connect";
+const T3_CONNECT_NAME = "Melon Connect";
 
 function providerEnvironmentDetail(
   environment: EnvironmentPresentation,
@@ -865,7 +865,7 @@ export function EnvironmentProviderSettings({
       toastManager.add({
         type: "error",
         title: gt`Could not update provider instance`,
-        description: gt`This environment does not support this setting. Update T3 Code on it.`,
+        description: gt`This environment does not support this setting. Update melonbrew on it.`,
       });
       return false;
     }
@@ -1185,7 +1185,7 @@ export function EnvironmentProviderSettings({
         <SettingsRow
           {...searchableSetting("provider-auto-update")}
           settingKeys={["autoUpdateProviders"]}
-          description={gt`Install newer provider CLIs when no agent is working. Needs provider update checks; pinned or manually installed CLIs are left alone.`}
+          description={gt`Install newer provider CLIs when no servant is working. Needs provider update checks; pinned or manually installed CLIs are left alone.`}
           control={
             <Switch
               checked={settings.autoUpdateProviders}

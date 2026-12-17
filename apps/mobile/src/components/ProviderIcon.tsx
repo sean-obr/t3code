@@ -1,5 +1,5 @@
 import { Image } from "expo-image";
-import { Defs, LinearGradient, Path, Stop, Svg } from "react-native-svg";
+import { Circle, Defs, LinearGradient, Path, Stop, Svg } from "react-native-svg";
 import { View } from "react-native";
 import {
   normalizeProviderAccentColor,
@@ -82,7 +82,26 @@ export function ProviderIcon(props: ProviderIconProps) {
   const size = props.size ?? 16;
   const mono = isDarkMode ? "#e5e5e5" : "#171717";
 
-  if (props.provider?.trim().toLowerCase() === "antigravity") {
+  const normalizedProvider = props.provider?.trim().toLowerCase();
+  const orbColor =
+    normalizedProvider === "codex" || normalizedProvider === "openai"
+      ? "#42ba90"
+      : normalizedProvider === "claudeagent" ||
+          normalizedProvider === "claude" ||
+          normalizedProvider === "anthropic"
+        ? "#e8886d"
+        : normalizedProvider === "antigravity" || normalizedProvider === "gemini"
+          ? "#50cae5"
+          : null;
+  if (orbColor !== null) {
+    return (
+      <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+        <Circle cx="12" cy="12" r="8.5" fill={orbColor} />
+        <Circle cx="9.5" cy="9.5" r="3" fill="#ffffff" fillOpacity={0.28} />
+      </Svg>
+    );
+  }
+  if (normalizedProvider === "antigravity") {
     return (
       <Image
         source={require("../../assets/antigravity.png")}

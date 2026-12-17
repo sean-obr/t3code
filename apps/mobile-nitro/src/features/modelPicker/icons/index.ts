@@ -11,8 +11,6 @@ import cursorLight from "./cursor-light.svg";
 import cursorDark from "./cursor-dark.svg";
 import fxLight from "./fx-light.svg";
 import fxDark from "./fx-dark.svg";
-import grokLight from "./grok-light.svg";
-import grokDark from "./grok-dark.svg";
 import kiroLight from "./kiro-light.svg";
 import kiroDark from "./kiro-dark.svg";
 import museLight from "./muse-light.svg";
@@ -31,7 +29,6 @@ export const providerIcons: Record<string, { light: ImageLoader; dark: ImageLoad
   codex: { light: codexLight, dark: codexDark },
   cursor: { light: cursorLight, dark: cursorDark },
   fx: { light: fxLight, dark: fxDark },
-  grok: { light: grokLight, dark: grokDark },
   kiro: { light: kiroLight, dark: kiroDark },
   muse: { light: museLight, dark: museDark },
   opencode: { light: opencodeLight, dark: opencodeDark },

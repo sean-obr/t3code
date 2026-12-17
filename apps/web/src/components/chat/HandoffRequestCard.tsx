@@ -245,7 +245,7 @@ function PendingHandoffRequest(props: {
         {toLink !== undefined ? (
           <div className="flex min-w-0 flex-col gap-2">
             <p className="px-1 text-xs text-muted-foreground">
-              {gt`This machine is not linked to ${{ machine: toLink.label }} yet. Moving the thread links them first, with a code this device creates there. Choose what agents here may do there.`}
+              {gt`This machine is not linked to ${{ machine: toLink.label }} yet. Moving the thread links them first, with a code this device creates there. Choose what servants here may do there.`}
             </p>
             <LinkAccessPicker value={access} onChange={setAccess} disabled={disabled} forWriting />
           </div>
@@ -262,7 +262,7 @@ function PendingHandoffRequest(props: {
           </p>
         ) : !canMove ? (
           <p className="px-1 text-xs text-muted-foreground">
-            <T>Only someone who can run agents on this machine can move it or decline.</T>
+            <T>Only someone who can run servants on this machine can move it or decline.</T>
           </p>
         ) : null}
         <div className="flex flex-wrap items-center justify-end gap-1">

@@ -198,8 +198,9 @@ const linkEnvironmentToCloudWithPreference = Effect.fn(
       client.preferences({ headers, payload: { publishAgentActivity: true } }),
   }).pipe(
     Effect.mapError(
-      cloudEnvironmentLinkError(m(msg("Could not turn on agent activity publishing.")), (detail) =>
-        m(msg`Could not turn on agent activity publishing: ${{ detail }}`),
+      cloudEnvironmentLinkError(
+        m(msg("Could not turn on servant activity publishing.")),
+        (detail) => m(msg`Could not turn on servant activity publishing: ${{ detail }}`),
       ),
     ),
   );

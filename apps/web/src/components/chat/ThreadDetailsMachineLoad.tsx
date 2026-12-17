@@ -100,7 +100,7 @@ function DiskTooltip({
               : gt`Almost out of disk space`}
           </span>
           <span className="text-muted-foreground">
-            {gt`Agents fail once the disk is full. Free space or remove unused worktrees.`}
+            {gt`Servants fail once the disk is full. Free space or remove unused worktrees.`}
           </span>
         </>
       ) : diskPressure === "elevated" ? (
@@ -127,7 +127,7 @@ function DiskTooltip({
               <span className="flex min-w-0 items-baseline gap-1.5">
                 <span className="truncate text-foreground">{disk.displayName}</span>
                 {disk.isT3Storage ? (
-                  <span className="shrink-0 text-3xs text-muted-foreground">T3</span>
+                  <span className="shrink-0 text-3xs text-muted-foreground">Melon</span>
                 ) : null}
               </span>
               <span className="whitespace-nowrap text-end text-foreground/80">
@@ -212,7 +212,7 @@ export function ThreadDetailsMachineLoad({
                       other: part`${{ count: snapshot.cpuCount }} CPUs`,
                     },
                   )}`
-                : gt`Work waits for a free CPU or for the disk, so agents run slowly.`}
+                : gt`Work waits for a free CPU or for the disk, so servants run slowly.`}
             </span>
           }
         />
@@ -228,7 +228,7 @@ export function ThreadDetailsMachineLoad({
             <span className="text-foreground">
               {pressure?.memory === undefined || pressure.memory === "none"
                 ? gt`${{ available: formatBytes(snapshot.availableMemoryBytes) }} available`
-                : gt`Agents keep waiting while the system frees up memory.`}
+                : gt`Servants keep waiting while the system frees up memory.`}
             </span>
           }
         />

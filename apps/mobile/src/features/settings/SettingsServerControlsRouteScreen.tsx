@@ -139,7 +139,7 @@ const STREAMING_CHOICES: ReadonlyArray<{
   {
     mode: "turn",
     label: msg("After the turn"),
-    description: msg("Show the answer when the agent finishes."),
+    description: msg("Show the answer when the servant finishes."),
   },
   {
     mode: "paragraph",
@@ -407,10 +407,10 @@ function ServerSettingsDetail(props: { readonly page: SettingsPage }) {
                 <SettingsSection title={gt`Preview browser`}>
                   <SettingsSwitchRow
                     icon="globe"
-                    label={gt`Agent browser access`}
+                    label={gt`Servant browser access`}
                     subtitle={managedSubtitle(
                       "enableAgentBrowserAccess",
-                      gt`Allow agents to use the in-app preview browser.`,
+                      gt`Allow servants to use the in-app preview browser.`,
                     )}
                     value={uniform("enableAgentBrowserAccess")}
                     disabled={disabledFor("enableAgentBrowserAccess")}
@@ -525,10 +525,10 @@ function ServerSettingsDetail(props: { readonly page: SettingsPage }) {
                 <SettingsSection title={gt`Pull requests`}>
                   <SettingsSwitchRow
                     icon={PullRequestGlyph.merged}
-                    label={gt`Remove agent credits when merging`}
+                    label={gt`Remove servant credits when merging`}
                     subtitle={managedSubtitle(
                       "removeAgentCreditsOnMerge",
-                      gt`Remove recognized agent credits from merge and squash messages on hosts that support it, keeping human co-authors. Includes auto-merge. Excludes merge queues, stack merges, and existing commits.`,
+                      gt`Remove recognized servant credits from merge and squash messages on hosts that support it, keeping human co-authors. Includes auto-merge. Excludes merge queues, stack merges, and existing commits.`,
                     )}
                     value={uniform("removeAgentCreditsOnMerge")}
                     disabled={disabledFor("removeAgentCreditsOnMerge")}
@@ -674,12 +674,12 @@ function ServerSettingsDetail(props: { readonly page: SettingsPage }) {
                   <View className="border-t border-border-subtle">
                     <SettingsSwitchRow
                       icon="bolt.circle"
-                      label={gt`Keep awake while agents work`}
+                      label={gt`Keep awake while servants work`}
                       subtitle={managedSubtitle(
                         "keepAwakeWhileAgentsWork",
                         projectSelected
                           ? gt`Environment-wide setting. Select All projects to change it.`
-                          : gt`Stop the computer from sleeping while agents work. Closing a laptop lid still sleeps it.`,
+                          : gt`Stop the computer from sleeping while servants work. Closing a laptop lid still sleeps it.`,
                       )}
                       value={uniform("keepAwakeWhileAgentsWork")}
                       disabled={disabledFor("keepAwakeWhileAgentsWork")}

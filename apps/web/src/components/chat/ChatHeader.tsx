@@ -441,7 +441,7 @@ export const ChatHeader = memo(function ChatHeader({
               label={
                 <>
                   <T>
-                    Started by an agent on <Var>{activeThreadLinkOrigin}</Var> through a linked
+                    Started by an servant on <Var>{activeThreadLinkOrigin}</Var> through a linked
                     environment.
                   </T>
                 </>

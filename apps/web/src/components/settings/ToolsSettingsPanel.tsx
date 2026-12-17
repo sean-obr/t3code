@@ -297,7 +297,7 @@ function ToolsSections({ environmentId }: { readonly environmentId: EnvironmentI
             title={gt`This project's servers`}
             description={
               <>
-                <T>Only agents working in this project get these.</T>
+                <T>Only servants working in this project get these.</T>
                 {projects.length > 1 ? (
                   <span className="block truncate font-mono text-xs">{project.workspaceRoot}</span>
                 ) : null}
@@ -500,7 +500,7 @@ function McpServerRows({
           title={<T>No MCP servers</T>}
           description={
             canManage ? (
-              <T>Add one here, or from the servers your agents use below.</T>
+              <T>Add one here, or from the servers your servants use below.</T>
             ) : (
               <T>No MCP servers configured on this environment.</T>
             )
@@ -596,7 +596,7 @@ function McpGatewayOffRow({
         {impact === "sign-in" ? (
           <T>The MCP gateway is off, so you can't sign in here.</T>
         ) : impact === "use" ? (
-          <T>The MCP gateway is off, so agents don't use these sign-ins.</T>
+          <T>The MCP gateway is off, so servants don't use these sign-ins.</T>
         ) : (
           <T>The MCP gateway is off. Turn it on in Labs to use sign-ins here.</T>
         )}
@@ -689,7 +689,7 @@ function RemoveMcpServer({
         variant={compact ? "ghost" : "outline"}
         size={compact ? "icon-sm" : "sm"}
         disabled={disabled}
-        aria-label={gt`Remove ${{ server: name }} from T3 Code`}
+        aria-label={gt`Remove ${{ server: name }} from melonbrew`}
         onClick={() => setRemoving("confirm")}
       >
         <Trash2Icon aria-hidden />
@@ -710,13 +710,13 @@ function RemoveMcpServer({
               ) : null}
               {source === "agent" ? (
                 <T>
-                  Agents in T3 Code will stop loading this server. The original config stays in
+                  Servants in melonbrew will stop loading this server. The original config stays in
                   place. You can turn it back on under Found in your agents.
                 </T>
               ) : source.transport.type === "http" ? (
-                <T>T3 Code signs out unless another configuration uses this sign-in.</T>
+                <T>melonbrew signs out unless another configuration uses this sign-in.</T>
               ) : (
-                <T>Agents stop getting it from T3 Code.</T>
+                <T>Servants stop getting it from melonbrew.</T>
               )}
             </AlertDialogDescription>
           </AlertDialogHeader>
@@ -879,7 +879,7 @@ function McpGatewayServerRow({
               size="sm"
               variant="outline"
               disabled={!canEdit}
-              aria-label={gt`Turn ${{ server: server.name }} back on for agents in T3 Code`}
+              aria-label={gt`Turn ${{ server: server.name }} back on for servants in melonbrew`}
               onClick={() =>
                 void save({
                   environmentId,
@@ -1030,17 +1030,17 @@ function mcpServerNoteCopy(
     case "signed-in-turned-off":
       return {
         label: gt({ context: "MCP server status" })`Turned off`,
-        detail: gt`Turned off in settings. T3 Code still holds its sign-in.`,
+        detail: gt`Turned off in settings. melonbrew still holds its sign-in.`,
       };
     case "signed-in-local":
       return {
         label: gt({ context: "MCP server runs locally as a command" })`Local`,
-        detail: gt`Runs on this machine. T3 Code still holds its sign-in.`,
+        detail: gt`Runs on this machine. melonbrew still holds its sign-in.`,
       };
     case "signed-in-insecure":
       return {
         label: gt({ context: "MCP server uses unencrypted HTTP" })`Plain HTTP`,
-        detail: gt`Plain HTTP to another machine; T3 Code won't send it a sign-in. T3 Code still holds its sign-in.`,
+        detail: gt`Plain HTTP to another machine; melonbrew won't send it a sign-in. melonbrew still holds its sign-in.`,
       };
     case "unreachable":
       return {
@@ -1051,25 +1051,25 @@ function mcpServerNoteCopy(
       return {
         label: gt({ context: "MCP server authenticates via custom HTTP headers" })`Uses headers`,
         detail: project
-          ? gt`Uses the headers set here. Every agent in this project gets it.`
-          : gt`Uses the headers set here. Every agent gets it.`,
+          ? gt`Uses the headers set here. Every servant in this project gets it.`
+          : gt`Uses the headers set here. Every servant gets it.`,
       };
     case "no-sign-in":
       return {
         label: gt({ context: "MCP server needs no OAuth sign-in" })`No sign-in`,
         detail: project
-          ? gt`Needs no sign-in. Every agent in this project gets it.`
-          : gt`Needs no sign-in. Every agent gets it.`,
+          ? gt`Needs no sign-in. Every servant in this project gets it.`
+          : gt`Needs no sign-in. Every servant gets it.`,
       };
     case "local":
       return {
         label: gt({ context: "MCP server runs locally as a command" })`Local`,
-        detail: gt`Runs on this machine; agents start it themselves.`,
+        detail: gt`Runs on this machine; servants start it themselves.`,
       };
     case "insecure":
       return {
         label: gt({ context: "MCP server uses unencrypted HTTP" })`Plain HTTP`,
-        detail: gt`Plain HTTP to another machine; T3 Code won't send it a sign-in.`,
+        detail: gt`Plain HTTP to another machine; melonbrew won't send it a sign-in.`,
       };
     case "turned-off":
       return {
@@ -1174,7 +1174,7 @@ function AgentMcpServerRows({
       <Button
         size="sm"
         variant="outline"
-        aria-label={gt`Turn ${{ server: name }} back on for agents in T3 Code`}
+        aria-label={gt`Turn ${{ server: name }} back on for servants in melonbrew`}
         disabled={!canSwitch}
         onClick={() => {
           if (perServerUpdates) {
@@ -1200,11 +1200,11 @@ function AgentMcpServerRows({
   const section = (children: ReactNode, filter?: ReactNode) => (
     <SettingsSection
       id="agent-mcp-servers"
-      title={gt`Found in your agents`}
+      title={gt`Found in your servants`}
       description={
         <T>
-          Servers from your agents' own configs. Adding one copies it to T3 Code without changing
-          their files.
+          Servers from your servants' own configs. Adding one copies it to melonbrew without
+          changing their files.
         </T>
       }
       headerAction={filter}
@@ -1219,7 +1219,7 @@ function AgentMcpServerRows({
           title={
             <span className="inline-flex items-center gap-2">
               <Spinner size="sm" tone="muted" />
-              <T>Reading your agents' configs…</T>
+              <T>Reading your servants' configs…</T>
             </span>
           }
           role="status"
@@ -1228,7 +1228,7 @@ function AgentMcpServerRows({
         />
       ) : (
         <SettingsRow
-          title={<T>Couldn't read your agents' configs</T>}
+          title={<T>Couldn't read your servants' configs</T>}
           description={<span role="alert">{query.error}</span>}
           control={
             <Button variant="outline" size="sm" onClick={() => query.refresh()}>
@@ -1280,7 +1280,7 @@ function AgentMcpServerRows({
         <SelectTrigger aria-label={gt`Show servers from`} className="min-w-40" size="sm">
           <SelectValue>
             {shown === "all" ? (
-              <T>All agents</T>
+              <T>All servants</T>
             ) : (
               <AgentOption source={agents.find((source) => source.driver === shown)} />
             )}
@@ -1288,7 +1288,7 @@ function AgentMcpServerRows({
         </SelectTrigger>
         <SelectPopup>
           <SelectItem value="all">
-            <T>All agents</T>
+            <T>All servants</T>
           </SelectItem>
           {agents.map((source) => (
             <SelectItem key={source.driver} value={source.driver}>
@@ -1383,10 +1383,10 @@ function AgentMcpServerRows({
                     render={
                       <span className="inline-flex cursor-default items-center gap-1 text-xs leading-5 text-muted-foreground" />
                     }
-                    label={gt`Already in T3 Code.`}
+                    label={gt`Already in melonbrew.`}
                   >
                     <CheckIcon aria-hidden className="size-3.5 shrink-0" />
-                    <T context="agent MCP server already added to T3 Code">Added</T>
+                    <T context="agent MCP server already added to melonbrew">Added</T>
                   </SharedTooltipTrigger>
                 ) : unsupported ? (
                   <SharedTooltipTrigger
@@ -1396,7 +1396,7 @@ function AgentMcpServerRows({
                         className="inline-flex cursor-default items-center gap-1.5 rounded-xs text-xs leading-5 text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                       />
                     }
-                    label={gt`Uses SSE, which T3 Code doesn't support.`}
+                    label={gt`Uses SSE, which melonbrew doesn't support.`}
                   >
                     <span aria-hidden className="size-2 shrink-0 rounded-full bg-warning" />
                     <T context="agent MCP server uses unsupported transport">Unsupported</T>
@@ -1406,11 +1406,11 @@ function AgentMcpServerRows({
                     <Button
                       size="sm"
                       variant="outline"
-                      aria-label={gt`Add ${{ server: server.name }} to T3 Code`}
+                      aria-label={gt`Add ${{ server: server.name }} to melonbrew`}
                       disabled={!canAdd}
                       onClick={() => onImport(server, suggestMcpServerName(server.name, names))}
                     >
-                      <T context="verb, adds an agent's MCP server to T3 Code">Add</T>
+                      <T context="verb, adds an agent's MCP server to melonbrew">Add</T>
                     </Button>
                   </EditControl>
                 )}

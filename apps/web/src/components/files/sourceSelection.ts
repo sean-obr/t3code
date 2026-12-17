@@ -230,6 +230,11 @@ export class SourceSelection {
     this.#read(root, false);
   }
 
+  /** Whether scroll-time selection tracking has an active press or selection to preserve. */
+  shouldSyncOnScroll() {
+    return this.#pressed || this.#ends !== undefined;
+  }
+
   #draw(root: ShadowRoot, mounted: Mounted | undefined) {
     this.#parked = undefined;
     if (!mounted || !this.#ends) return;

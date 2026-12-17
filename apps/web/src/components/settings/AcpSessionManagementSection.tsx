@@ -436,14 +436,14 @@ function InstanceSessionManagement(
       setNextCursor(null);
       return;
     }
-    reportFailure(gt`Could not log out of ACP agent`, result, m);
+    reportFailure(gt`Could not log out of ACP servant`, result, m);
   };
 
   return (
     <div className="grid gap-3">
       <SettingsRow
         title={gt`Native sessions`}
-        description={gt`Resume agent-owned conversations as T3 threads.`}
+        description={gt`Resume agent-owned conversations as Melon threads.`}
         status={
           canList && props.projects.length === 0
             ? gt`Add a project before importing sessions.`
@@ -585,7 +585,7 @@ function InstanceSessionManagement(
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="text-xs font-medium text-foreground">
-                <T>Agent providers</T>
+                <T>Servant providers</T>
               </p>
               <p className="text-xs text-muted-foreground">
                 <T>Configure non-secret routing. Headers are write-only.</T>

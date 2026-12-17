@@ -136,7 +136,7 @@ export function workflowRail(
       key: "unphased",
       title:
         items.length === 0
-          ? resolve(msg("Agents"))
+          ? resolve(msg("Servants"))
           : resolve(msg({ context: "group of agents outside any workflow phase" })`Other`),
       members: group.unphasedMembers,
     });

@@ -106,7 +106,7 @@ export function useThreadHandoffBannerItem(
       variant: "info",
       icon: <MonitorUpIcon />,
       title: gt`This thread was moved here over a limited link`,
-      description: gt`Its agent can change only what ${{ origin }} started here and cannot use this machine's links, until you make it a normal thread.`,
+      description: gt`Its servant can change only what ${{ origin }} started here and cannot use this machine's links, until you make it a normal thread.`,
       ...(canAdopt
         ? {
             actions: (

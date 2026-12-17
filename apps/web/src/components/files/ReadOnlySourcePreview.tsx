@@ -9,6 +9,8 @@ import { useDiffThemeName } from "~/lib/diffRendering";
 import { isElementOfAnyWindow } from "~/lib/ownerWindow";
 import { PREFERRED_HIGHLIGHTER } from "~/lib/syntaxHighlighting";
 
+import { CodeMinimap } from "./CodeMinimap";
+
 import { FILE_LINK_REVEAL_UNSAFE_CSS, isScopedSelectAllEvent } from "./fileSurfaceChrome";
 import {
   type FileSelectionPlacement,
@@ -53,6 +55,16 @@ const READ_ONLY_SOURCE_UNSAFE_CSS = `${FILE_LINK_REVEAL_UNSAFE_CSS}
 }
 `;
 
+function hasEnoughLinesForMinimap(text: string): boolean {
+  let lines = 1;
+  let index = -1;
+  while ((index = text.indexOf("\n", index + 1)) !== -1) {
+    lines += 1;
+    if (lines >= 40) return true;
+  }
+  return false;
+}
+
 export default function ReadOnlySourcePreview(props: {
   readonly name: string;
   readonly text: string;
@@ -70,6 +82,7 @@ export default function ReadOnlySourcePreview(props: {
   const wordWrap = props.wordWrap ?? defaultWordWrap;
   const { text, onPostRender, onQuoteSelection } = props;
   const wrapper = useRef<HTMLDivElement>(null);
+  const scrollSyncFrameRef = useRef<number | null>(null);
   const [scrollContainer, setScrollContainer] = useState<HTMLElement | null>(null);
   const [selection] = useState(() => new SourceSelection());
   // CodeView only re-renders a reused item when its version changes; bump it as streaming or
@@ -105,6 +118,10 @@ export default function ReadOnlySourcePreview(props: {
     view.addEventListener("pointerup", release, true);
     view.addEventListener("pointercancel", release, true);
     return () => {
+      if (scrollSyncFrameRef.current !== null) {
+        cancelAnimationFrame(scrollSyncFrameRef.current);
+        scrollSyncFrameRef.current = null;
+      }
       doc.removeEventListener("selectionchange", sync);
       view.removeEventListener("pointerup", release, true);
       view.removeEventListener("pointercancel", release, true);
@@ -198,14 +215,20 @@ export default function ReadOnlySourcePreview(props: {
       }}
       // Scrolling unmounts rows, and a selection made in the same task has not been reported yet.
       onScrollCapture={(event) => {
-        const root = event.currentTarget.querySelector("diffs-container")?.shadowRoot;
-        if (root) selection.sync(root, text);
+        if (!selection.shouldSyncOnScroll()) return;
+        const container = event.currentTarget;
+        if (scrollSyncFrameRef.current !== null) return;
+        scrollSyncFrameRef.current = requestAnimationFrame(() => {
+          scrollSyncFrameRef.current = null;
+          const root = container.querySelector("diffs-container")?.shadowRoot;
+          if (root) selection.sync(root, text);
+        });
       }}
     >
       <div
         // Not keyed on the text: a file that grows or finishes downloading keeps its scroll position.
         key={`${props.name}:${resolvedTheme}`}
-        className="contents"
+        className="flex min-h-0 flex-1 overflow-hidden"
       >
         <StyledDiffCodeView<unknown>
           // Mounts after the diff worker pool is ready, which can be after this component commits.
@@ -225,6 +248,9 @@ export default function ReadOnlySourcePreview(props: {
             onPostRender: drawSelection,
           }}
         />
+        {hasEnoughLinesForMinimap(text) ? (
+          <CodeMinimap text={text} scrollContainer={scrollContainer} />
+        ) : null}
       </div>
       {onQuoteSelection ? (
         <FileSelectionToolbar

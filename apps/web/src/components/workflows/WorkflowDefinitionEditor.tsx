@@ -555,7 +555,7 @@ export default function WorkflowDefinitionEditor({
           {files.length === 0 ? (
             <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
               <T>
-                No workflows yet. Make the first file here, or ask an agent to write one in that
+                No workflows yet. Make the first file here, or ask an servant to write one in that
                 folder.
               </T>
             </p>

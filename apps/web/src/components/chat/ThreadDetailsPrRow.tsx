@@ -532,7 +532,7 @@ export function ThreadDetailsPrRow({
         label={
           <>
             <T>
-              Watching: the agent wakes when checks finish, someone comments, or the branch
+              Watching: the servant wakes when checks finish, someone comments, or the branch
               conflicts. Click to stop.
             </T>
           </>

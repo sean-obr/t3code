@@ -118,7 +118,7 @@ export const DESCRIPTOR_PRESETS_BY_KIND: Partial<
     },
     {
       id: "agent",
-      label: msg({ context: "model option name" })`Agent`,
+      label: msg({ context: "model option name" })`Servant`,
       type: "select",
       choices: [
         { id: "build", label: msg({ context: "OpenCode agent name" })`Build`, isDefault: true },

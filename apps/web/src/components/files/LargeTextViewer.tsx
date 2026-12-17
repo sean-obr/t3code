@@ -79,6 +79,18 @@ function rememberFirstScreen(src: string, text: string, complete: boolean) {
     recentFirstScreens.delete(recentFirstScreens.keys().next().value!);
 }
 
+const numberFormatCache = new Map<string, Intl.NumberFormat>();
+
+function getNumberFormat(locale: string | undefined) {
+  const key = locale ?? "";
+  let formatter = numberFormatCache.get(key);
+  if (!formatter) {
+    formatter = new Intl.NumberFormat(locale);
+    numberFormatCache.set(key, formatter);
+  }
+  return formatter;
+}
+
 export default function LargeTextViewer(props: {
   readonly name: string;
   readonly src?: string;
@@ -96,7 +108,7 @@ export default function LargeTextViewer(props: {
 }) {
   const gt = useGT();
   const locale = useFormattingLocale();
-  const countFormat = new Intl.NumberFormat(locale);
+  const countFormat = getNumberFormat(locale);
   const messages = useMessages();
   const readMessages = useEffectEvent(() => messages);
   const [initial] = useState(() => {

@@ -239,7 +239,7 @@ const FOLLOW_UP_ACTION_LABEL = {
 
 const FOLLOW_UP_ACTION_SUBTITLE = {
   queue: msg("Run after the current turn"),
-  steer: msg("Interrupt what the agent is doing"),
+  steer: msg("Interrupt what the servant is doing"),
   restart: msg("Start the turn over with this message"),
 } as const;
 
@@ -758,7 +758,7 @@ export const ThreadComposer = function ThreadComposer(props: ThreadComposerProps
     armAgentAwarenessLiveActivityForLocalWork({
       environmentId: props.environmentId,
       threadTitle: props.selectedThread.title,
-      projectTitle: props.environmentLabel ?? "T3 Code",
+      projectTitle: props.environmentLabel ?? "MelonBrew",
     });
   };
 
@@ -1256,7 +1256,7 @@ export const ThreadComposer = function ThreadComposer(props: ThreadComposerProps
                 {showStopAction && !dictationOwnsSend ? (
                   <ComposerActionButton
                     size={usesLargeControls ? "large" : "regular"}
-                    accessibilityLabel={gt`Stop agent`}
+                    accessibilityLabel={gt`Stop servant`}
                     icon="stop.fill"
                     variant="danger"
                     disabled={!props.canOperateThread}

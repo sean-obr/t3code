@@ -1,5 +1,7 @@
 import { buildProjectGroups } from "@t3tools/client-runtime/state/project-grouping";
+import { createGitTreeEnvironmentAtoms } from "@t3tools/client-runtime/state/gitTree";
 import { createProjectEnvironmentAtoms } from "@t3tools/client-runtime/state/projects";
+import { createUnityEnvironmentAtoms } from "@t3tools/client-runtime/state/unity";
 import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts";
 import { Atom } from "effect/reactivity";
@@ -13,6 +15,12 @@ import { environmentProjects } from "./threads.ts";
 export const projectEnvironment = createProjectEnvironmentAtoms(connectionAtomRuntime, {
   projectAtom: environmentProjects.projectAtom,
 });
+
+const unityEnvironmentAtoms = createUnityEnvironmentAtoms(connectionAtomRuntime);
+export const unityStatusQuery = unityEnvironmentAtoms.status;
+export const unityInstallBridge = unityEnvironmentAtoms.installBridge;
+
+export const gitTreeQuery = createGitTreeEnvironmentAtoms(connectionAtomRuntime).status;
 
 /** Projects across environments, grouped the way Settings → General says. */
 export const projectGroupsAtom = Atom.make((get) =>

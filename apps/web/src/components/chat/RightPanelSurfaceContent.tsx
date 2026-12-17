@@ -16,6 +16,8 @@ import { lazy, Suspense } from "react";
 import { LinkedThreadPane } from "./LinkedThreadPane";
 import SideThreadPane from "./SideThreadPane";
 import { ThreadSubagentsPanel } from "./ThreadSubagentsPanel";
+import { UnityPanel } from "../unity/UnityPanel";
+import { GitPanel } from "../git/GitPanel";
 import type { ComposerImageAttachment, DraftId } from "../../composerDraftStore";
 import type { ShortcutMatchContext } from "../../keybindings";
 import { trackRequiredChunkLoad } from "../../lib/chunkReloadGuard";
@@ -153,7 +155,7 @@ export function RightPanelSurfaceContent(props: {
         return (
           <PullRequestsUnavailableState
             title={gt`Pull requests unavailable`}
-            error={gt`Update this environment's T3 Code server to browse pull requests.`}
+            error={gt`Update this environment's melonbrew server to browse pull requests.`}
           />
         );
       }
@@ -215,7 +217,7 @@ export function RightPanelSurfaceContent(props: {
         return (
           <PullRequestsUnavailableState
             title={gt`Issues unavailable`}
-            error={gt`Update this environment's T3 Code server to browse issues.`}
+            error={gt`Update this environment's melonbrew server to browse issues.`}
           />
         );
       }
@@ -265,6 +267,27 @@ export function RightPanelSurfaceContent(props: {
       );
     case "subagents":
       return <ThreadSubagentsPanel key={scopedThreadKey(threadRef)} threadRef={threadRef} />;
+    case "unity":
+      return (
+        <UnityPanel
+          key={scopedThreadKey(threadRef)}
+          environmentId={props.environmentId}
+          projectId={props.files.projectId}
+          workspaceRoot={props.files.workspaceRoot}
+          threadRef={threadRef}
+          onOpenFile={(relativePath) => props.files.onOpenFile(relativePath)}
+        />
+      );
+    case "git":
+      return (
+        <GitPanel
+          key={scopedThreadKey(threadRef)}
+          environmentId={props.environmentId}
+          projectId={props.files.projectId}
+          workspaceRoot={props.files.workspaceRoot}
+          onOpenFile={(relativePath) => props.files.onOpenFile(relativePath)}
+        />
+      );
     case "thread":
       // Not lazy: revealing a suspended tiptap editor tears down its view and crashes the composer.
       return (

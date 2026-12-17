@@ -356,7 +356,7 @@ function PendingSecretRequest(props: {
   );
 }
 
-const FEEDBACK_TITLE = msg("Feedback for the T3 team");
+const FEEDBACK_TITLE = msg("Feedback for the Melon team");
 
 function FeedbackRequestCard(props: {
   readonly environmentId: EnvironmentId;
@@ -438,7 +438,7 @@ function PendingFeedbackRequest(props: {
     <Card>
       <View layout={{ gap: 4 }}>
         <Text fontSize={16} fontWeight="bold" color={theme.foreground}>
-          {m(msg("Send this report to the T3 team?"))}
+          {m(msg("Send this report to the Melon team?"))}
         </Text>
         <RequestNote>
           {m(
@@ -468,7 +468,7 @@ function PendingFeedbackRequest(props: {
         <RequestError message={error} />
       ) : !canAnswer ? (
         <RequestNote>
-          {m(msg("Only someone who can run agents on this machine can send or decline it."))}
+          {m(msg("Only someone who can run servants on this machine can send or decline it."))}
         </RequestNote>
       ) : null}
       <Button

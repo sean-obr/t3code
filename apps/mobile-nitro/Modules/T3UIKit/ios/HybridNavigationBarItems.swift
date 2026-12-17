@@ -1061,25 +1061,23 @@ private final class BrandTitleView: UIView {
     stack.translatesAutoresizingMaskIntoConstraints = false
     addSubview(stack)
 
-    let mark = UIImageView(image: UIImage(named: "T3Wordmark"))
-    mark.tintColor = .label
-    mark.contentMode = .scaleAspectFit
-    mark.translatesAutoresizingMaskIntoConstraints = false
-    NSLayoutConstraint.activate([
-      mark.heightAnchor.constraint(equalToConstant: 15),
-      mark.widthAnchor.constraint(equalToConstant: 15 * 94.3941 / 56.96),
-    ])
-
-    let suffix = UILabel()
-    suffix.attributedText = NSAttributedString(
-      string: "Code",
+    let mark = UILabel()
+    let brandText = NSMutableAttributedString(
+      string: "Melon",
       attributes: [
-        .font: UIFont.systemFont(ofSize: 21, weight: .medium),
-        .foregroundColor: UIColor.secondaryLabel,
-        .kern: -0.5,
+        .font: UIFont.monospacedSystemFont(ofSize: 20, weight: .bold),
+        .foregroundColor: UIColor(red: 232 / 255, green: 136 / 255, blue: 109 / 255, alpha: 1),
       ])
-    suffix.setContentHuggingPriority(.required, for: .horizontal)
-    suffix.setContentCompressionResistancePriority(.required, for: .horizontal)
+    brandText.append(
+      NSAttributedString(
+        string: "Brew",
+        attributes: [
+          .font: UIFont.monospacedSystemFont(ofSize: 20, weight: .bold),
+          .foregroundColor: UIColor(red: 190 / 255, green: 159 / 255, blue: 105 / 255, alpha: 1),
+        ]))
+    mark.attributedText = brandText
+    mark.setContentHuggingPriority(.required, for: .horizontal)
+    mark.setContentCompressionResistancePriority(.required, for: .horizontal)
 
     let badge = UILabel()
     badge.attributedText = NSAttributedString(
@@ -1106,7 +1104,6 @@ private final class BrandTitleView: UIView {
     ])
 
     stack.addArrangedSubview(mark)
-    stack.addArrangedSubview(suffix)
     stack.addArrangedSubview(pill)
 
     NSLayoutConstraint.activate([

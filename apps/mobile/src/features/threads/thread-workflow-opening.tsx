@@ -103,7 +103,7 @@ export function ThreadWorkflowOpening(props: {
       <Pressable
         key={member.id}
         accessibilityRole={threadId === null ? undefined : "link"}
-        accessibilityHint={threadId === null ? undefined : gt`Opens this agent's thread`}
+        accessibilityHint={threadId === null ? undefined : gt`Opens this servant's thread`}
         disabled={threadId === null}
         onPress={() => {
           if (threadId !== null)

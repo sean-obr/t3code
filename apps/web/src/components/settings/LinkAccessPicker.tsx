@@ -24,7 +24,7 @@ export function LinkAccessPicker({
   return (
     <div className="space-y-1.5">
       <span id={labelId} className="block text-xs font-medium">
-        <T>What agents here may do there</T>
+        <T>What servants here may do there</T>
       </span>
       <Select
         value={value}
@@ -65,7 +65,7 @@ export function LinkAccessPicker({
       <p className="text-xs text-muted-foreground">
         {m(selected.description)}{" "}
         <T>
-          An agent never gets more access there than its own mode here. Below full access, it can
+          An servant never gets more access there than its own mode here. Below full access, it can
           change only threads this link started, not that machine's own threads, projects or
           settings.
         </T>

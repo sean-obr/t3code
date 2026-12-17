@@ -584,7 +584,7 @@ function ProjectScriptEditorForm({
               }`}
             >
               <span>
-                <T>Wait for it to finish before the agent starts</T>
+                <T>Wait for it to finish before the servant starts</T>
               </span>
               <Switch
                 checked={waitForSetup}

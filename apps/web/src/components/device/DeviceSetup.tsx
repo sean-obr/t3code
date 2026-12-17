@@ -214,7 +214,7 @@ export function DeviceSetup(props: {
         description={gt`Review what runs on this environment before using simulators and emulators.`}
       >
         <WizardSteps
-          steps={[gt`Device hub`, gt`Simulators`, gt`Agent access`]}
+          steps={[gt`Device hub`, gt`Simulators`, gt`Servant access`]}
           currentStep={step}
           onStepChange={setStep}
           isStepDisabled={(requested) => busy || pending !== null || requested > step}
@@ -271,14 +271,14 @@ export function DeviceSetup(props: {
         {step === 2 ? (
           <section className="space-y-3 text-sm">
             <h3 className="font-medium">
-              <T>Allow agent control</T>
+              <T>Allow servant control</T>
             </h3>
             <div className="flex items-start justify-between gap-4">
               <p className="text-muted-foreground">{m(agentDeviceDescription)}</p>
               <Switch
                 checked={props.state.agentAccessEnabled}
                 disabled={!canConfigure || !enabled || busy || pending !== null}
-                aria-label={gt`Allow agents to control devices`}
+                aria-label={gt`Allow servants to control devices`}
                 onCheckedChange={(checked) =>
                   void update("agent", { agentAccessEnabled: Boolean(checked) })
                 }
@@ -286,7 +286,7 @@ export function DeviceSetup(props: {
             </div>
             <AgentDeviceSetupStatus state={props.state} pending={pending === "agent"} />
             <p className="text-xs text-muted-foreground">
-              <T>Leave this off to keep manual device controls without giving agents access.</T>
+              <T>Leave this off to keep manual device controls without giving servants access.</T>
             </p>
           </section>
         ) : null}
@@ -394,14 +394,14 @@ export function AgentDeviceSetupStatus(props: {
       props.state.hostStatus === "installing"
         ? props.compact
           ? gt`Installing…`
-          : gt`Installing agent tools…`
+          : gt`Installing servant tools…`
         : props.state.hostStatus === "starting"
           ? props.compact
             ? gt`Starting…`
-            : gt`Starting agent tools…`
+            : gt`Starting servant tools…`
           : props.compact
             ? gt`Updating…`
-            : gt`Updating agent access…`;
+            : gt`Updating servant access…`;
     return (
       <p role="status" className="flex items-center gap-2 text-xs text-muted-foreground">
         <Spinner size="xs" />
@@ -417,7 +417,7 @@ export function AgentDeviceSetupStatus(props: {
     return (
       <p role="status" className="flex items-center gap-2 text-xs text-muted-foreground">
         <Check className="size-3 text-success" />
-        <T>Agent tools are ready.</T>
+        <T>Servant tools are ready.</T>
       </p>
     );
   }

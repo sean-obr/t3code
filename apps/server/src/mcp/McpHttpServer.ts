@@ -124,6 +124,12 @@ import {
   DeviceScreenshotToolkit,
   DeviceStandardToolkit,
 } from "./toolkits/device/tools.ts";
+import * as UnityHandlers from "./toolkits/unity/handlers.ts";
+import {
+  UnityGameViewFrameTool,
+  UnityGameViewToolkit,
+  UnityStandardToolkit,
+} from "./toolkits/unity/tools.ts";
 import * as HtmlHandlers from "./toolkits/html/handlers.ts";
 import { MessageToolkit } from "./toolkits/message/tools.ts";
 import * as MessageHandlers from "./toolkits/message/handlers.ts";
@@ -1066,6 +1072,25 @@ const registerImageTool = Effect.fn("McpHttpServer.registerImageTool")(function*
   });
 });
 
+const registerUnityGameViewFrame = Effect.fn("McpHttpServer.registerUnityGameViewFrame")(
+  function* () {
+    const built = yield* decodeAsAdvertised(UnityGameViewToolkit);
+    yield* registerImageTool(
+      UnityGameViewFrameTool,
+      (payload) =>
+        built
+          .handle("unity_gameview_frame", payload)
+          .pipe(Stream.unwrap, Stream.run(Sink.last()), Effect.flatMap(Effect.fromOption)),
+      (effect) => effect,
+      "unity_gameview",
+      (error) =>
+        isOrchestratorMcpFailure(error)
+          ? error.message
+          : (parameterValidationMessage(error) ?? "Unity Game View capture failed."),
+    );
+  },
+);
+
 const registerDeviceScreenshot = Effect.fn("McpHttpServer.registerDeviceScreenshot")(function* () {
   const devices = yield* DeviceService.DeviceService;
   const threads = yield* ThreadManagementService.ThreadManagementService;
@@ -1358,6 +1383,7 @@ const SCREENSHOT_TOOLS: ReadonlySet<string> = new Set([
   "preview_snapshot",
   "device_screenshot",
   "html_preview",
+  "unity_gameview_frame",
 ]);
 
 /** A screenshot tool's images and details, in the shape an MCP result takes on a tool item. */
@@ -1667,6 +1693,11 @@ export const layerProjectRegistration = servedToolkitRegistration(
   ProjectHandlers.layer,
 );
 
+const layerUnityToolkit = Layer.mergeAll(
+  servedToolkitRegistration(UnityStandardToolkit, UnityHandlers.layerStandard),
+  imageToolRegistration(registerUnityGameViewFrame(), UnityHandlers.layerGameView),
+);
+
 // Reports may name any tool this server advertises, read when a report arrives.
 const layerFeedbackToolkit = servedToolkitRegistration(
   FeedbackToolkit,
@@ -1754,6 +1785,7 @@ export const layerTools = Layer.mergeAll(
   layerPullRequestsToolkit,
   layerIssuesToolkit,
   layerDeviceToolkit,
+  layerUnityToolkit,
   layerHtmlToolkit,
   layerMessageToolkit,
 );

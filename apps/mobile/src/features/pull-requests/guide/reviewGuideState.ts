@@ -20,7 +20,7 @@ export function guideNoticeState(
       kind: "writing" as const,
       title: resolve(msg("Rewriting guide")),
       description: guide
-        ? resolve(msg("You can keep reading this guide while the agent writes the update."))
+        ? resolve(msg("You can keep reading this guide while the servant writes the update."))
         : resolve(
             msg(
               "An agent is reading the change and writing the tour. You can leave and come back when it’s ready.",

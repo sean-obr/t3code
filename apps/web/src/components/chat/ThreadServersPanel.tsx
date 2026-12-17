@@ -229,7 +229,7 @@ function ThreadServersList(props: ThreadServersPanelProps) {
                             })`Forwarded to :${{ port: forward.localPort }}`
                           : null,
                         server.terminal === null
-                          ? gt({ context: "who started a dev server" })`Agent`
+                          ? gt({ context: "who started a dev server" })`Servant`
                           : gt({ context: "who started a dev server" })`Terminal`,
                         server.processName,
                       ]

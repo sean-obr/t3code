@@ -92,11 +92,20 @@ export default function VirtualTablePreview(props: {
       ref={ref}
       className="relative min-h-0 flex-1 overflow-x-auto contain-strict"
       onScroll={(event) => {
-        event.currentTarget.style.setProperty(
-          "--preview-scroll-left",
-          `${event.currentTarget.scrollLeft}px`,
+        const nextLeft = event.currentTarget.scrollLeft;
+        event.currentTarget.style.setProperty("--preview-scroll-left", `${nextLeft}px`);
+        if (props.source) return;
+        const nextFirst = Math.max(
+          0,
+          sizes.findIndex((_, column) => offsets[column + 1]! > nextLeft - rowHeader) - 1,
         );
-        setLeft(event.currentTarget.scrollLeft);
+        const nextLast = Math.min(
+          props.columns,
+          offsets.findIndex((value) => value >= nextLeft + width - rowHeader) + 1 || props.columns,
+        );
+        if (nextFirst !== firstColumn || nextLast !== lastColumn) {
+          setLeft(nextLeft);
+        }
       }}
     >
       {props.header && props.columns <= 30 && remeasure && width > 0 ? (

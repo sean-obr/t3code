@@ -230,6 +230,8 @@ import { matchInlineSkills } from "@t3tools/shared/inlineSkills";
 import { collectComposerModelMentions } from "@t3tools/client-runtime/composer-model-mentions";
 import { splitMarkdownStreamBlocks, type MarkdownStreamBlocks } from "./chat/markdownStreamBlocks";
 import { MarkdownMermaidCodeBlock } from "./chat/MarkdownMermaidCodeBlock";
+import { MarkdownShaderCodeBlock, ReferencedWebGlShaderCard } from "./chat/MarkdownShaderCodeBlock";
+import { looksLikeWebGlFragmentShader } from "./chat/WebGlShaderPreview";
 import { MarkdownTable } from "./chat/MarkdownTable";
 import { MarkdownDetails } from "./chat/MarkdownDetails";
 import {
@@ -1507,12 +1509,61 @@ const CHAT_MARKDOWN_COMPONENTS = {
     }
     return <div {...props}>{children}</div>;
   },
-  p: function MarkdownParagraph({ node: _node, children, ...props }) {
-    const { skills, threadRef, environmentId } = use(ChatMarkdownRendererContext);
+  p: function MarkdownParagraph({ node, children, ...props }) {
+    const {
+      skills,
+      threadRef,
+      environmentId,
+      cwd,
+      resolvedTheme,
+      markdownFileLinkMetaByHref,
+      inlineCodeFileLinkMetaByText,
+    } = use(ChatMarkdownRendererContext);
+
+    const referencedShaderPaths: Array<string> = [];
+    if (cwd && threadRef && node && Array.isArray(node.children)) {
+      const seen = new Set<string>();
+      const maybeAddShaderPath = (filePath: string | undefined) => {
+        if (!filePath || !/\.(?:glsl|frag|fs|webgl|shader)$/i.test(filePath)) return;
+        const rel = workspaceRelativeFilePath(filePath, cwd);
+        if (!rel || seen.has(rel)) return;
+        seen.add(rel);
+        referencedShaderPaths.push(rel);
+      };
+      for (const child of node.children) {
+        if (child.type !== "element") continue;
+        if (child.tagName === "a") {
+          const href = typeof child.properties?.href === "string" ? child.properties.href : "";
+          const meta = href
+            ? markdownFileLinkMetaByHref.get(normalizeMarkdownLinkHrefKey(href))
+            : undefined;
+          maybeAddShaderPath(meta?.filePath);
+        } else if (child.tagName === "code") {
+          const textNode = child.children?.[0];
+          const spanText = textNode?.type === "text" ? textNode.value : "";
+          const meta = spanText ? inlineCodeFileLinkMetaByText.get(spanText) : undefined;
+          maybeAddShaderPath(meta?.filePath);
+        }
+      }
+    }
+
     return (
-      <p {...props}>
-        {renderSkillInlineMarkdownChildren(children, skills, threadRef, environmentId)}
-      </p>
+      <>
+        <p {...props}>
+          {renderSkillInlineMarkdownChildren(children, skills, threadRef, environmentId)}
+        </p>
+        {cwd && threadRef
+          ? referencedShaderPaths.map((relativePath) => (
+              <ReferencedWebGlShaderCard
+                key={relativePath}
+                environmentId={threadRef.environmentId}
+                cwd={cwd}
+                relativePath={relativePath}
+                theme={resolvedTheme}
+              />
+            ))
+          : null}
+      </>
     );
   },
   blockquote: function MarkdownBlockquote({ node: _node, children, ...props }) {
@@ -2254,6 +2305,19 @@ const CHAT_MARKDOWN_COMPONENTS = {
         </Suspense>
       </RenderErrorBoundary>
     );
+    if (looksLikeWebGlFragmentShader(language, codeBlock.code)) {
+      return (
+        <MarkdownShaderCodeBlock
+          code={codeBlock.code}
+          language={language}
+          fenceTitle={fenceTitle}
+          theme={resolvedTheme}
+          isStreaming={isStreaming && !isClosedCodeFence(node, text, codeBlock.code)}
+        >
+          {highlightedCode}
+        </MarkdownShaderCodeBlock>
+      );
+    }
     if (language === "mermaid") {
       return (
         <MarkdownMermaidCodeBlock

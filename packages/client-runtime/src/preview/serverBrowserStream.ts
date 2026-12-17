@@ -42,7 +42,7 @@ export const previewStreamControlLabel = (
       : control.controller === "you"
         ? resolve(msg("You have control"))
         : control.controller === "agent"
-          ? resolve(msg("Agent has control"))
+          ? resolve(msg("Servant has control"))
           : control.controller === "another-viewer"
             ? resolve(msg("Another viewer has control"))
             : resolve(msg({ context: "preview stream status, viewing without control" })`Watching`);

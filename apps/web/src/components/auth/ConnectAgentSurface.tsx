@@ -234,7 +234,7 @@ export function McpConsent({
       <StandalonePage>
         <ConnectAgentHeading
           title={gt`Checking the sign-in request`}
-          description={gt`One moment while this environment verifies the agent's request.`}
+          description={gt`One moment while this environment verifies the servant's request.`}
         />
         <Spinner className="mt-6" size="lg" tone="muted" />
       </StandalonePage>
@@ -273,7 +273,7 @@ export function McpConsent({
         description={
           environmentLabel ? (
             <T>
-              This agent wants to use the threads in every project on{" "}
+              This servant wants to use the threads in every project on{" "}
               <span className="font-medium text-foreground">
                 <Var>{environmentLabel}</Var>
               </span>{" "}
@@ -281,7 +281,7 @@ export function McpConsent({
             </T>
           ) : (
             <T>
-              This agent wants to use the threads in every project on{" "}
+              This servant wants to use the threads in every project on{" "}
               <span className="font-medium text-foreground">
                 <Var>{environmentLabel ?? details.environmentHost}</Var>
               </span>
@@ -353,7 +353,7 @@ export function McpConsent({
             />
             <p className="text-xs text-muted-foreground">
               <T>
-                Get one from Use T3 Code in another app (MCP), Settings → Sharing & access, or{" "}
+                Get one from Use melonbrew in another app (MCP), Settings → Sharing & access, or{" "}
                 <code>t3 auth pairing create</code> on this machine.
               </T>
             </p>
@@ -433,7 +433,7 @@ function ConnectAgentHeading({
 }) {
   const gt = useGT();
   return (
-    <StandalonePageHeader context={gt`Agent sign-in`} title={title} description={description} />
+    <StandalonePageHeader context={gt`Servant sign-in`} title={title} description={description} />
   );
 }
 

@@ -16,6 +16,7 @@ import {
   T3_CHAT_THEME,
   T3_CODE_LIGHT_THEME_COLORS,
   T3_CODE_DARK_THEME_COLORS,
+  T3_CODE_THEME_SYNTAX,
   RESERVED_THEME_IDS,
   THEME_COLOR_ROLES,
   type ThemeAppearance,
@@ -94,7 +95,7 @@ const themePreviewListeners = new Set<() => void>();
 let themePreviewAppearance: ThemeAppearance | null = null;
 
 const themeSyntaxListeners = new Set<() => void>();
-let appliedThemeSyntax: ThemeDefinition["syntax"];
+let appliedThemeSyntax: ThemeDefinition["syntax"] = T3_CODE_THEME_SYNTAX;
 
 export function getAppliedThemeSyntax(appearance: ThemeAppearance): ThemeSyntax | undefined {
   return appliedThemeSyntax?.[appearance];
@@ -1824,7 +1825,7 @@ export function applyThemePalette(theme: ThemePreference, appearance?: ThemeAppe
 
   setThemePreviewAppearance(null);
   const palette = getThemeDefinition(theme);
-  setAppliedThemeSyntax(palette?.syntax);
+  setAppliedThemeSyntax(palette ? palette.syntax : T3_CODE_THEME_SYNTAX);
   applyThemeCss(palette?.css);
   applyThemeBackground(palette?.id);
 

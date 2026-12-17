@@ -45,6 +45,7 @@ import {
 import { CSS } from "@dnd-kit/utilities";
 import {
   Bot,
+  Box,
   CircleDotIcon,
   Smartphone,
   ChevronDown,
@@ -52,6 +53,7 @@ import {
   ChevronRight,
   FileDiff,
   Files,
+  GitBranch,
   Globe2,
   MessagesSquare,
   Plus,
@@ -218,7 +220,7 @@ function shouldOpenDefaultBrowserProfileFromMenuClick(pointerType: string | unde
 }
 
 const SURFACE_DISABLED_REASONS = {
-  browser: msg("Browser previews are only available in the T3 Code desktop app."),
+  browser: msg("Browser previews are only available in the melonbrew desktop app."),
   terminal: msg("Terminal surfaces are only available from a project thread."),
   files: msg("Files are only available when a project is open."),
   diff: msg("Diff is only available for server threads in Git repositories."),
@@ -683,6 +685,10 @@ function surfaceTitle(
       return resolve(msg("Linked items"));
     case "subagents":
       return resolve(msg("Subagents"));
+    case "unity":
+      return resolve(msg("Unity"));
+    case "git":
+      return resolve(msg("Git"));
     case "issue":
       // A git host numbers its issues; a tracker with keys of its own, such as Linear, names them.
       return /^\d+$/.test(surface.key) ? `#${surface.key}` : surface.key;
@@ -800,6 +806,10 @@ function SurfaceIcon({
           ) : null}
         </>
       );
+    case "unity":
+      return <Box className="size-3 shrink-0" />;
+    case "git":
+      return <GitBranch className="size-3 shrink-0" />;
     case "issue":
       return <IssueSurfaceIcon surface={surface} environmentId={environmentId} />;
     case "thread":

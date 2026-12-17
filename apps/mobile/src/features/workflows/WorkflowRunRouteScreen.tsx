@@ -160,7 +160,7 @@ function QuestionCard(props: {
         {thread === null || props.onOpenThread === null ? null : (
           <Button
             tone="text"
-            label={gt`Ask the agent first`}
+            label={gt`Ask the servant first`}
             onPress={() => props.onOpenThread?.(thread)}
           />
         )}
@@ -220,7 +220,7 @@ function RunBody(props: { readonly environmentId: EnvironmentId; readonly node: 
         new Promise<void>((done) =>
           Dialog.alert(
             gt`Cancel this run?`,
-            gt`Its agents stop and the run cannot be resumed.`,
+            gt`Its servants stop and the run cannot be resumed.`,
             [
               { text: gt`Keep it`, style: "cancel", onPress: () => done() },
               {

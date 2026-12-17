@@ -135,6 +135,8 @@ import { ThreadBrowserFloat } from "../browser/ThreadBrowserFloat.tsx";
 import { DevicePreviewScreen } from "../devices/DevicePreviewScreen.tsx";
 import { ThreadFilesInspectorPane } from "../files/FilesScreen.tsx";
 import { useThreadWorkspace } from "../files/threadWorkspace.ts";
+import { hasUnityProjectOrRuntime } from "@t3tools/client-runtime/state/unity";
+import { unityStatusQuery } from "../../state/projects.ts";
 import { useHardwareKeyboardCommand } from "../keyboard/hardwareKeyboardCommands.ts";
 import { prewarmMarkdown } from "../markdown/Markdown.tsx";
 import { PendingReviewComments } from "../review/PendingReviewComments.tsx";
@@ -474,7 +476,7 @@ export function ThreadScreen(props?: { readonly inspectorPreview?: ThreadInspect
     if (runId === null) return;
     if (!confirmedStopRunIds.current.has(runId)) {
       const confirmed = await confirm({
-        title: m(msg("Stop agent?")),
+        title: m(msg("Stop servant?")),
         message: m(msg`Stop ${{ label: shell?.title ?? params.title }}?`),
         confirmText: m(msg({ context: "verb, confirm button" })`Stop`),
         destructive: true,
@@ -551,6 +553,17 @@ export function ThreadScreen(props?: { readonly inspectorPreview?: ThreadInspect
   const hostPressure = useThreadHostPressureNote(environmentId, threadId);
 
   const { cwd } = useThreadWorkspace(threadRef);
+  const unityStatusResult = useAtomValue(
+    unityStatusQuery({
+      environmentId,
+      input: {
+        ...(cwd ? { projectCwd: cwd } : {}),
+        ...(projectId ? { projectId } : {}),
+      },
+    }),
+  );
+  const unityStatus = AsyncResult.isSuccess(unityStatusResult) ? unityStatusResult.value : null;
+  const showUnityAction = hasUnityProjectOrRuntime(unityStatus) && inspectorPreview === undefined;
   const activeInspectorMode: ThreadInspectorMode = (() => {
     if (chosenInspectorMode !== null) {
       if (chosenInspectorMode === "files" && cwd === null) return "git";
@@ -758,7 +771,7 @@ export function ThreadScreen(props?: { readonly inspectorPreview?: ThreadInspect
       ? [
           {
             id: "thread-agents",
-            title: m(msg("Agents")),
+            title: m(msg("Servants")),
             icon: "person.2",
             onPress: openAgents,
           },
@@ -923,7 +936,7 @@ export function ThreadScreen(props?: { readonly inspectorPreview?: ThreadInspect
           },
           {
             key: "agents",
-            title: m(msg("Agents")),
+            title: m(msg("Servants")),
             render: () => (
               <ThreadInspectorPreviewContext.Provider
                 value={canUseInspectorColumn ? openInspectorPreview : null}
@@ -1071,7 +1084,7 @@ export function ThreadScreen(props?: { readonly inspectorPreview?: ThreadInspect
       : [
           {
             id: "back-to-agents",
-            title: m(msg("Agents")),
+            title: m(msg("Servants")),
             systemImage: "chevron.left",
           },
         ]),
@@ -1112,6 +1125,16 @@ export function ThreadScreen(props?: { readonly inspectorPreview?: ThreadInspect
               msg`${plural({ count: browserTabCount }, { "=1": "View browser", other: part`View ${{ count: browserTabCount }} browser tabs` })}`,
             ),
             systemImage: "globe",
+          },
+        ]
+      : []),
+    ...(showUnityAction ? [{ id: "unity", title: m(msg("Unity")), systemImage: "cube" }] : []),
+    ...(cwd !== null && inspectorPreview === undefined
+      ? [
+          {
+            id: "git-tree",
+            title: m(msg("Git tree")),
+            systemImage: "point.topleft.down.curvedto.point.bottomright.up",
           },
         ]
       : []),
@@ -1354,6 +1377,10 @@ export function ThreadScreen(props?: { readonly inspectorPreview?: ThreadInspect
                     } else if (id === "git") {
                       if (canUseInspector) toggleInspectorMode("git");
                       else navigation.push("GitOverview", { environmentId, threadId });
+                    } else if (id === "unity") {
+                      navigation.push("ThreadUnity", { environmentId, threadId });
+                    } else if (id === "git-tree") {
+                      navigation.push("ThreadGitTree", { environmentId, threadId });
                     } else if (id === "terminal") {
                       if (canUseInspectorColumn) toggleInspectorMode("terminal");
                       else navigation.push("ThreadTerminal", { environmentId, threadId });
@@ -2083,7 +2110,9 @@ function EmptyThreadPlaceholder(props: { readonly left: number; readonly right: 
         numberOfLines={0}
         layout={{ maxWidth: 320 }}
       >
-        {m(msg("Ask the agent to inspect the repo, run a command, or continue the active thread."))}
+        {m(
+          msg("Ask the servant to inspect the repo, run a command, or continue the active thread."),
+        )}
       </Text>
     </View>
   );

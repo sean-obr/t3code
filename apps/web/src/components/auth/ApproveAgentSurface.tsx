@@ -117,7 +117,7 @@ export function ApproveAgentSurface() {
     return (
       <Message
         title={gt`Open this page in its own window`}
-        description={gt`For your safety, agent sign-ins cannot be approved inside another site.`}
+        description={gt`For your safety, servant sign-ins cannot be approved inside another site.`}
       />
     );
   }
@@ -126,7 +126,7 @@ export function ApproveAgentSurface() {
     return (
       <Message
         title={gt`Could not load sign-in`}
-        description={gt`T3 Connect sign-in did not load. Check your connection, then try again.`}
+        description={gt`Melon Connect sign-in did not load. Check your connection, then try again.`}
       >
         <div className="mt-6">
           <Button type="button" onClick={retryClerkLoad}>
@@ -141,8 +141,8 @@ export function ApproveAgentSurface() {
     return (
       <StandalonePage>
         <StandalonePageHeader
-          context={gt`Agent sign-in`}
-          title={gt`Connecting to T3 Connect`}
+          context={gt`Servant sign-in`}
+          title={gt`Connecting to Melon Connect`}
           description={gt`One moment while your account loads.`}
         />
         <Spinner className="mt-6" size="lg" tone="muted" />
@@ -154,7 +154,7 @@ export function ApproveAgentSurface() {
     return (
       <Message
         title={gt`Sign in to approve`}
-        description={gt`Sign in to T3 Connect with the account this environment is linked to.`}
+        description={gt`Sign in to Melon Connect with the account this environment is linked to.`}
       >
         <div className="mt-6">
           <Button type="button" onClick={openSignIn}>
@@ -212,7 +212,7 @@ function Message({
   const gt = useGT();
   return (
     <StandalonePage>
-      <StandalonePageHeader context={gt`Agent sign-in`} title={title} description={description} />
+      <StandalonePageHeader context={gt`Servant sign-in`} title={title} description={description} />
       {children}
     </StandalonePage>
   );

@@ -169,7 +169,7 @@ export function AcpRegistrySearchStep({
   return (
     <section className="grid gap-3" aria-labelledby="acp-registry-search-heading">
       <h3 className="sr-only" id="acp-registry-search-heading">
-        <T>Choose an agent</T>
+        <T>Choose an servant</T>
       </h3>
 
       <form className="flex flex-wrap items-center gap-2" onSubmit={handleSearch}>
@@ -194,7 +194,7 @@ export function AcpRegistrySearchStep({
               event.preventDefault();
               if (query) registry.type("");
             }}
-            placeholder={gt`Search agents…`}
+            placeholder={gt`Search servants…`}
             role="searchbox"
             size="sm"
             type="text"
@@ -255,7 +255,7 @@ export function AcpRegistrySearchStep({
         results.length === 0 ? (
           <div className="flex min-h-28 flex-col items-center justify-center rounded-2xl border border-dashed px-4 text-center">
             <p className="text-sm font-medium">
-              <T>No compatible agents found</T>
+              <T>No compatible servants found</T>
             </p>
             <p className="mt-1 text-xs text-muted-foreground">
               <T>Try a broader search.</T>

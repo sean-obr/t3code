@@ -38,7 +38,10 @@ export function FileMarkdownPreview(props: {
       imageBaseDir={imageBaseDir}
       threadRef={props.threadRef}
       workspaceMutationId={props.workspaceMutationId}
-      className={props.className ?? "mx-auto max-w-4xl px-6 py-5"}
+      className={
+        props.className ??
+        "jetbrains-markdown-preview mx-auto max-w-4xl px-8 py-6 text-[14px] leading-relaxed"
+      }
       {...(props.extensions ? { extensions: props.extensions } : {})}
       onTaskListChange={props.onTaskListChange}
     />

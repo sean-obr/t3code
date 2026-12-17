@@ -328,6 +328,14 @@
       "types": "./src/state/git.ts",
       "default": "./src/state/git.ts"
     },
+    "./state/gitTree": {
+      "types": "./src/state/gitTree.ts",
+      "default": "./src/state/gitTree.ts"
+    },
+    "./state/unity": {
+      "types": "./src/state/unity.ts",
+      "default": "./src/state/unity.ts"
+    },
     "./state/command-output": {
       "types": "./src/state/commandOutput.ts",
       "default": "./src/state/commandOutput.ts"

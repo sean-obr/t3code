@@ -146,7 +146,7 @@ export function SimlockDeviceHostEditor(props: {
             <DialogTitle>{props.isNew ? gt`Add Simlock host` : gt`Edit Simlock host`}</DialogTitle>
             <DialogDescription>
               {several
-                ? gt`Each selected environment's server leases devices from your Simlock gateway with its own agent token, and releases them when they close.`
+                ? gt`Each selected environment's server leases devices from your Simlock gateway with its own servant token, and releases them when they close.`
                 : gt`The environment's server leases devices from your Simlock gateway and releases them when they close.`}
             </DialogDescription>
           </DialogHeader>
@@ -191,7 +191,9 @@ export function SimlockDeviceHostEditor(props: {
                   hostId={props.isNew ? null : props.host.id}
                   gatewayUrl={checkUrl}
                   label={
-                    several ? gt`Agent token · ${{ label: environment.label }}` : gt`Agent token`
+                    several
+                      ? gt`Servant token · ${{ label: environment.label }}`
+                      : gt`Servant token`
                   }
                   token={tokens.get(environment.environmentId) ?? { kind: "cleared" }}
                   saved={savedValue(environment)}
@@ -213,7 +215,7 @@ export function SimlockDeviceHostEditor(props: {
                 {several ? (
                   <T>
                     Leases, drives, and streams devices. Create one per environment with{" "}
-                    <code>simlock --gateway token create --role agent</code>, or leave it blank to
+                    <code>simlock --gateway token create --role servant</code>, or leave it blank to
                     add it later. A blank token uses the machine's{" "}
                     <code>AGENT_DEVICE_DAEMON_AUTH_TOKEN</code> when its{" "}
                     <code>AGENT_DEVICE_DAEMON_BASE_URL</code> is this gateway.
@@ -221,7 +223,7 @@ export function SimlockDeviceHostEditor(props: {
                 ) : (
                   <T>
                     Leases, drives, and streams devices. Create one with{" "}
-                    <code>simlock --gateway token create --role agent</code>, or leave it blank to
+                    <code>simlock --gateway token create --role servant</code>, or leave it blank to
                     add it later. A blank token uses the machine's{" "}
                     <code>AGENT_DEVICE_DAEMON_AUTH_TOKEN</code> when its{" "}
                     <code>AGENT_DEVICE_DAEMON_BASE_URL</code> is this gateway.
@@ -327,7 +329,7 @@ function SimlockTokenField(props: {
         <SecretSourceInput
           key={inputKey}
           id={id}
-          aria-label={gt`Agent token`}
+          aria-label={gt`Servant token`}
           environmentId={props.environmentId}
           className="min-w-0 flex-1"
           configured={props.token.kind === "saved" && typeof props.saved === "string"}
@@ -367,7 +369,7 @@ function SimlockTokenField(props: {
             type="button"
             size="icon-sm"
             variant="ghost-destructive"
-            aria-label={gt`Clear agent token`}
+            aria-label={gt`Clear servant token`}
             disabled={props.busy}
             onClick={() => {
               props.onChange({ kind: "cleared" });

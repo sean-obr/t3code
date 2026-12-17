@@ -62,7 +62,7 @@ const stageLabels = {
   checkout: msg("Check out files"),
   submodules: msg("Init submodules"),
   "setup-script": msg("Run setup script"),
-  agent: msg("Start agent"),
+  agent: msg("Start servant"),
 } as const satisfies Record<WorktreeSetupStage["id"], string>;
 
 const icons: Record<WorktreeSetupStage["status"], AppSymbolName> = {

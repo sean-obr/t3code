@@ -17,7 +17,7 @@ export function resolveUserMessageIntentBadge(
     return {
       label: resolve(msg("Steer · waiting to be read")),
       accessibilityLabel: resolve(
-        msg("Steer waiting for the agent to read it after the running command finishes"),
+        msg("Steer waiting for the servant to read it after the running command finishes"),
       ),
     };
   }

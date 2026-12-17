@@ -1324,7 +1324,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
     isFileDragOver && "ring-1 ring-inset ring-primary/70",
     isFileDragOver && !props.isActive && !isSelected && "bg-sidebar-row-hover",
     props.sortable?.isDragging &&
-      "bg-sidebar bg-linear-to-b from-sidebar-row-active to-sidebar-row-active text-sidebar-foreground opacity-100 shadow-lg",
+      "bg-sidebar bg-linear-to-b from-sidebar-row-active to-sidebar-row-active text-sidebar-foreground opacity-100 scale-[1.015] shadow-xl",
   );
   const sortable = props.sortable;
   const sortableRootProps = sortable
@@ -1334,7 +1334,11 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
           transform: props.followsGroupDrag
             ? `translate3d(0, var(${SIDEBAR_GROUP_DRAG_OFFSET}, 0px), 0)`
             : CSS.Translate.toString(sortable.transform),
-          transition: props.followsGroupDrag ? "none" : sortable.transition,
+          transition: props.followsGroupDrag
+            ? "none"
+            : sortable.isDragging
+              ? "transform 95ms cubic-bezier(0.22, 1, 0.36, 1)"
+              : sortable.transition,
           // A zero-height boundary also makes dnd-kit scale the source to
           // zero. Only projected peers use scaleY as a visibility sentinel.
           visibility:

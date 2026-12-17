@@ -375,6 +375,11 @@ const T3_MCP_TOOL_DEFINITIONS = {
     "device",
   ),
   device_close: tool(["Close", "Closing", "Closed", "a device"], "device", "device"),
+  unity_playmode_logs: tool(["Read", "Reading", "Read", "Unity Play Mode logs"], "thread-read"),
+  unity_gameview_frame: tool(
+    ["Capture", "Capturing", "Captured", "Unity Game View frame"],
+    "device",
+  ),
   run_scheduled_task_now: tool(
     ["Run", "Running", "Requested a run of", "a scheduled task"],
     "schedule-run",

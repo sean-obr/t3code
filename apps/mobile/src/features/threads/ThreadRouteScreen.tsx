@@ -31,7 +31,7 @@ import {
 import { msg, useGT, useMessages } from "gt-react-native";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
-import { Atom } from "effect/reactivity";
+import { AsyncResult, Atom } from "effect/reactivity";
 import { useAtomValue } from "@effect/atom-react";
 import {
   AuthOrchestrationOperateScope,
@@ -41,7 +41,9 @@ import {
   EnvironmentId,
   isProviderNativeSubagentThread,
   MessageId,
+  parseTerminalSshTargetInput,
   type RunId,
+  type TerminalSshTarget,
   ThreadId,
   type ProjectScript,
 } from "@t3tools/contracts";
@@ -78,6 +80,7 @@ import { runtimeConnectionErrorText } from "../connection/environmentStatusText"
 import { useRetryEnvironment } from "../connection/useRetryEnvironment";
 import { useEnvironmentPresentation } from "../../state/presentation";
 import { useRemoteEnvironmentRuntime } from "../../state/use-remote-environment-registry";
+import { terminalEnvironment } from "../../state/terminal";
 import { useKnownTerminalSessions } from "../../state/use-terminal-session";
 import { uuidv4 } from "../../lib/uuid";
 import {
@@ -948,6 +951,15 @@ function ThreadRouteContent(
     environmentId: selectedThread?.environmentId ?? null,
     threadId: selectedThread?.id ?? null,
   });
+  const sshHostsResult = useAtomValue(
+    selectedThread
+      ? terminalEnvironment.discoverSshHosts({
+          environmentId: selectedThread.environmentId,
+          input: undefined,
+        })
+      : Atom.make(AsyncResult.initial()),
+  );
+  const discoveredSshHosts = AsyncResult.getOrElse(sshHostsResult, () => []);
   const terminalMenuSessions = buildTerminalMenuSessions(
     {
       knownSessions: knownTerminalSessions ?? [],
@@ -1149,7 +1161,7 @@ function ThreadRouteContent(
     armAgentAwarenessLiveActivityForLocalWork({
       environmentId: selectedThread.environmentId,
       threadTitle: selectedThread.title,
-      projectTitle: selectedEnvironmentConnection?.environmentLabel ?? "T3 Code",
+      projectTitle: selectedEnvironmentConnection?.environmentLabel ?? "MelonBrew",
     });
   };
 
@@ -1191,6 +1203,97 @@ function ThreadRouteContent(
       threadId: String(selectedThread.id),
       terminalId: nextId,
     });
+  };
+
+  const launchSshTarget = (sshTarget: TerminalSshTarget) => {
+    if (
+      !selectedThread ||
+      !selectedThreadProject?.workspaceRoot ||
+      !readEnvironmentScope(selectedThread.environmentId, AuthTerminalOperateScope)
+    ) {
+      return;
+    }
+    const targetTerminalId = nextOpenTerminalId({
+      listedTerminalIds: terminalMenuSessions.map((session) => session.terminalId),
+      ...(knownTerminalSessions === null ||
+      !readEnvironmentScope(selectedThread.environmentId, AuthTerminalReadScope)
+        ? { uniqueSuffix: uuidv4() }
+        : {}),
+    });
+    const preferredWorktreePath = resolvePreferredThreadWorktreePath({
+      threadShellWorktreePath: selectedThread.worktreePath ?? null,
+      threadDetailWorktreePath: selectedThreadDetailWorktreePath,
+    });
+    const cwd = projectScriptCwd({
+      project: { cwd: selectedThreadProject.workspaceRoot },
+      worktreePath: preferredWorktreePath,
+    });
+    stagePendingTerminalLaunch({
+      target: {
+        environmentId: selectedThread.environmentId,
+        threadId: selectedThread.id,
+        terminalId: targetTerminalId,
+      },
+      launch: {
+        cwd,
+        worktreePath: preferredWorktreePath,
+        sshTarget,
+      },
+    });
+    void navigation.navigate("ThreadTerminal", {
+      environmentId: String(selectedThread.environmentId),
+      threadId: String(selectedThread.id),
+      terminalId: targetTerminalId,
+    });
+  };
+
+  const promptCustomSshTarget = () => {
+    void Dialog.prompt({
+      title: gt`SSH Console`,
+      message: gt`Enter [user@]host[:port]`,
+      initialValue: "",
+      confirmText: gt`Connect`,
+      onConfirm: (raw) => {
+        const sshTarget = parseTerminalSshTargetInput(raw);
+        if (sshTarget === null) {
+          Dialog.alert(
+            gt`Invalid SSH host`,
+            gt`Enter a host such as user@example.com or example.com:2222.`,
+          );
+          return;
+        }
+        launchSshTarget(sshTarget);
+      },
+    });
+  };
+
+  const handleOpenSshConsole = () => {
+    if (
+      !selectedThread ||
+      !selectedThreadProject?.workspaceRoot ||
+      !readEnvironmentScope(selectedThread.environmentId, AuthTerminalOperateScope)
+    ) {
+      return;
+    }
+    if (discoveredSshHosts.length === 0) {
+      promptCustomSshTarget();
+      return;
+    }
+    void Dialog.choose(gt`SSH Console`, [
+      ...discoveredSshHosts.map((host) => ({
+        text: host.username ? `${host.username}@${host.alias}` : host.alias,
+        onPress: () =>
+          launchSshTarget({
+            host: host.alias.trim() || host.hostname,
+            ...(host.username ? { username: host.username } : {}),
+            ...(host.port !== null ? { port: host.port } : {}),
+          }),
+      })),
+      {
+        text: gt`Custom host...`,
+        onPress: promptCustomSshTarget,
+      },
+    ]);
   };
 
   const handleRunProjectScript = async (script: ProjectScript) => {
@@ -1271,6 +1374,7 @@ function ThreadRouteContent(
     terminalSessions: terminalMenuSessions,
     onOpenTerminal: handleOpenTerminal,
     onOpenNewTerminal: handleOpenNewTerminal,
+    onOpenSshConsole: handleOpenSshConsole,
     onRunProjectScript: handleRunProjectScript,
     onPull: gitActions.onPullSelectedThreadBranch,
     onRunAction: gitActions.onRunSelectedThreadGitAction,
@@ -1380,7 +1484,7 @@ function ThreadRouteContent(
       return;
     }
     Dialog.confirm({
-      title: gt`Stop agent?`,
+      title: gt`Stop servant?`,
       message: gt`Stop ${{ label: selectedThread.title }}?`,
       confirmText: gt({ context: "verb, confirm button" })`Stop`,
       destructive: true,
@@ -1431,7 +1535,7 @@ function ThreadRouteContent(
     armAgentAwarenessLiveActivityForLocalWork({
       environmentId: selectedThread.environmentId,
       threadTitle: selectedThread.title,
-      projectTitle: selectedEnvironmentConnection?.environmentLabel ?? "T3 Code",
+      projectTitle: selectedEnvironmentConnection?.environmentLabel ?? "MelonBrew",
     });
     navigation.dispatch(
       StackActions.replace("Thread", {
@@ -1551,7 +1655,7 @@ function ThreadRouteContent(
   if (hasSubagents && !props.inspectorPresentation) {
     activityItems.push({
       id: "thread-agents",
-      title: gt`Agents`,
+      title: gt`Servants`,
       icon: "person.2",
       onPress: handleOpenAgentsInspector,
     });

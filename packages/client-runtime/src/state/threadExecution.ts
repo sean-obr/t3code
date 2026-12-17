@@ -461,6 +461,7 @@ export function deriveResumableRunId(
     "runs" | "turnItems" | "attempts" | "providerTurns" | "providerThreads" | "providerSessions"
   >,
   runtime: Pick<ThreadStructureRuntime, "lastErrorClass"> | null,
+  targetInstanceId?: ProviderInstanceId | null,
 ): RunId | null {
   const run = latestExecutedRun(projection.runs);
   const resumable =
@@ -470,7 +471,9 @@ export function deriveResumableRunId(
       latestRootProviderFailure(run, projection.turnItems)?.class === "usage_limit");
   if (!resumable) return null;
   // Without native resume the server can only resend a message the provider never received.
+  // Resuming on another provider hands it the thread's history instead, so it needs neither.
   if (
+    (targetInstanceId == null || targetInstanceId === run.providerInstanceId) &&
     runProviderSession(projection, run)?.capabilities.turns.supportsNativeResume === false &&
     unsentManualContinuationSource({ manualContinuationOfRunId: run.id }, projection) === undefined
   ) {

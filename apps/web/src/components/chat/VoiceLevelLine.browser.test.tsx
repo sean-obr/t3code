@@ -15,6 +15,14 @@ it("draws a new level when notified, without a render", async () => {
   );
   const canvas = screen.container.querySelector("canvas")!;
   const inked = () => {
+    const gl = canvas.getContext("webgl");
+    if (gl) {
+      const data = new Uint8Array(canvas.width * canvas.height * 4);
+      gl.readPixels(0, 0, canvas.width, canvas.height, gl.RGBA, gl.UNSIGNED_BYTE, data);
+      let alpha = 0;
+      for (let index = 3; index < data.length; index += 4) alpha += data[index]!;
+      return alpha;
+    }
     const { data } = canvas.getContext("2d")!.getImageData(0, 0, canvas.width, canvas.height);
     let alpha = 0;
     for (let index = 3; index < data.length; index += 4) alpha += data[index]!;

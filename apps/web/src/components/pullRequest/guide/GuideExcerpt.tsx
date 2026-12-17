@@ -388,13 +388,13 @@ export function GuideCommentDraft({
       text=""
       completionScope={commenting.canComment ? commenting.completionScope : null}
       placeholder={
-        commenting.canComment ? gt`Add a comment…` : gt`Ask the agent about these lines…`
+        commenting.canComment ? gt`Add a comment…` : gt`Ask the servant about these lines…`
       }
-      submitLabel={commenting.canComment ? gt`Add to review` : gt`Ask agent`}
+      submitLabel={commenting.canComment ? gt`Add to review` : gt`Ask servant`}
       {...(commenting.canComment && onAskAgent !== null
         ? {
             secondaryAction: {
-              label: gt`Ask agent`,
+              label: gt`Ask servant`,
               onAction: (text: string) => askAgent(text),
             },
           }

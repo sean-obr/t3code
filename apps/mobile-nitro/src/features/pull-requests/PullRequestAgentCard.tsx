@@ -21,7 +21,7 @@ export function PullRequestAgentCard(props: {
   const helpers = agent.actions.filter((action) => action.task !== "ask" && !action.disabled);
   return (
     <View layout={{ gap: 12, paddingLeft: 16, paddingRight: 16, paddingBottom: 20 }}>
-      <SectionHeading title={m(msg("Agent"))} />
+      <SectionHeading title={m(msg("Servant"))} />
       {agent.canAsk ? (
         <CardGroup>
           <CardRow

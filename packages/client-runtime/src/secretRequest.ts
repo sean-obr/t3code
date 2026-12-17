@@ -24,8 +24,8 @@ export const secretRequestPrivacyLabel = (
   resolve: M = mSource,
 ) =>
   item.delivery === "file"
-    ? resolve(msg("Agent access for 24h"))
-    : resolve(msg("Hidden from agent"));
+    ? resolve(msg("Servant access for 24h"))
+    : resolve(msg("Hidden from servant"));
 
 /** A `file` request lets the agent's commands read the value, so its card must not promise more. */
 export const secretRequestPrivacyNote = (
@@ -33,13 +33,13 @@ export const secretRequestPrivacyNote = (
   resolve: M = mSource,
 ) =>
   item.delivery !== "file"
-    ? resolve(msg("Stored securely, never shown to the agent"))
+    ? resolve(msg("Stored securely, never shown to the servant"))
     : item.fields === undefined
       ? resolve(
-          msg("Kept out of chat, in a private file this agent's commands can read for 24 hours"),
+          msg("Kept out of chat, in a private file this servant's commands can read for 24 hours"),
         )
       : resolve(
-          msg("Kept out of chat, in private files this agent's commands can read for 24 hours"),
+          msg("Kept out of chat, in private files this servant's commands can read for 24 hours"),
         );
 const SECRET_REQUEST_DEFAULT_PLACEHOLDER = msg("Paste the secret");
 

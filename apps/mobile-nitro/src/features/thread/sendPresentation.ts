@@ -28,7 +28,7 @@ export const FOLLOW_UP_ACTION_LABEL: Record<ActiveTurnComposerAction, string | M
 
 export const FOLLOW_UP_ACTION_SUBTITLE: Record<ActiveTurnComposerAction, string> = {
   queue: msg("Run after the current turn"),
-  steer: msg("Interrupt what the agent is doing"),
+  steer: msg("Interrupt what the servant is doing"),
   restart: msg("Start the turn over with this message"),
 };
 

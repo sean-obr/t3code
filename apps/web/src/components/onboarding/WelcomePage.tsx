@@ -358,7 +358,7 @@ export function WelcomePage({
                 <span />
               ) : (
                 <span className="text-sm text-muted-foreground/60">
-                  {gt`Projects · after your first agent is ready`}
+                  {gt`Projects · after your first servant is ready`}
                 </span>
               )}
               <div className="flex items-center gap-3">
@@ -369,7 +369,7 @@ export function WelcomePage({
                 )}
                 {agentReady ? null : (
                   <InlineButton tone="muted" disabled={isImporting} onClick={start}>
-                    <T>Start without an agent</T>
+                    <T>Start without an servant</T>
                   </InlineButton>
                 )}
                 <Button disabled={!agentReady || isImporting} onClick={start}>
@@ -427,7 +427,7 @@ function WelcomeHeadline({
       : [
           label === null
             ? gt`Set up your agents.`
-            : gt`Set up your agents on ${{ computer: label }}.`,
+            : gt`Set up your servants on ${{ computer: label }}.`,
           gt`Install, sign in, paste a code.`,
         ];
   return (
@@ -447,7 +447,7 @@ function TelemetryNotice({ environmentId }: { readonly environmentId: Environmen
     <p className="mt-auto pt-12 text-2xs leading-relaxed text-muted-foreground/70">
       {telemetryOff === undefined ? (
         <T>
-          T3 Code collects pseudonymous product usage data to improve the app. To opt out, see the{" "}
+          melonbrew collects pseudonymous product usage data to improve the app. To opt out, see the{" "}
           <a
             className="underline decoration-current/40 underline-offset-2 hover:text-muted-foreground"
             href={PRIVACY_POLICY_URL}
@@ -782,7 +782,7 @@ function AgentsSection({
         }
       />
       <div className="mt-10 border-t border-border/60">
-        <WelcomeSection title={gt`Agents`}>
+        <WelcomeSection title={gt`Servants`}>
           {firstClass.map((provider) => (
             <SetupAgentRow
               key={provider.instanceId}
@@ -838,7 +838,7 @@ function AgentsSection({
                   listsAgents ? "text-muted-foreground" : "text-foreground",
                 )}
               >
-                {listsAgents ? gt`Add more agents` : gt`Set up an agent`}
+                {listsAgents ? gt`Add more servants` : gt`Set up an servant`}
               </span>
               {showMore ? null : <AgentLogoStack providers={available} acp={acpAllowed} />}
               <ChevronDownIcon className="ml-auto size-4 text-muted-foreground group-data-panel-open:rotate-180" />
@@ -861,7 +861,7 @@ function AgentsSection({
                     <ACPRegistryIcon className="size-4" />
                   </RowIcon>
                   <span className="min-w-0 flex-1 text-sm text-muted-foreground">
-                    <T>More agents in the ACP Registry</T>
+                    <T>More servants in the ACP Registry</T>
                   </span>
                   <Button
                     size="xs"
@@ -986,7 +986,7 @@ function FindProjectsSection({
           </span>
           <span className="block text-xs text-muted-foreground">
             <T>
-              T3 Code can read your <Var>{importSourcesLabel}</Var> session history to find the
+              melonbrew can read your <Var>{importSourcesLabel}</Var> session history to find the
               folders you worked in, and their git remotes.
             </T>
           </span>
@@ -1006,7 +1006,8 @@ function FindProjectsSection({
         </RowIcon>
         <span className="text-muted-foreground">
           <T>
-            Also show my usage stats from these agents, which can read their sign-in to check limits
+            Also show my usage stats from these servants, which can read their sign-in to check
+            limits
           </T>
         </span>
       </label>
@@ -1219,7 +1220,7 @@ function PhoneSection({ environmentId }: { readonly environmentId: EnvironmentId
             <SmartphoneIcon className="size-4" />
           </RowIcon>
           <span className="min-w-0 flex-1 text-sm font-medium text-foreground">
-            <T>Use T3 Code on your phone</T>
+            <T>Use melonbrew on your phone</T>
           </span>
           <CollapsibleTrigger render={<Button variant="ghost-muted" size="xs" />}>
             {open ? gt`Hide` : gt`Set up`}
@@ -1245,7 +1246,7 @@ function PhoneSection({ environmentId }: { readonly environmentId: EnvironmentId
                 size={124}
                 level="M"
                 marginSize={2}
-                title={gt`T3 Code app for iPhone and Android`}
+                title={gt`melonbrew app for iPhone and Android`}
               />
             </div>
           </div>
@@ -1295,7 +1296,7 @@ function PhoneConnectLink({ environmentId }: { readonly environmentId: Environme
   if (isSignedIn && link === null && linkState.isPending) {
     return (
       <p className="text-sm text-muted-foreground">
-        <T>Checking T3 Connect…</T>
+        <T>Checking Melon Connect…</T>
       </p>
     );
   }
@@ -1303,9 +1304,9 @@ function PhoneConnectLink({ environmentId }: { readonly environmentId: Environme
     return (
       <>
         <p className="text-sm text-foreground">
-          <T>Could not check T3 Connect.</T>
+          <T>Could not check Melon Connect.</T>
         </p>
-        {settingsLink(gt`Check T3 Connect`)}
+        {settingsLink(gt`Check Melon Connect`)}
       </>
     );
   }
@@ -1320,7 +1321,7 @@ function PhoneConnectLink({ environmentId }: { readonly environmentId: Environme
   if (isSignedIn && shared && reachability === undefined) {
     return (
       <p className="text-sm text-foreground">
-        <T>T3 Connect is on for this computer. Sign in to the app with the same account.</T>
+        <T>Melon Connect is on for this computer. Sign in to the app with the same account.</T>
       </p>
     );
   }
@@ -1330,17 +1331,17 @@ function PhoneConnectLink({ environmentId }: { readonly environmentId: Environme
       <>
         <p className="text-sm text-foreground">
           {shared
-            ? gt`T3 Connect is on, but the app cannot reach this computer.`
+            ? gt`Melon Connect is on, but the app cannot reach this computer.`
             : gt`Signed in. Share this computer so the app can reach it.`}
         </p>
-        {settingsLink(shared ? gt`Check T3 Connect` : gt`Set up T3 Connect`)}
+        {settingsLink(shared ? gt`Check Melon Connect` : gt`Set up Melon Connect`)}
       </>
     );
   }
   return (
     <>
       <p className="text-sm text-foreground">
-        <T>Sign in to T3 Connect here, then in the app with the same account.</T>
+        <T>Sign in to Melon Connect here, then in the app with the same account.</T>
       </p>
       {loadFailed ? (
         <Button variant="outline" size="xs" onClick={retryClerkLoad}>
@@ -1348,7 +1349,7 @@ function PhoneConnectLink({ environmentId }: { readonly environmentId: Environme
         </Button>
       ) : (
         <Button variant="outline" size="xs" disabled={!isLoaded} onClick={openAuthPrompt}>
-          <T>Sign in to T3 Connect</T>
+          <T>Sign in to Melon Connect</T>
         </Button>
       )}
     </>

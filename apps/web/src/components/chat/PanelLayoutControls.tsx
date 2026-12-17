@@ -12,7 +12,10 @@ import { cn } from "~/lib/utils";
 import { useOwnerWindow } from "~/lib/ownerWindow";
 import { requestWorkspaceContentFocus } from "~/lib/workspaceFocus";
 
+import type { EnvironmentId, ProjectId } from "@t3tools/contracts";
 import type { ThreadPanelPresentation } from "../../rightPanelLayout";
+import { UnityStatusControl } from "./UnityStatusControl";
+import { GitStatusControl } from "./GitStatusControl";
 import { PopoverCreateHandle, PopoverTrigger } from "../ui/popover";
 import { useMobileSidebarSheetMounted } from "../ui/sidebar";
 import { Toggle } from "../ui/toggle";
@@ -23,6 +26,16 @@ import { preloadThreadTerminalDrawer } from "../PersistentThreadTerminals";
 const THREAD_PANEL_HEADER_INSET_PX = 12;
 
 export interface PanelLayoutControlsProps {
+  showUnityControl?: boolean;
+  unityEnvironmentId?: EnvironmentId | null;
+  unityProjectId?: ProjectId | null;
+  unityProjectCwd?: string | null;
+  onOpenUnityPanel?: (() => void) | undefined;
+  showGitControl?: boolean;
+  gitEnvironmentId?: EnvironmentId | null;
+  gitProjectId?: ProjectId | null;
+  gitProjectCwd?: string | null;
+  onOpenGitPanel?: (() => void) | undefined;
   showThreadPanelControl?: boolean;
   showTerminalControl?: boolean;
   showRightPanelControl?: boolean;
@@ -43,6 +56,16 @@ export interface PanelLayoutControlsProps {
 }
 
 export const PanelLayoutControls = memo(function PanelLayoutControls({
+  showUnityControl = true,
+  unityEnvironmentId,
+  unityProjectId,
+  unityProjectCwd,
+  onOpenUnityPanel,
+  showGitControl = true,
+  gitEnvironmentId,
+  gitProjectId,
+  gitProjectCwd,
+  onOpenGitPanel,
   showThreadPanelControl = true,
   showTerminalControl = true,
   showRightPanelControl = true,
@@ -99,6 +122,22 @@ export const PanelLayoutControls = memo(function PanelLayoutControls({
       className="flex h-full shrink-0 items-center gap-1 [-webkit-app-region:no-drag]"
       data-panel-layout-controls
     >
+      {showUnityControl ? (
+        <UnityStatusControl
+          environmentId={unityEnvironmentId}
+          projectId={unityProjectId}
+          projectCwd={unityProjectCwd}
+          onOpenPanel={onOpenUnityPanel}
+        />
+      ) : null}
+      {showGitControl ? (
+        <GitStatusControl
+          environmentId={gitEnvironmentId}
+          projectId={gitProjectId}
+          projectCwd={gitProjectCwd}
+          onOpenPanel={onOpenGitPanel}
+        />
+      ) : null}
       {showThreadPanelControl ? threadPanelControl : null}
       {showTerminalControl ? (
         <SharedTooltipTrigger
@@ -218,7 +257,13 @@ export function ThreadPanelHeaderControl(props: PanelLayoutControlsProps) {
       )}
       data-workspace-titlebar-controls
     >
-      <PanelLayoutControls {...props} showTerminalControl={false} showRightPanelControl={false} />
+      <PanelLayoutControls
+        {...props}
+        showUnityControl={false}
+        showGitControl={false}
+        showTerminalControl={false}
+        showRightPanelControl={false}
+      />
     </div>
   );
 }

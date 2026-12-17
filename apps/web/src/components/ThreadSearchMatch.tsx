@@ -50,7 +50,7 @@ export function ThreadSearchMatchExcerpt(props: {
   return (
     <span className="truncate text-xs text-muted-foreground/85">
       <span className={isUser ? "text-info-foreground" : "text-success-foreground"}>
-        {isUser ? <T>You:</T> : <T>Agent:</T>}
+        {isUser ? <T>You:</T> : <T>Servant:</T>}
       </span>{" "}
       <HighlightedSearchText
         text={props.match.snippet}

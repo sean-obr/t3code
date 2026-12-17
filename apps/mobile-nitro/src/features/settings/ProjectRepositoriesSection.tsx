@@ -120,7 +120,7 @@ export function ProjectRepositoriesSection(props: {
     void confirmAlert({
       title: m(msg("Remove folder")),
       message: m(
-        msg`Agents in this project stop working in ${{ name: folder.name }}. Files on disk are not touched.`,
+        msg`Servants in this project stop working in ${{ name: folder.name }}. Files on disk are not touched.`,
       ),
       confirmTitle: m(msg({ context: "verb, removes a folder from the project" })`Remove`),
       destructive: true,

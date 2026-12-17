@@ -1,4 +1,12 @@
 import {
+  UnityInstallBridgeInput,
+  UnityInstallBridgeResult,
+  UnityStatus,
+  UnityStatusError,
+  UnityStatusInput,
+} from "./unity.ts";
+import { GitTreeError, GitTreeInput, GitTreeStatus } from "./gitTree.ts";
+import {
   OrchestrationV2SearchThreadError,
   OrchestrationV2SearchThreadInput,
   OrchestrationV2SearchThreadResult,
@@ -344,6 +352,7 @@ import {
   ProjectWriteFileResult,
 } from "./project.ts";
 import {
+  SshDiscoveredHostSchema,
   TerminalAttachInput,
   TerminalObserveInput,
   TerminalAttachStreamEvent,
@@ -573,6 +582,9 @@ export const WS_METHODS = {
   mcpGatewaySignInStart: "mcpGateway.signIn.start",
   mcpGatewaySignInComplete: "mcpGateway.signIn.complete",
   mcpGatewaySignOut: "mcpGateway.signOut",
+  unityStatus: "unity.status",
+  unityInstallBridge: "unity.installBridge",
+  gitTree: "git.tree",
   providerMcpSignInComplete: "provider.mcpSignIn.complete",
   providerAuthStart: "provider.auth.start",
   providerConsumeResetCredit: "provider.consumeResetCredit",
@@ -614,6 +626,7 @@ export const WS_METHODS = {
   terminalResize: "terminal.resize",
   terminalClear: "terminal.clear",
   terminalClose: "terminal.close",
+  sshDiscoverHosts: "ssh.discoverHosts",
 
   previewOpen: "preview.open",
   previewResize: "preview.resize",
@@ -2039,6 +2052,24 @@ const WsMcpGatewaySignOutRpc = Rpc.make(WS_METHODS.mcpGatewaySignOut, {
   error: Schema.Union([ProviderMcpSignInError, EnvironmentAuthorizationError]),
 });
 
+const WsUnityStatusRpc = Rpc.make(WS_METHODS.unityStatus, {
+  payload: UnityStatusInput,
+  success: UnityStatus,
+  error: Schema.Union([UnityStatusError, EnvironmentAuthorizationError]),
+});
+
+const WsUnityInstallBridgeRpc = Rpc.make(WS_METHODS.unityInstallBridge, {
+  payload: UnityInstallBridgeInput,
+  success: UnityInstallBridgeResult,
+  error: Schema.Union([UnityStatusError, EnvironmentAuthorizationError]),
+});
+
+const WsGitTreeRpc = Rpc.make(WS_METHODS.gitTree, {
+  payload: GitTreeInput,
+  success: GitTreeStatus,
+  error: Schema.Union([GitTreeError, EnvironmentAuthorizationError]),
+});
+
 const WsSubscribeVcsBranchRpc = Rpc.make(WS_METHODS.subscribeVcsBranch, {
   payload: VcsStatusInput,
   success: VcsBranchStatus,
@@ -2199,6 +2230,11 @@ const WsTerminalClearRpc = Rpc.make(WS_METHODS.terminalClear, {
 const WsTerminalCloseRpc = Rpc.make(WS_METHODS.terminalClose, {
   payload: TerminalCloseInput,
   error: Schema.Union([TerminalError, EnvironmentAuthorizationError]),
+});
+
+const WsSshDiscoverHostsRpc = Rpc.make(WS_METHODS.sshDiscoverHosts, {
+  success: Schema.Array(SshDiscoveredHostSchema),
+  error: EnvironmentAuthorizationError,
 });
 
 const WsPreviewOpenRpc = Rpc.make(WS_METHODS.previewOpen, {
@@ -2945,6 +2981,9 @@ export const WsRpcGroup = RpcGroup.make(
   WsProviderMcpSignInStartRpc,
   WsProviderMcpSignInCompleteRpc,
   WsMcpGatewayServersRpc,
+  WsUnityStatusRpc,
+  WsUnityInstallBridgeRpc,
+  WsGitTreeRpc,
   WsMcpServerIconsRpc,
   WsMcpGatewaySignInStartRpc,
   WsMcpGatewaySignInCompleteRpc,
@@ -2975,6 +3014,7 @@ export const WsRpcGroup = RpcGroup.make(
   WsTerminalResizeRpc,
   WsTerminalClearRpc,
   WsTerminalCloseRpc,
+  WsSshDiscoverHostsRpc,
   WsSubscribeTerminalMetadataRpc,
   WsPreviewOpenRpc,
   WsPreviewResizeRpc,

@@ -43,9 +43,9 @@ export function HostedEmptyState() {
               {localEnvironmentOff ? (
                 <T>Turn it back on, or connect a different computer.</T>
               ) : cloudEnabled ? (
-                <T>Your agents run on your computer.</T>
+                <T>Your servants run on your computer.</T>
               ) : (
-                <T>Your agents run on your computer. Start T3 Code there first.</T>
+                <T>Your servants run on your computer. Start melonbrew there first.</T>
               )}
             </EmptyDescription>
           </EmptyHeader>

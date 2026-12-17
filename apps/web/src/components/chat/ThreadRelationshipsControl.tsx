@@ -258,7 +258,7 @@ function relationshipHint(
   if (edge.kind === "subagent") {
     return edge.sourceThreadId === currentThreadId
       ? resolve(msg("Open subagent"))
-      : resolve(msg("Open parent agent in this chat"));
+      : resolve(msg("Open parent servant in this chat"));
   }
   return edge.sourceThreadId === currentThreadId
     ? resolve(msg("Open fork in this chat"))
@@ -518,7 +518,7 @@ function DelegatedFromRow(props: {
                 ? label
                   ? gt`Delegated from ${{ label }}. Connect to it to open the parent thread.`
                   : gt`Delegated from a linked environment. Connect to it to open the parent thread.`
-                : gt`Open parent agent on ${{ label: environment.label }}`
+                : gt`Open parent servant on ${{ label: environment.label }}`
             }
           />
         </TooltipPopup>
@@ -765,7 +765,7 @@ export function ThreadRelationshipsPanel(props: {
     { id: "active", label: null, rows: [...active, ...remoteActive], expanded: true },
     {
       id: "previous",
-      label: gt`Previous agents`,
+      label: gt`Previous servants`,
       rows: [...previous, ...remotePrevious],
       expanded: previousExpanded,
     },
@@ -869,7 +869,7 @@ export function ThreadRelationshipsPanel(props: {
     if (result._tag === "Failure") {
       detachErrorToastId.current = toastManager.add({
         type: "error",
-        title: gt`Could not disconnect agent session`,
+        title: gt`Could not disconnect servant session`,
       });
     }
   };
@@ -1248,7 +1248,7 @@ export function ThreadRelationshipsPanel(props: {
                     <MenuPopup align="end" className="min-w-60 max-w-(--available-width)">
                       <MenuItem onClick={() => void detach()}>
                         <UnplugIcon className="size-3.5" />
-                        <T>Disconnect agent session</T>
+                        <T>Disconnect servant session</T>
                       </MenuItem>
                     </MenuPopup>
                   </Menu>

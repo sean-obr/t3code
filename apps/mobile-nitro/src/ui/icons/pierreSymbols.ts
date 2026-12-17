@@ -2,8 +2,6 @@
 import type { ImageLoader } from "nitro-ui-renderer/hybrids";
 
 import pierre_agent from "./pierre-android/agent.svg";
-import pierre_alarm from "./pierre-android/alarm.svg";
-import pierre_alarm_fill from "./pierre-android/alarm_fill.svg";
 import pierre_archive from "./pierre-android/archive.svg";
 import pierre_archive_fill from "./pierre-android/archive_fill.svg";
 import pierre_arrow_down from "./pierre-android/arrow_down.svg";
@@ -14,13 +12,10 @@ import pierre_arrow_tray_out from "./pierre-android/arrow_tray_out.svg";
 import pierre_arrow_up from "./pierre-android/arrow_up.svg";
 import pierre_arrow_up_down from "./pierre-android/arrow_up_down.svg";
 import pierre_arrow_up_right from "./pierre-android/arrow_up_right.svg";
-import pierre_arrow_uturn_left from "./pierre-android/arrow_uturn_left.svg";
-import pierre_arrow_uturn_left_flip_x from "./pierre-android/arrow_uturn_left_flip_x.svg";
 import pierre_arrows from "./pierre-android/arrows.svg";
 import pierre_arrows_clockwise from "./pierre-android/arrows_clockwise.svg";
 import pierre_arrows_contract from "./pierre-android/arrows_contract.svg";
 import pierre_at from "./pierre-android/at.svg";
-import pierre_atom from "./pierre-android/atom.svg";
 import pierre_bar_chart from "./pierre-android/bar_chart.svg";
 import pierre_bell from "./pierre-android/bell.svg";
 import pierre_bell_slash from "./pierre-android/bell_slash.svg";
@@ -29,13 +24,10 @@ import pierre_bolt from "./pierre-android/bolt.svg";
 import pierre_book from "./pierre-android/book.svg";
 import pierre_bookmark from "./pierre-android/bookmark.svg";
 import pierre_box from "./pierre-android/box.svg";
-import pierre_brain from "./pierre-android/brain.svg";
 import pierre_branch from "./pierre-android/branch.svg";
 import pierre_building from "./pierre-android/building.svg";
 import pierre_bulb from "./pierre-android/bulb.svg";
 import pierre_calendar from "./pierre-android/calendar.svg";
-import pierre_camera from "./pierre-android/camera.svg";
-import pierre_car from "./pierre-android/car.svg";
 import pierre_check from "./pierre-android/check.svg";
 import pierre_chevron from "./pierre-android/chevron.svg";
 import pierre_chevron_flat from "./pierre-android/chevron_flat.svg";
@@ -58,7 +50,6 @@ import pierre_circle_question_fill from "./pierre-android/circle_question_fill.s
 import pierre_circle_slash from "./pierre-android/circle_slash.svg";
 import pierre_circle_x from "./pierre-android/circle_x.svg";
 import pierre_circle_x_fill from "./pierre-android/circle_x_fill.svg";
-import pierre_cloud from "./pierre-android/cloud.svg";
 import pierre_code from "./pierre-android/code.svg";
 import pierre_color_mode_dark from "./pierre-android/color_mode_dark.svg";
 import pierre_color_mode_light from "./pierre-android/color_mode_light.svg";
@@ -67,11 +58,8 @@ import pierre_comment_fill from "./pierre-android/comment_fill.svg";
 import pierre_comment_plus from "./pierre-android/comment_plus.svg";
 import pierre_commit from "./pierre-android/commit.svg";
 import pierre_copy from "./pierre-android/copy.svg";
-import pierre_cpu from "./pierre-android/cpu.svg";
 import pierre_cursor from "./pierre-android/cursor.svg";
-import pierre_desktop from "./pierre-android/desktop.svg";
 import pierre_diff_split from "./pierre-android/diff_split.svg";
-import pierre_ellipsis from "./pierre-android/ellipsis.svg";
 import pierre_emoji from "./pierre-android/emoji.svg";
 import pierre_envelope from "./pierre-android/envelope.svg";
 import pierre_eye from "./pierre-android/eye.svg";
@@ -81,76 +69,43 @@ import pierre_file_modified from "./pierre-android/file_modified.svg";
 import pierre_file_rich_text from "./pierre-android/file_rich_text.svg";
 import pierre_file_text from "./pierre-android/file_text.svg";
 import pierre_file_tree from "./pierre-android/file_tree.svg";
-import pierre_film from "./pierre-android/film.svg";
 import pierre_filter from "./pierre-android/filter.svg";
 import pierre_filter_fill from "./pierre-android/filter_fill.svg";
 import pierre_flag from "./pierre-android/flag.svg";
-import pierre_flask from "./pierre-android/flask.svg";
 import pierre_folder from "./pierre-android/folder.svg";
 import pierre_folder_badge_plus from "./pierre-android/folder_badge_plus.svg";
 import pierre_folder_fill from "./pierre-android/folder_fill.svg";
 import pierre_gear from "./pierre-android/gear.svg";
 import pierre_globe from "./pierre-android/globe.svg";
-import pierre_grid from "./pierre-android/grid.svg";
-import pierre_hammer from "./pierre-android/hammer.svg";
-import pierre_hand_raised from "./pierre-android/hand_raised.svg";
 import pierre_hash from "./pierre-android/hash.svg";
-import pierre_headphones from "./pierre-android/headphones.svg";
 import pierre_heart from "./pierre-android/heart.svg";
 import pierre_home from "./pierre-android/home.svg";
 import pierre_image from "./pierre-android/image.svg";
 import pierre_inbox from "./pierre-android/inbox.svg";
-import pierre_issue from "./pierre-android/issue.svg";
 import pierre_key from "./pierre-android/key.svg";
-import pierre_keyboard from "./pierre-android/keyboard.svg";
-import pierre_keyboard_dismiss from "./pierre-android/keyboard_dismiss.svg";
-import pierre_laptop from "./pierre-android/laptop.svg";
-import pierre_layers from "./pierre-android/layers.svg";
 import pierre_link from "./pierre-android/link.svg";
 import pierre_list_bullet from "./pierre-android/list_bullet.svg";
 import pierre_list_number from "./pierre-android/list_number.svg";
 import pierre_lock from "./pierre-android/lock.svg";
 import pierre_lock_fill from "./pierre-android/lock_fill.svg";
 import pierre_magnifying_glass from "./pierre-android/magnifying_glass.svg";
-import pierre_magnifying_glass_minus from "./pierre-android/magnifying_glass_minus.svg";
-import pierre_magnifying_glass_plus from "./pierre-android/magnifying_glass_plus.svg";
-import pierre_magnifying_glass_reset from "./pierre-android/magnifying_glass_reset.svg";
 import pierre_menu from "./pierre-android/menu.svg";
 import pierre_merge from "./pierre-android/merge.svg";
 import pierre_mic from "./pierre-android/mic.svg";
 import pierre_mic_slash from "./pierre-android/mic_slash.svg";
 import pierre_minus from "./pierre-android/minus.svg";
-import pierre_paintbrush from "./pierre-android/paintbrush.svg";
 import pierre_paperclip from "./pierre-android/paperclip.svg";
 import pierre_paragraph from "./pierre-android/paragraph.svg";
-import pierre_pause from "./pierre-android/pause.svg";
 import pierre_pencil from "./pierre-android/pencil.svg";
-import pierre_people from "./pierre-android/people.svg";
 import pierre_person from "./pierre-android/person.svg";
-import pierre_person_check_fill from "./pierre-android/person_check_fill.svg";
 import pierre_person_fill from "./pierre-android/person_fill.svg";
-import pierre_person_plus from "./pierre-android/person_plus.svg";
-import pierre_person_x_fill from "./pierre-android/person_x_fill.svg";
-import pierre_phone from "./pierre-android/phone.svg";
-import pierre_pin from "./pierre-android/pin.svg";
-import pierre_pin_slash from "./pierre-android/pin_slash.svg";
-import pierre_play from "./pierre-android/play.svg";
-import pierre_play_fill from "./pierre-android/play_fill.svg";
-import pierre_plug from "./pierre-android/plug.svg";
 import pierre_plus from "./pierre-android/plus.svg";
-import pierre_power from "./pierre-android/power.svg";
-import pierre_pull_request from "./pierre-android/pull_request.svg";
-import pierre_pull_request_closed from "./pierre-android/pull_request_closed.svg";
-import pierre_pull_request_draft from "./pierre-android/pull_request_draft.svg";
-import pierre_qr_code from "./pierre-android/qr_code.svg";
 import pierre_server from "./pierre-android/server.svg";
-import pierre_share from "./pierre-android/share.svg";
 import pierre_shield from "./pierre-android/shield.svg";
 import pierre_shield_fill from "./pierre-android/shield_fill.svg";
 import pierre_sidebar_left from "./pierre-android/sidebar_left.svg";
 import pierre_sidebar_right from "./pierre-android/sidebar_right.svg";
 import pierre_sliders from "./pierre-android/sliders.svg";
-import pierre_sparkles from "./pierre-android/sparkles.svg";
 import pierre_squircle from "./pierre-android/squircle.svg";
 import pierre_squircle_arrow_down from "./pierre-android/squircle_arrow_down.svg";
 import pierre_squircle_arrow_up from "./pierre-android/squircle_arrow_up.svg";
@@ -159,24 +114,15 @@ import pierre_squircle_diffstat from "./pierre-android/squircle_diffstat.svg";
 import pierre_squircle_terminal from "./pierre-android/squircle_terminal.svg";
 import pierre_star from "./pierre-android/star.svg";
 import pierre_star_fill from "./pierre-android/star_fill.svg";
-import pierre_stethoscope from "./pierre-android/stethoscope.svg";
-import pierre_stop_fill from "./pierre-android/stop_fill.svg";
 import pierre_swap from "./pierre-android/swap.svg";
 import pierre_tag from "./pierre-android/tag.svg";
-import pierre_target from "./pierre-android/target.svg";
-import pierre_text_decrease from "./pierre-android/text_decrease.svg";
-import pierre_text_increase from "./pierre-android/text_increase.svg";
 import pierre_trash from "./pierre-android/trash.svg";
 import pierre_triangle_bang from "./pierre-android/triangle_bang.svg";
 import pierre_triangle_bang_fill from "./pierre-android/triangle_bang_fill.svg";
 import pierre_type from "./pierre-android/type.svg";
 import pierre_type_word from "./pierre-android/type_word.svg";
 import pierre_unlock from "./pierre-android/unlock.svg";
-import pierre_waveform from "./pierre-android/waveform.svg";
 import pierre_webhook from "./pierre-android/webhook.svg";
-import pierre_wifi from "./pierre-android/wifi.svg";
-import pierre_wifi_slash from "./pierre-android/wifi_slash.svg";
-import pierre_wrench from "./pierre-android/wrench.svg";
 import pierre_x from "./pierre-android/x.svg";
 
 /** Units of margin around each icon's 24 grid, for badges Pierre draws past it. */
@@ -184,9 +130,6 @@ export const PIERRE_ICON_PAD = 3;
 
 /** Android's Pierre icons for SF Symbol names, drawn in a (24 + 2 × pad) box. */
 export const pierreSymbolIcons: Record<string, ImageLoader> = {
-  "1.magnifyingglass": pierre_magnifying_glass_reset,
-  alarm: pierre_alarm,
-  "alarm.fill": pierre_alarm_fill,
   archivebox: pierre_archive,
   "archivebox.fill": pierre_archive_fill,
   "arrow.branch": pierre_branch,
@@ -202,8 +145,6 @@ export const pierreSymbolIcons: Record<string, ImageLoader> = {
   "arrow.triangle.2.circlepath": pierre_arrows_clockwise,
   "arrow.triangle.branch": pierre_branch,
   "arrow.triangle.merge": pierre_merge,
-  "arrow.triangle.pull": pierre_pull_request,
-  "arrow.turn.left.up": pierre_arrow_uturn_left,
   "arrow.up": pierre_arrow_up,
   "arrow.up.arrow.down": pierre_arrow_up_down,
   "arrow.up.circle": pierre_squircle_arrow_up,
@@ -211,10 +152,7 @@ export const pierreSymbolIcons: Record<string, ImageLoader> = {
   "arrow.up.right": pierre_arrow_up_right,
   "arrow.up.right.circle": pierre_arrow_up_right,
   "arrow.up.right.square": pierre_arrow_up_right,
-  "arrow.uturn.backward": pierre_arrow_uturn_left,
-  "arrow.uturn.forward": pierre_arrow_uturn_left_flip_x,
   at: pierre_at,
-  atom: pierre_atom,
   bell: pierre_bell,
   "bell.badge": pierre_bell_unread,
   "bell.slash": pierre_bell_slash,
@@ -224,17 +162,12 @@ export const pierreSymbolIcons: Record<string, ImageLoader> = {
   book: pierre_book,
   bookmark: pierre_bookmark,
   bot: pierre_agent,
-  brain: pierre_brain,
-  "browser.app": pierre_desktop,
   "bubble.left": pierre_comment,
   "bubble.left.and.bubble.right": pierre_comment,
   "bubble.left.and.text.bubble.right": pierre_comment,
   "building.2": pierre_building,
-  "cable.connector": pierre_plug,
   calendar: pierre_calendar,
   "calendar.badge.clock": pierre_calendar,
-  camera: pierre_camera,
-  car: pierre_car,
   "chart.bar": pierre_bar_chart,
   "chart.bar.xaxis": pierre_bar_chart,
   checkmark: pierre_check,
@@ -252,23 +185,16 @@ export const pierreSymbolIcons: Record<string, ImageLoader> = {
   "circle.dashed": pierre_circle_dash,
   "circle.dashed.inset.filled": pierre_circle_dash,
   "circle.fill": pierre_circle_fill,
-  "circle.inset.filled": pierre_issue,
   clock: pierre_circle_clock,
-  cloud: pierre_cloud,
-  command: pierre_keyboard,
-  cpu: pierre_cpu,
   cube: pierre_box,
   "cursorarrow.click": pierre_cursor,
-  desktopcomputer: pierre_laptop,
   doc: pierre_file,
   "doc.on.clipboard": pierre_copy,
   "doc.on.doc": pierre_copy,
   "doc.plaintext": pierre_file_text,
   "doc.richtext": pierre_file_rich_text,
   "doc.text": pierre_file_text,
-  ellipsis: pierre_ellipsis,
   "ellipsis.bubble": pierre_circle_ellipsis,
-  "ellipsis.circle": pierre_ellipsis,
   envelope: pierre_envelope,
   "envelope.badge": pierre_envelope,
   exclamationmark: pierre_circle_bang,
@@ -282,32 +208,20 @@ export const pierreSymbolIcons: Record<string, ImageLoader> = {
   "eye.slash": pierre_eye_slash,
   "face.smiling": pierre_emoji,
   "file.diff": pierre_file_modified,
-  film: pierre_film,
   flag: pierre_flag,
-  flask: pierre_flask,
   flowchart: pierre_file_tree,
   folder: pierre_folder,
   "folder.badge.plus": pierre_folder_badge_plus,
   "folder.fill": pierre_folder_fill,
   gearshape: pierre_gear,
   "git.commit": pierre_commit,
-  "git.issue": pierre_issue,
-  "git.pull-request.closed": pierre_pull_request_closed,
-  "git.pull-request.draft": pierre_pull_request_draft,
   globe: pierre_globe,
-  hammer: pierre_hammer,
-  "hand.raised": pierre_hand_raised,
-  headphones: pierre_headphones,
   heart: pierre_heart,
   house: pierre_home,
   image: pierre_image,
   "info.circle": pierre_circle_info,
   internaldrive: pierre_server,
-  iphone: pierre_phone,
   key: pierre_key,
-  keyboard: pierre_keyboard,
-  "keyboard.chevron.compact.down": pierre_keyboard_dismiss,
-  laptopcomputer: pierre_laptop,
   lightbulb: pierre_bulb,
   "line.3.horizontal": pierre_menu,
   "line.3.horizontal.decrease": pierre_filter,
@@ -321,45 +235,29 @@ export const pierreSymbolIcons: Record<string, ImageLoader> = {
   "lock.fill": pierre_lock_fill,
   "lock.open": pierre_unlock,
   macmini: pierre_server,
-  macstudio: pierre_desktop,
   magnifyingglass: pierre_magnifying_glass,
   mic: pierre_mic,
   "mic.slash": pierre_mic_slash,
   minus: pierre_minus,
   "minus.circle": pierre_circle_minus,
-  "minus.magnifyingglass": pierre_magnifying_glass_minus,
   moon: pierre_color_mode_dark,
   number: pierre_hash,
-  paintbrush: pierre_paintbrush,
   paperclip: pierre_paperclip,
-  pause: pierre_pause,
   pencil: pierre_pencil,
   person: pierre_person,
-  "person.2": pierre_people,
   "person.badge.clock": pierre_person,
-  "person.badge.plus": pierre_person_plus,
   "person.crop.circle": pierre_person,
   "person.crop.circle.badge.exclamationmark.fill": pierre_person_fill,
   "person.crop.circle.fill": pierre_person_fill,
   "person.fill": pierre_person_fill,
-  "person.fill.checkmark": pierre_person_check_fill,
-  "person.fill.xmark": pierre_person_x_fill,
   photo: pierre_image,
-  pin: pierre_pin,
-  "pin.slash": pierre_pin_slash,
   "pip.enter": pierre_arrows_contract,
   "pip.exit": pierre_arrows,
-  play: pierre_play,
-  "play.fill": pierre_play_fill,
   plus: pierre_plus,
   "plus.bubble": pierre_comment_plus,
-  "plus.magnifyingglass": pierre_magnifying_glass_plus,
   plusminus: pierre_squircle_diffstat,
   "point.3.connected.trianglepath.dotted": pierre_webhook,
   "point.topleft.down.curvedto.point.bottomright.up": pierre_merge,
-  power: pierre_power,
-  "pull-request": pierre_pull_request,
-  "qrcode.viewfinder": pierre_qr_code,
   "questionmark.bubble": pierre_circle_question,
   "questionmark.circle": pierre_circle_question,
   "questionmark.circle.fill": pierre_circle_question_fill,
@@ -374,23 +272,14 @@ export const pierreSymbolIcons: Record<string, ImageLoader> = {
   skill: pierre_bulb,
   "slash.circle": pierre_circle_slash,
   "slider.horizontal.3": pierre_sliders,
-  "smallcircle.filled.circle": pierre_issue,
-  sparkles: pierre_sparkles,
   square: pierre_squircle,
-  "square.3.layers.3d": pierre_layers,
-  "square.and.arrow.up": pierre_share,
   "square.and.pencil": pierre_pencil,
-  "square.grid.2x2": pierre_grid,
   "square.on.square": pierre_copy,
   "square.split.2x1": pierre_diff_split,
-  "square.stack.3d.up": pierre_layers,
   star: pierre_star,
   "star.fill": pierre_star_fill,
-  stethoscope: pierre_stethoscope,
-  "stop.fill": pierre_stop_fill,
   "sun.max": pierre_color_mode_light,
   tag: pierre_tag,
-  target: pierre_target,
   terminal: pierre_squircle_terminal,
   "text.alignleft": pierre_paragraph,
   "text.badge.plus": pierre_comment_plus,
@@ -399,20 +288,11 @@ export const pierreSymbolIcons: Record<string, ImageLoader> = {
   "text.word.spacing": pierre_type_word,
   textformat: pierre_type,
   "textformat.size": pierre_type,
-  "textformat.size.larger": pierre_text_increase,
-  "textformat.size.smaller": pierre_text_decrease,
   ticket: pierre_tag,
   timer: pierre_circle_clock,
   trash: pierre_trash,
   tray: pierre_inbox,
   "tray.and.arrow.down": pierre_arrow_tray_down,
-  "tray.and.arrow.up": pierre_share,
-  "user.exclamation": pierre_hand_raised,
-  waveform: pierre_waveform,
-  wifi: pierre_wifi,
-  "wifi.slash": pierre_wifi_slash,
-  wrench: pierre_wrench,
-  "wrench.and.screwdriver": pierre_wrench,
   xmark: pierre_x,
   "xmark.circle": pierre_circle_x,
   "xmark.circle.fill": pierre_circle_x_fill,

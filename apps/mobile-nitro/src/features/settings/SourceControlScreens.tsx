@@ -1094,7 +1094,7 @@ function IssueTrackerProjectsSection(props: {
     <GroupedSection
       title={m(msg("Projects"))}
       footer={m(
-        msg`Pick one or more ${{ tracker: tracker.displayName }} ${{ scope: tracker.scopeNoun }}s for each project. Their issues list beside the repository's own, and agents file new issues in the first one unless asked for another.`,
+        msg`Pick one or more ${{ tracker: tracker.displayName }} ${{ scope: tracker.scopeNoun }}s for each project. Their issues list beside the repository's own, and servants file new issues in the first one unless asked for another.`,
       )}
     >
       {rows}

@@ -340,7 +340,7 @@ function LinkRequestSheet(props: {
         <View className="gap-1">
           <Text className="font-sans text-sm leading-5 text-foreground-muted">
             <T>
-              Agents here can then launch, message and wait on threads there. It appears under
+              Servants here can then launch, message and wait on threads there. It appears under
               Authorized clients in that machine's Sharing & access, where it can be revoked.
             </T>
           </Text>
@@ -423,8 +423,8 @@ function LinkRequestSheet(props: {
         {useExisting ? (
           <Text className="font-sans text-sm leading-5 text-foreground-muted">
             <T>
-              This environment is already linked to <Var>{targetName}</Var>. The agent can use that
-              link as it is; change its access in Settings → Environments.
+              This environment is already linked to <Var>{targetName}</Var>. The servant can use
+              that link as it is; change its access in Settings → Environments.
             </T>
           </Text>
         ) : target.kind === "none" ? null : (
@@ -470,7 +470,7 @@ function LinkRequestSheet(props: {
                 </Text>
               </View>
             )}
-            <SettingsSection title={gt`What agents here may do there`}>
+            <SettingsSection title={gt`What servants here may do there`}>
               {LINK_ACCESS_CHOICES.map((choice, index) => (
                 <SettingsChoiceRow
                   key={choice.access}
@@ -485,8 +485,8 @@ function LinkRequestSheet(props: {
             </SettingsSection>
             <Text className="font-sans text-xs text-foreground-muted">
               <T>
-                An agent here never gets more there than its own mode here either. Threads it starts
-                there cannot change that environment's own threads, projects or settings.
+                An servant here never gets more there than its own mode here either. Threads it
+                starts there cannot change that environment's own threads, projects or settings.
               </T>
             </Text>
           </>
@@ -609,7 +609,7 @@ function MachineRow(props: {
     : machine.connected
       ? null
       : machine.connectOnly
-        ? "T3 Connect"
+        ? "Melon Connect"
         : gt`Not connected`;
   return (
     <Pressable

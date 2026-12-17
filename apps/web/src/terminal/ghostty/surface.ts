@@ -27,6 +27,7 @@ import {
   type GhosttyCellRange,
   type GhosttyCellMetrics,
 } from "./renderer";
+import { GhosttyWebglRenderer } from "./webglRenderer";
 import symbolsFontUrl from "./fonts/SymbolsNerdFontMono-Regular.woff2?url";
 import { isMonospaceFamily } from "../../appearanceFonts";
 import { observeResize } from "../../lib/observeResize";
@@ -709,6 +710,17 @@ export class GhosttyTerminalSurface {
   private readonly reducedMotionMedia = window.matchMedia?.("(prefers-reduced-motion: reduce)");
   private inputLeft = -1;
   private inputTop = -1;
+  private webglRenderer: GhosttyWebglRenderer | null;
+  private readonly onWebglContextLost = (event: Event) => {
+    event.preventDefault();
+  };
+  private readonly onWebglContextRestored = () => {
+    if (this.disposed) return;
+    this.webglRenderer?.dispose();
+    this.webglRenderer = GhosttyWebglRenderer.create(this.canvas);
+    this.forceFullRender = true;
+    this.requestRender();
+  };
 
   private constructor(
     mount: HTMLElement,
@@ -717,6 +729,7 @@ export class GhosttyTerminalSurface {
     scrollbar: HTMLDivElement,
     scrollbarThumb: HTMLDivElement,
     context: CanvasRenderingContext2D,
+    webglRenderer: GhosttyWebglRenderer | null,
     core: GhosttyTerminalCore,
     metrics: GhosttyCellMetrics,
     fontFamily: string,
@@ -730,6 +743,11 @@ export class GhosttyTerminalSurface {
     this.scrollbar = scrollbar;
     this.scrollbarThumb = scrollbarThumb;
     this.context = context;
+    this.webglRenderer = webglRenderer;
+    if (webglRenderer) {
+      canvas.addEventListener("webglcontextlost", this.onWebglContextLost);
+      canvas.addEventListener("webglcontextrestored", this.onWebglContextRestored);
+    }
     this.core = core;
     this.mouseAnyEventTracking = core.isMouseAnyEventTracking();
     this.metrics = metrics;
@@ -787,10 +805,15 @@ export class GhosttyTerminalSurface {
     };
     mount.replaceChildren(canvas, input, scrollbar);
 
-    const context = canvas.getContext("2d", { alpha: false });
+    const webglRenderer = GhosttyWebglRenderer.create(canvas);
+    const context = webglRenderer
+      ? document.createElement("canvas").getContext("2d")
+      : canvas.getContext("2d", { alpha: false });
     if (!context) throw new Error("Canvas 2D is unavailable");
-    context.fillStyle = `rgb(${options.theme.background.r}, ${options.theme.background.g}, ${options.theme.background.b})`;
-    context.fillRect(0, 0, canvas.width, canvas.height);
+    if (!webglRenderer) {
+      context.fillStyle = `rgb(${options.theme.background.r}, ${options.theme.background.g}, ${options.theme.background.b})`;
+      context.fillRect(0, 0, canvas.width, canvas.height);
+    }
     const stopObservingI18n = onLocaleChange(() => {
       void updateAccessibleNames();
     });
@@ -828,6 +851,7 @@ export class GhosttyTerminalSurface {
         scrollbar,
         scrollbarThumb,
         context,
+        webglRenderer,
         core,
         metrics,
         fontFamily,
@@ -1261,6 +1285,10 @@ export class GhosttyTerminalSurface {
       window.clearTimeout(this.compositionSuppressionTimer);
     }
     this.removeEvents();
+    this.canvas.removeEventListener("webglcontextlost", this.onWebglContextLost);
+    this.canvas.removeEventListener("webglcontextrestored", this.onWebglContextRestored);
+    this.webglRenderer?.dispose();
+    this.webglRenderer = null;
     this.findCache = null;
     this.core.dispose();
     if (
@@ -2309,23 +2337,41 @@ export class GhosttyTerminalSurface {
     }
     this.updateLinkRowStability(geometryChanged);
     this.refreshHoveredLink();
-    renderGhosttySnapshot({
-      context: this.context,
-      snapshot: this.snapshot,
-      metrics: this.metrics,
-      fontSize: this.fontSize,
-      fontFamily: this.fontFamily,
-      padding: CONTENT_PADDING,
-      originY: this.originY,
-      forceFull: this.forceFullRender,
-      cursorOn: this.cursorOn,
-      previousCursorY: this.renderedCursorY,
-      focused: this.focused,
-      hoveredLinkRange: this.hoveredLink?.range ?? null,
-      ...(this.theme.selectionBackground !== undefined
-        ? { selectionBackground: this.theme.selectionBackground }
-        : {}),
-    });
+    if (this.webglRenderer) {
+      this.webglRenderer.render({
+        snapshot: this.snapshot,
+        metrics: this.metrics,
+        fontSize: this.fontSize,
+        fontFamily: this.fontFamily,
+        padding: CONTENT_PADDING,
+        originY: this.originY,
+        ratio: this.canvasDevicePixelRatio,
+        cursorOn: this.cursorOn,
+        focused: this.focused,
+        hoveredLinkRange: this.hoveredLink?.range ?? null,
+        ...(this.theme.selectionBackground !== undefined
+          ? { selectionBackground: this.theme.selectionBackground }
+          : {}),
+      });
+    } else {
+      renderGhosttySnapshot({
+        context: this.context,
+        snapshot: this.snapshot,
+        metrics: this.metrics,
+        fontSize: this.fontSize,
+        fontFamily: this.fontFamily,
+        padding: CONTENT_PADDING,
+        originY: this.originY,
+        forceFull: this.forceFullRender,
+        cursorOn: this.cursorOn,
+        previousCursorY: this.renderedCursorY,
+        focused: this.focused,
+        hoveredLinkRange: this.hoveredLink?.range ?? null,
+        ...(this.theme.selectionBackground !== undefined
+          ? { selectionBackground: this.theme.selectionBackground }
+          : {}),
+      });
+    }
     this.positionInput();
     this.renderedCursorY =
       this.cursorOn && this.snapshot.cursorVisible && this.snapshot.cursorY >= 0

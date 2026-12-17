@@ -23,6 +23,7 @@ import {
   type AtomCommand,
   createAtomCommandScheduler,
   createEnvironmentRpcCommand,
+  createEnvironmentRpcQueryAtomFamily,
   createEnvironmentSubscriptionAtomFamily,
   isAtomCommandInterrupted,
   runAtomCommand,
@@ -83,6 +84,7 @@ export function createTerminalEnvironmentAtoms<R, E>(
     return JSON.stringify({
       cwd: input.cwd,
       worktreePath: input.worktreePath,
+      sshTarget: input.sshTarget,
       env: envEntries && envEntries.length > 0 ? envEntries : undefined,
       providerInstanceId: input.providerInstanceId,
       stopOnSettle: input.stopOnSettle,
@@ -292,6 +294,11 @@ export function createTerminalEnvironmentAtoms<R, E>(
     metadataFeed,
     metadata: (target: { readonly environmentId: EnvironmentId; readonly input: null }) =>
       terminalMetadataSummaries(metadataFeed(target)),
+    discoverSshHosts: createEnvironmentRpcQueryAtomFamily(runtime, {
+      label: "environment-data:terminal:sshDiscoverHosts",
+      tag: WS_METHODS.sshDiscoverHosts,
+      idleTtlMs: 30_000,
+    }),
     open,
     write: createEnvironmentRpcCommand(runtime, {
       label: "environment-data:terminal:write",

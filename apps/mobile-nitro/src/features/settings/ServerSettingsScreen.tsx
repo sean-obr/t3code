@@ -136,7 +136,7 @@ const STREAMING_CHOICES: ReadonlyArray<Choice<ResponseStreamingMode>> = [
   {
     value: "turn",
     title: msg("After the turn"),
-    description: msg("Show the answer when the agent finishes."),
+    description: msg("Show the answer when the servant finishes."),
   },
   {
     value: "paragraph",
@@ -720,8 +720,8 @@ export function ServerSettingsScreen() {
             <GroupedSection title={m(msg("Preview browser"))}>
               {toggle(
                 "enableAgentBrowserAccess",
-                m(msg("Agent browser access")),
-                m(msg("Allow agents to use the in-app preview browser.")),
+                m(msg("Servant browser access")),
+                m(msg("Allow servants to use the in-app preview browser.")),
               )}
             </GroupedSection>
             {!projectSelected && autoSettleRef !== null ? (
@@ -872,7 +872,7 @@ export function ServerSettingsScreen() {
             <GroupedSection title={m(msg("Pull requests"))}>
               {toggle(
                 "removeAgentCreditsOnMerge",
-                m(msg("Remove agent credits when merging")),
+                m(msg("Remove servant credits when merging")),
                 m(
                   msg(
                     "Remove recognized agent credits from merge and squash messages on hosts that support it, keeping human co-authors. Includes auto-merge. Excludes merge queues, stack merges, and existing commits.",
@@ -995,7 +995,7 @@ function MaintenanceSections(props: {
         )}
         {props.toggle(
           "keepAwakeWhileAgentsWork",
-          m(msg("Keep awake while agents work")),
+          m(msg("Keep awake while servants work")),
           m(
             msg(
               "Stop the computer from sleeping while agents work. Closing a laptop lid still sleeps it.",

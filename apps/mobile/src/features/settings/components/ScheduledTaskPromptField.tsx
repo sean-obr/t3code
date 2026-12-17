@@ -60,7 +60,7 @@ export function ScheduledTaskPromptField(props: {
             multiline
             scrollEnabled
             textAlignVertical="top"
-            placeholder={gt`What should the agent do each time?`}
+            placeholder={gt`What should the servant do each time?`}
             placeholderTextColorClassName="accent-foreground-muted"
             className="max-h-40 min-h-24 min-w-0 font-sans text-base text-foreground"
             style={{ opacity: dictationCoversDraft ? 0 : 1 }}
